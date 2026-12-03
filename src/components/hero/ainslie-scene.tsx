@@ -14,7 +14,6 @@ import {
   paths,
   homes,
   canopyPaths,
-  fields,
   rollingHills,
   sparkles,
   suburbs,
@@ -472,12 +471,6 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
         </filter>
       </defs>
 
-      {/* Sunrise only: gum canopy with roofs peeking through, playing fields, and Anzac Parade's avenue of trees */}
-      <g style={{ opacity: "var(--s-home-o)" }}>
-        {fields.map((f, i) => (
-          <ellipse key={i} cx={f.x} cy={f.y} rx={f.rx} ry={f.ry} fill="#8fae66" />
-        ))}
-      </g>
       {/* Suburbs north of the lake: Reid, Braddon, Campbell */}
       <g filter="url(#glow3)">
         <Lamps lights={suburbs.filter((s) => s.y >= 606)} />
@@ -490,7 +483,7 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
         <Lamps lights={paradeLamps} />
       </g>
 
-      {/* Sunrise only: gum canopy with roofs peeking through, and Anzac Parade's avenue of trees.
+      {/* Sunrise only: suburbs (streets, homes, backyard trees, shops, ovals), belts of gum canopy, and Anzac Parade's avenue of trees.
           Drawn in the browser after load: it is several hundred KB of shapes, so it stays out of the HTML. */}
       <g style={{ opacity: "var(--s-home-o)" }}>
         {isClient && canopyPaths.map((p, i) => (
