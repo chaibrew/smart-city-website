@@ -251,3 +251,105 @@ export const sparkles = Array.from({ length: 16 }, (_, i) => ({
   o: r1(0.55 + ((i * 5) % 7) / 14),
   tw: r1(1.8 + ((i * 3) % 5) * 0.6),
 }));
+
+const SUN_X = 1000; // matches SUN.x
+
+// 13. Suburbs north of the lake (sunrise only): homes along curving streets, with gardens,
+// a park in each, fountains, a pond and a sports oval. Sized by distance from the lookout.
+// Uses its own random stream so nothing above changes.
+export type House = { x: number; y: number; w: number; h: number; left: boolean; roof: string };
+export type Suburb = {
+  streets: { d: string; w: number }[];
+  houses: House[];
+  trees: { x: number; y: number; r: number; c: string }[];
+  park?: { x: number; y: number; rx: number; ry: number };
+  fountain?: { x: number; y: number; s: number };
+  pond?: { x: number; y: number; rx: number; ry: number };
+  oval?: { x: number; y: number; rx: number; ry: number };
+};
+
+const ROOFS = ["var(--s-roof)", "#9a5a45", "#8a8290", "#b98a62"];
+const GARDEN = ["#5a7a40", "#6f8f4c", "#4e6b39", "#7d9a57"];
+
+/** Is (x, y) on Anzac Parade or its verges? */
+const onParade = (x: number, y: number) => y < 820 && Math.abs(x - CX) < 14 + (90 * (y - 606)) / 194 + 34;
+/** Is (x, y) inside Civic or the War Memorial grounds? */
+const reserved = (x: number, y: number) =>
+  (x > 1010 && x < 1330 && y < 662) || (Math.abs(x - CX) < 175 && y > 735);
+
+export const suburbs2: Suburb[] = (() => {
+  const rand = mulberry32(2602); // Ainslie's postcode
+  const plan: { cx: number; cy: number; r: number; streets: number; extra?: "fountain" | "pond" | "oval" }[] = [
+    { cx: 170, cy: 640, r: 120, streets: 3, extra: "fountain" }, // Reid
+    { cx: 440, cy: 652, r: 130, streets: 3, extra: "oval" }, // Braddon
+    { cx: 600, cy: 726, r: 90, streets: 3, extra: "fountain" }, // Ainslie
+    { cx: 330, cy: 760, r: 140, streets: 3, extra: "pond" }, // Dickson
+    { cx: 980, cy: 690, r: 80, streets: 3, extra: "fountain" }, // Campbell
+    { cx: 1220, cy: 715, r: 120, streets: 3, extra: "oval" }, // Russell
+    { cx: 1460, cy: 670, r: 110, streets: 3, extra: "pond" }, // Duntroon
+    { cx: 1080, cy: 800, r: 110, streets: 3, extra: "fountain" }, // Hackett
+  ];
+  return plan.map(({ cx, cy, r, streets: n, extra }) => {
+    const s = 0.8 + ((cy - 606) / 294) * 1.4; // perspective scale
+    const sub: Suburb = { streets: [], houses: [], trees: [] };
+    const gap = 22 * s;
+    const pickGreen = () => GARDEN[Math.floor(rand() * GARDEN.length)];
+    for (let i = 0; i < n; i++) {
+      const y0 = cy + (i - (n - 1) / 2) * gap;
+      const half = r * (0.7 + 0.3 * Math.cos(((i - (n - 1) / 2) / n) * Math.PI)) * (0.8 + rand() * 0.25);
+      const x0 = cx - half + (rand() - 0.5) * 20 * s;
+      const x1 = cx + half + (rand() - 0.5) * 20 * s;
+      const tilt = (rand() - 0.5) * 0.12; // streets are not all parallel
+      const bend = (rand() - 0.5) * 28 * s; // and they curve
+      const yAt = (x: number) => {
+        const t = (x - x0) / (x1 - x0);
+        return y0 + tilt * (x - cx) + bend * 4 * t * (1 - t);
+      };
+      const mx = (x0 + x1) / 2;
+      sub.streets.push({
+        d: `M${r2(x0)},${r2(yAt(x0))} Q${r2(mx)},${r2(yAt(mx) * 2 - (yAt(x0) + yAt(x1)) / 2)} ${r2(x1)},${r2(yAt(x1))}`,
+        w: r2(1.8 * s),
+      });
+      // Homes face the street on its upper side, with uneven gaps, gardens and trees between them.
+      let x = x0 + 6 * s;
+      while (x < x1 - 6 * s) {
+        const sy = yAt(x);
+        const w = r2((6.5 + rand() * 2.5) * s);
+        if (onParade(x, sy) || reserved(x, sy)) {
+          x += w + 4 * s;
+          continue;
+        }
+        if (rand() < 0.16) {
+          // A gap: a garden with a couple of trees.
+          sub.trees.push({ x: r2(x), y: r2(sy - 5 * s), r: r2(3.4 * s), c: pickGreen() });
+          if (rand() < 0.6) sub.trees.push({ x: r2(x + 3 * s), y: r2(sy - 8 * s), r: r2(2.8 * s), c: pickGreen() });
+          x += 9 * s;
+          continue;
+        }
+        const h = r2(w * 0.62);
+        const setback = (1.6 + rand() * 1.6) * s;
+        sub.houses.push({ x: r2(x - w / 2), y: r2(sy - h - setback), w, h, left: x < SUN_X, roof: ROOFS[Math.floor(rand() * ROOFS.length)] });
+        // Back-garden tree behind the house, sometimes one beside it.
+        if (rand() < 0.55) sub.trees.push({ x: r2(x + (rand() - 0.5) * w), y: r2(sy - h - setback - 3 * s), r: r2((2.4 + rand() * 1.8) * s), c: pickGreen() });
+        if (rand() < 0.3) sub.trees.push({ x: r2(x + w / 2 + 1.5 * s), y: r2(sy - 2.5 * s), r: r2((1.6 + rand()) * s), c: pickGreen() });
+        x += w + (2.5 + rand() * 3) * s;
+      }
+    }
+    // Park at the end of the suburb nearest the parade, with the suburb's feature in it.
+    const free = (x: number) => !onParade(x, cy) && !reserved(x, cy) && x > 20 && x < 1580;
+    const near = cx + (cx < CX ? 1 : -1) * (r + 22 * s);
+    const far = cx - (cx < CX ? 1 : -1) * (r + 22 * s);
+    const px = free(near) ? near : far;
+    if (free(px)) {
+      sub.park = { x: r2(px), y: r2(cy), rx: r2(24 * s), ry: r2(11 * s) };
+      if (extra === "fountain") sub.fountain = { x: r2(px), y: r2(cy + 1 * s), s: r2(s * 1.5) };
+      if (extra === "pond") sub.pond = { x: r2(px), y: r2(cy + 1 * s), rx: r2(14 * s), ry: r2(5.5 * s) };
+      if (extra === "oval") sub.oval = { x: r2(px), y: r2(cy), rx: r2(18 * s), ry: r2(8 * s) };
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2 + rand();
+        sub.trees.push({ x: r2(px + Math.cos(a) * 23 * s), y: r2(cy + Math.sin(a) * 10 * s), r: r2(3.6 * s), c: GARDEN[k % GARDEN.length] });
+      }
+    }
+    return sub;
+  });
+})();

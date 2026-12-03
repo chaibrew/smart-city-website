@@ -13,6 +13,8 @@ import {
   paradeLamps,
   paths,
   homes,
+  suburbs2,
+  type Suburb,
   rollingHills,
   sparkles,
   suburbs,
@@ -66,12 +68,70 @@ const reflectionSources: Light[] = [
 ];
 
 /** A home: stone walls, terracotta roof, shaded on the side away from the sun. */
-function Home({ x, y, w, h, left }: { x: number; y: number; w: number; h: number; left: boolean }) {
+function Home({ x, y, w, h, left, roof = "var(--s-roof)" }: { x: number; y: number; w: number; h: number; left: boolean; roof?: string }) {
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} fill="var(--s-stone)" />
       <rect x={left ? x : x + w * 0.6} y={y} width={w * 0.4} height={h} fill="var(--s-shade)" opacity="0.55" />
-      <path d={`M${x - h * 0.25},${y} L${x + w / 2},${y - h * 0.7} L${x + w + h * 0.25},${y} Z`} fill="var(--s-roof)" />
+      <path d={`M${x - h * 0.25},${y} L${x + w / 2},${y - h * 0.7} L${x + w + h * 0.25},${y} Z`} fill={roof} />
+    </g>
+  );
+}
+
+/** One suburb: a park with its feature, streets, homes and garden trees. */
+function SuburbDrawing({ sub, reduce }: { sub: Suburb; reduce: boolean }) {
+  return (
+    <g>
+      {sub.park && <ellipse cx={sub.park.x} cy={sub.park.y} rx={sub.park.rx} ry={sub.park.ry} fill="#86a462" />}
+      {sub.oval && (
+        <g>
+          <ellipse cx={sub.oval.x} cy={sub.oval.y} rx={sub.oval.rx} ry={sub.oval.ry} fill="#93b26a" />
+          <ellipse cx={sub.oval.x} cy={sub.oval.y} rx={sub.oval.rx * 0.8} ry={sub.oval.ry * 0.75} fill="none" stroke="#f4efe2" strokeWidth="0.5" opacity="0.8" />
+          <line x1={sub.oval.x} y1={sub.oval.y - sub.oval.ry * 0.3} x2={sub.oval.x} y2={sub.oval.y + sub.oval.ry * 0.3} stroke="#d8c39a" strokeWidth="0.8" />
+        </g>
+      )}
+      {sub.pond && (
+        <g>
+          <ellipse cx={sub.pond.x} cy={sub.pond.y} rx={sub.pond.rx + 1} ry={sub.pond.ry + 0.6} fill="var(--s-stone-dim)" />
+          <ellipse cx={sub.pond.x} cy={sub.pond.y} rx={sub.pond.rx} ry={sub.pond.ry} fill="#8fb9d8" />
+          <ellipse cx={sub.pond.x - sub.pond.rx * 0.3} cy={sub.pond.y - sub.pond.ry * 0.3} rx={sub.pond.rx * 0.35} ry={sub.pond.ry * 0.2} fill="#e8f3fb" opacity="0.8" />
+        </g>
+      )}
+      {sub.fountain && <Fountain {...sub.fountain} reduce={reduce} />}
+      <g fill="none" stroke="#dccfb4" strokeLinecap="round" opacity="0.85">
+        {sub.streets.map((st, i) => (
+          <path key={i} d={st.d} strokeWidth={st.w} />
+        ))}
+      </g>
+      {/* Houses and trees drawn back to front, so nearer things overlap farther ones */}
+      {[
+        ...sub.houses.map((h) => ({ y: h.y + h.h, el: <Home {...h} /> })),
+        ...sub.trees.map((t) => ({ y: t.y + t.r * 0.6, el: <circle cx={t.x} cy={t.y} r={t.r} fill={t.c} /> })),
+      ]
+        .sort((a, b) => a.y - b.y)
+        .map((item, i) => (
+          <g key={i}>{item.el}</g>
+        ))}
+    </g>
+  );
+}
+
+/** A small park fountain: stone basin, water, and a jet with a gently pulsing spray. */
+function Fountain({ x, y, s, reduce }: { x: number; y: number; s: number; reduce: boolean }) {
+  return (
+    <g>
+      <ellipse cx={x} cy={y} rx={6 * s} ry={2.4 * s} fill="var(--s-stone)" />
+      <ellipse cx={x} cy={y - 0.3 * s} rx={4.8 * s} ry={1.7 * s} fill="#8fc3e3" />
+      <line x1={x} y1={y - 0.5 * s} x2={x} y2={y - 6 * s} stroke="#e9f5fc" strokeWidth={0.7 * s} strokeLinecap="round" />
+      <circle
+        cx={x}
+        cy={y - 6 * s}
+        r={1.8 * s}
+        fill="#f4fbff"
+        className={reduce ? "" : "animate-twinkle"}
+        style={{ opacity: 0.85, "--o": 0.85, "--tw": "2.4s" } as CSSProperties}
+      />
+      <path d={`M${x - 2.6 * s},${y - 0.8 * s} Q${x - 1.6 * s},${y - 5 * s} ${x},${y - 6 * s} Q${x + 1.6 * s},${y - 5 * s} ${x + 2.6 * s},${y - 0.8 * s}`} fill="none" stroke="#e9f5fc" strokeWidth={0.45 * s} opacity="0.8" />
     </g>
   );
 }
@@ -465,10 +525,10 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
         </filter>
       </defs>
 
-      {/* Homes (sunrise only): stone walls, terracotta roofs, shaded on the side away from the sun */}
+      {/* Suburbs (sunrise only): streets, homes, gardens and parks */}
       <g style={{ opacity: "var(--s-home-o)" }}>
-        {homes.filter((h) => h.near).map((h, i) => (
-          <Home key={i} {...h} />
+        {suburbs2.map((sub, i) => (
+          <SuburbDrawing key={i} sub={sub} reduce={reduce} />
         ))}
       </g>
       {/* Suburbs north of the lake: Reid, Braddon, Campbell */}
