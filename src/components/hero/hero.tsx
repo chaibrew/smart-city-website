@@ -199,7 +199,7 @@ export function Hero() {
                 Start your enquiry <ArrowRight />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="bg-bg/90 backdrop-blur-md dark:bg-bg/40">
               <a href={site.phoneHref}>
                 <Phone /> {site.phone}
               </a>
@@ -213,7 +213,7 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0 }}
             animate={headline ? { opacity: 1 } : undefined}
             transition={{ delay: fast ? 0 : 1, duration: 0.8 }}
-            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-ink-soft [text-shadow:0_1px_10px_var(--s-scrim)] hover:text-ink max-lg:justify-center sm:mt-7"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/10 bg-bg/90 px-4 text-sm text-ink backdrop-blur-md hover:bg-bg max-lg:justify-center sm:mt-7 dark:border-transparent dark:bg-transparent dark:px-0 dark:text-ink-soft dark:backdrop-blur-none dark:[text-shadow:0_1px_10px_var(--s-scrim)] dark:hover:bg-transparent dark:hover:text-ink"
           >
             <span className="flex text-accent">
               {Array.from({ length: 5 }).map((_, i) => (
