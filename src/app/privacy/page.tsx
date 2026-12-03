@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader eyebrow="Legal" title="Privacy policy" />
-      <section className="mx-auto max-w-3xl space-y-5 px-5 pb-28 text-lg leading-relaxed text-ink-soft sm:px-8">
+      <section className="mx-auto max-w-3xl space-y-5 px-5 pb-20 sm:pb-28 text-lg leading-relaxed text-ink-soft sm:px-8">
         <p className="rounded-2xl border border-dashed border-glow/60 p-5 text-base">
           Placeholder: paste the full privacy policy from the current website (or your licensee&apos;s template) here before launch.
         </p>

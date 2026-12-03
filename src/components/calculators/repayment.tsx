@@ -33,7 +33,7 @@ export function RepaymentCalculator({ compact = false }: { compact?: boolean }) 
     <div className={cn("grid gap-8 rounded-3xl border border-line bg-bg-elevated p-6 sm:p-8", !compact && "lg:grid-cols-2")}>
       <div className="space-y-6">
         <Field label="Loan amount" value={aud(amount)}>
-          <input aria-label="Loan amount" type="range" min={100000} max={2000000} step={5000} value={amount} onChange={(e) => setAmount(+e.target.value)} className="w-full accent-[var(--glow)]" />
+          <input aria-label="Loan amount" type="range" min={100000} max={2000000} step={5000} value={amount} onChange={(e) => setAmount(+e.target.value)} className="h-11 w-full cursor-pointer accent-[var(--glow)] sm:h-6" />
         </Field>
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
@@ -53,7 +53,7 @@ export function RepaymentCalculator({ compact = false }: { compact?: boolean }) 
               role="radio"
               aria-checked={freq === f.n}
               onClick={() => setFreq(f.n)}
-              className={cn("rounded-full px-4 py-1.5 text-sm transition", freq === f.n ? "bg-cta text-cta-ink" : "text-ink-soft hover:text-ink")}
+              className={cn("min-h-11 rounded-full px-4 py-2 text-sm transition sm:min-h-0 sm:py-1.5", freq === f.n ? "bg-cta text-cta-ink" : "text-ink-soft hover:text-ink")}
             >
               {f.k}
             </button>

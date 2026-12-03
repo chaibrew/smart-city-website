@@ -56,7 +56,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </PageHeader>
 
-      <div className="mx-auto max-w-7xl space-y-28 px-5 pb-28 sm:px-8">
+      <div className="mx-auto max-w-7xl space-y-20 sm:space-y-28 px-5 pb-20 sm:pb-28 sm:px-8">
         <section className="grid gap-12 lg:grid-cols-2">
           <SectionHeading eyebrow="Is this you?" title={<>This is for you <em>if…</em></>} />
           <ul className="space-y-4">
@@ -105,7 +105,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </section>
         )}
       </div>
-      <div className="pb-28"><CtaSection defaultNeed={s.title} /></div>
+      <div className="pb-20 sm:pb-28"><CtaSection defaultNeed={s.title} /></div>
     </>
   );
 }

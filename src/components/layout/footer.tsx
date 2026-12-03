@@ -19,43 +19,43 @@ export function Footer() {
               {site.address.locality} {site.address.region} {site.address.postcode}
             </div>
             <div className="pt-2">
-              <a className="text-ink hover:text-brand" href={site.phoneHref}>{site.phone}</a>
+              <a className="inline-block py-2 text-ink [overflow-wrap:anywhere] hover:text-brand sm:py-0" href={site.phoneHref}>{site.phone}</a>
             </div>
             <div>
-              <a className="text-ink hover:text-brand" href={`mailto:${site.email}`}>{site.email}</a>
+              <a className="inline-block py-2 text-ink [overflow-wrap:anywhere] hover:text-brand sm:py-0" href={`mailto:${site.email}`}>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</a>
             </div>
           </address>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">Home loans</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
               {services.filter((s) => s.category === "home").map((s) => (
-                <li key={s.slug}><Link className="text-ink-soft hover:text-ink" href={`/services/${s.slug}`}>{s.title}</Link></li>
+                <li key={s.slug}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={`/services/${s.slug}`}>{s.title}</Link></li>
               ))}
             </ul>
           </div>
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">More finance</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
               {services.filter((s) => s.category !== "home").map((s) => (
-                <li key={s.slug}><Link className="text-ink-soft hover:text-ink" href={`/services/${s.slug}`}>{s.title}</Link></li>
+                <li key={s.slug}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={`/services/${s.slug}`}>{s.title}</Link></li>
               ))}
             </ul>
           </div>
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">Company</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
               {nav.map((n) => (
-                <li key={n.href}><Link className="text-ink-soft hover:text-ink" href={n.href}>{n.label}</Link></li>
+                <li key={n.href}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={n.href}>{n.label}</Link></li>
               ))}
-              <li><Link className="text-ink-soft hover:text-ink" href="/disclaimer">Disclaimer</Link></li>
-              <li><Link className="text-ink-soft hover:text-ink" href="/privacy">Privacy</Link></li>
+              <li><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href="/disclaimer">Disclaimer</Link></li>
+              <li><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href="/privacy">Privacy</Link></li>
             </ul>
             <h2 className="mt-8 text-sm font-semibold uppercase tracking-widest text-muted">Follow</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
               {Object.entries(site.socials).map(([k, v]) => (
-                <li key={k}><a className="capitalize text-ink-soft hover:text-ink" href={v} target="_blank" rel="noopener">{k === "linkedin" ? "LinkedIn" : k}</a></li>
+                <li key={k}><a className="inline-block py-2 capitalize text-ink-soft hover:text-ink sm:py-0" href={v} target="_blank" rel="noopener">{k === "linkedin" ? "LinkedIn" : k}</a></li>
               ))}
             </ul>
           </div>

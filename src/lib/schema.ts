@@ -30,6 +30,7 @@ export function localBusinessJsonLd() {
       { "@type": "City", name: "Canberra" },
       { "@type": "AdministrativeArea", name: "Australian Capital Territory" },
       { "@type": "City", name: "Queanbeyan" },
+      { "@type": "Country", name: "Australia" },
     ],
     knowsLanguage: ["en", "ml"],
     sameAs: Object.values(site.socials),

@@ -1,6 +1,7 @@
 "use client";
 // Adapted from Magic UI "Meteors" (MIT, magicui.design).
-// Added: `iterations` and `startDelay` so a meteor can play once, on cue.
+// Added: `iterations` and `positions` so a meteor can play once, on cue,
+// and `loop` (seconds) for one meteor that repeats on a fixed cycle.
 import { cn } from "@/lib/utils";
 import React, { useEffect, useState } from "react";
 
@@ -15,6 +16,8 @@ interface MeteorsProps {
   className?: string;
   /** Fixed start positions in % of the container, used for a single cued meteor. */
   positions?: { left: number; top: number }[];
+  /** Repeat every `loop` seconds: the meteor crosses in the first 30% of each cycle. */
+  loop?: number;
 }
 
 export function Meteors({
@@ -26,6 +29,7 @@ export function Meteors({
   angle = 215,
   iterations = "infinite",
   positions,
+  loop,
   className,
 }: MeteorsProps) {
   const [styles, setStyles] = useState<React.CSSProperties[]>([]);
@@ -37,14 +41,14 @@ export function Meteors({
         return {
           "--angle": `${angle}deg`,
           "--meteor-delay": `${Math.random() * (maxDelay - minDelay) + minDelay}s`,
-          "--meteor-duration": `${Math.random() * (maxDuration - minDuration) + minDuration}s`,
+          "--meteor-duration": loop ? `${loop}s` : `${Math.random() * (maxDuration - minDuration) + minDuration}s`,
           "--meteor-iterations": String(iterations),
           top: p ? `${p.top}%` : `${Math.random() * 30 - 5}%`,
           left: p ? `${p.left}%` : `${Math.random() * 100}%`,
         } as React.CSSProperties;
       }),
     );
-  }, [number, minDelay, maxDelay, minDuration, maxDuration, angle, iterations, positions]);
+  }, [number, minDelay, maxDelay, minDuration, maxDuration, angle, iterations, positions, loop]);
 
   return (
     <>
@@ -54,7 +58,8 @@ export function Meteors({
           aria-hidden
           style={style}
           className={cn(
-            "animate-meteor pointer-events-none absolute size-[3px] rounded-full bg-white shadow-[0_0_0_1px_#ffffff20,0_0_12px_3px_#fff8]",
+            loop ? "animate-meteor-loop" : "animate-meteor",
+            "pointer-events-none absolute size-[3px] rounded-full bg-white shadow-[0_0_0_1px_#ffffff20,0_0_12px_3px_#fff8]",
             className,
           )}
         >

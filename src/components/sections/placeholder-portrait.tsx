@@ -14,7 +14,7 @@ export function PlaceholderPortrait({ label, className, tone = 0 }: { label: str
         <circle cx="100" cy="88" r="42" fill="currentColor" />
         <path d="M18 240c4-56 40-86 82-86s78 30 82 86z" fill="currentColor" />
       </svg>
-      <span className="absolute left-4 top-4 rounded-full bg-black/25 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-white/90 backdrop-blur">
+      <span className="absolute left-3 top-3 rounded-full bg-black/25 px-2.5 py-1 text-[11px] sm:left-4 sm:top-4 sm:px-3 font-medium uppercase tracking-widest text-white/90 backdrop-blur">
         Photo coming soon
       </span>
     </div>

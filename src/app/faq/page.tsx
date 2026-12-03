@@ -18,8 +18,8 @@ export default function FaqPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]), faqJsonLd(all)]) }} />
       <PageHeader eyebrow="FAQ" title={<>Plain answers to <em>common questions.</em></>} />
-      <section className="mx-auto max-w-4xl px-5 pb-28 sm:px-8"><FaqList items={all} /></section>
-      <div className="pb-28"><CtaSection /></div>
+      <section className="mx-auto max-w-4xl px-5 pb-20 sm:pb-28 sm:px-8"><FaqList items={all} /></section>
+      <div className="pb-20 sm:pb-28"><CtaSection /></div>
     </>
   );
 }

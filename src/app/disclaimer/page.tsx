@@ -8,7 +8,7 @@ export default function DisclaimerPage() {
   return (
     <>
       <PageHeader eyebrow="Legal" title="Disclaimer" />
-      <section className="mx-auto max-w-3xl space-y-5 px-5 pb-28 text-lg leading-relaxed text-ink-soft sm:px-8">
+      <section className="mx-auto max-w-3xl space-y-5 px-5 pb-20 sm:pb-28 text-lg leading-relaxed text-ink-soft sm:px-8">
         <p>{site.compliance.credit}</p>
         <p>{site.compliance.insurance}</p>
         <p>{site.compliance.generalAdvice}</p>

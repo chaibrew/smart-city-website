@@ -18,11 +18,12 @@ import { stars } from "./scene-data";
   2.1s  Telstra Tower switches on last
   2.2s  network lines draw between the landmarks; reflections ripple in the lake
   2.6s  headline appears with a shooting star
-  Throughout: stars drift slowly.
+  Throughout: stars drift slowly; a shooting star crosses right to left every 12 seconds.
   Scrolling, a key press or a tap skips straight to the end. Reduced motion shows the end state.
 */
 
-const METEOR_POS = [{ left: 92, top: 4 }];
+// Starts just off the right edge, near the top, and travels right to left.
+const METEOR_POS = [{ left: 102, top: 6 }];
 
 export function Hero() {
   const reduce = !!useReducedMotion();
@@ -53,6 +54,7 @@ export function Hero() {
       setLit(true);
       setLines(true);
       setHeadline(true);
+      setMeteor(true);
       cleanup();
     };
     const evs = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
@@ -112,10 +114,10 @@ export function Hero() {
         style={{ opacity: lit ? 0 : 0.9, transitionDuration: fast ? "300ms" : "2400ms" }}
       />
 
-      {/* Shooting star, cued with the headline */}
+      {/* Shooting star: first one cued with the headline, then every 12 seconds, right to left */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" style={{ opacity: "var(--s-star-o)" }}>
         {meteor && (
-          <Meteors number={1} positions={METEOR_POS} minDelay={0} maxDelay={0} minDuration={1.5} maxDuration={1.5} iterations={1} angle={208} />
+          <Meteors number={1} positions={METEOR_POS} minDelay={0} maxDelay={0} loop={12} angle={342} />
         )}
       </div>
 
@@ -161,7 +163,7 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-glow opacity-60" />
               <span className="relative inline-flex size-2 rounded-full bg-glow" />
             </span>
-            Mortgage brokers in Wright, Canberra
+            Wright, Canberra · Helping clients Australia-wide
           </motion.p>
 
           <h1 id="hero-title" className="font-display text-[clamp(3.2rem,9vw,7.25rem)] leading-[0.92] tracking-[-0.02em] text-ink">
@@ -205,7 +207,7 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0 }}
             animate={headline ? { opacity: 1 } : undefined}
             transition={{ delay: fast ? 0 : 1, duration: 0.8 }}
-            className="mt-7 inline-flex items-center gap-2 text-sm text-ink-soft hover:text-ink max-lg:justify-center"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink max-lg:justify-center sm:mt-7"
           >
             <span className="flex text-accent">
               {Array.from({ length: 5 }).map((_, i) => (

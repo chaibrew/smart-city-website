@@ -15,9 +15,9 @@ export function CtaSection({ defaultNeed }: { defaultNeed?: string }) {
             intro="Tell us a little about your plans. Prasanth or one of the team will call you, usually the same day, for a no-pressure chat."
           />
           <ul className="mt-10 space-y-4 text-ink-soft">
-            <li className="flex items-center gap-3"><Phone className="size-5 text-accent" /><a className="hover:text-ink" href={site.phoneHref}>{site.phone}</a></li>
-            <li className="flex items-center gap-3"><Mail className="size-5 text-accent" /><a className="hover:text-ink" href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li className="flex items-center gap-3"><MapPin className="size-5 text-accent" /><a className="hover:text-ink" href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}, {site.address.locality} {site.address.region}</a></li>
+            <li className="flex items-center gap-3"><Phone className="size-5 shrink-0 text-accent" /><a className="inline-block min-w-0 py-2 [overflow-wrap:anywhere] hover:text-ink" href={site.phoneHref}>{site.phone}</a></li>
+            <li className="flex items-center gap-3"><Mail className="size-5 shrink-0 text-accent" /><a className="inline-block min-w-0 py-2 [overflow-wrap:anywhere] hover:text-ink" href={`mailto:${site.email}`}>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</a></li>
+            <li className="flex items-center gap-3"><MapPin className="size-5 shrink-0 text-accent" /><a className="inline-block min-w-0 py-2 [overflow-wrap:anywhere] hover:text-ink" href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}, {site.address.locality} {site.address.region}</a></li>
           </ul>
         </div>
         <div className="lg:col-span-3">

@@ -33,9 +33,9 @@ export default function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])) }} />
       <PageHeader eyebrow="About SmartCity" title={<>Canberra is home. <em>We&apos;d like it to be yours too.</em></>} intro="We're a small, local team in Wright. We've bought here, invested here and are raising our families here, and we bring that experience to every loan." />
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-28 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 sm:pb-28 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <PlaceholderPortrait label="Prasanth Bhaskar with family" className="aspect-[4/5] w-full" tone={2} />
+          <PlaceholderPortrait label="Prasanth Bhaskar with family" className="aspect-[4/3] w-full sm:aspect-[4/5]" tone={2} />
         </Reveal>
         <div className="space-y-6 text-lg leading-relaxed text-ink-soft">
           <SectionHeading eyebrow="Our story" title="From Kerala to Canberra." />
@@ -59,23 +59,23 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-28 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:pb-28 sm:px-8">
         <SectionHeading eyebrow="The team" title={<>The people <em>you&apos;ll talk to.</em></>} />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-12 sm:gap-6 lg:grid-cols-4">
           {team.map((m, i) => (
             <Reveal key={i} delay={i * 0.06}>
               <article>
                 <PlaceholderPortrait label={m.name} className="aspect-[4/5] w-full" tone={i} />
-                <h3 className="mt-5 font-display text-3xl text-ink">{m.name}</h3>
+                <h3 className="mt-4 font-display text-2xl text-ink sm:mt-5 sm:text-3xl">{m.name}</h3>
                 <p className="text-sm font-medium text-accent">{m.role}</p>
-                <p className="mt-2 text-ink-soft">{m.bio}</p>
+                <p className="mt-2 text-sm text-ink-soft sm:text-base">{m.bio}</p>
               </article>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-28 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:pb-28 sm:px-8">
         <SectionHeading eyebrow="What we believe" title={<>How we <em>work.</em></>} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
@@ -86,7 +86,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <div className="pb-28"><CtaSection /></div>
+      <div className="pb-20 sm:pb-28"><CtaSection /></div>
     </>
   );
 }

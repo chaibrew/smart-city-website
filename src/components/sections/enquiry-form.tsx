@@ -87,8 +87,8 @@ export function EnquiryForm({ defaultNeed = "" }: { defaultNeed?: string }) {
             </div>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
             <div className="sm:col-span-2">
-              <label className="flex items-start gap-3 text-sm text-ink-soft">
-                <input type="checkbox" name="consent" className="mt-0.5 size-4 accent-[var(--glow)]" aria-invalid={!!err("consent")} />
+              <label className="flex cursor-pointer items-start gap-3 py-1 text-sm text-ink-soft">
+                <input type="checkbox" name="consent" className="mt-0.5 size-5 shrink-0 accent-[var(--glow)] sm:size-4" aria-invalid={!!err("consent")} />
                 <span>
                   I agree to SmartCity Loan Advisory contacting me about my enquiry, and I&apos;ve read the{" "}
                   <Link href="/privacy" className="underline">privacy policy</Link>.

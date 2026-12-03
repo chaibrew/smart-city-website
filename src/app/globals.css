@@ -125,6 +125,8 @@
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
   --animate-meteor: meteor var(--meteor-duration, 1.4s) linear var(--meteor-delay, 0s) var(--meteor-iterations, 1) both;
+  /* Repeating shooting star: crosses in the first 30% of each cycle (3.6 s of 12 s), then waits. */
+  --animate-meteor-loop: meteor-loop var(--meteor-duration, 12s) linear var(--meteor-delay, 0s) infinite both;
   --animate-star-drift: star-drift 260s linear infinite;
   --animate-twinkle: twinkle var(--tw, 4s) ease-in-out infinite;
   --animate-balloon: balloon var(--bd, 40s) ease-in-out infinite alternate;
@@ -146,6 +148,12 @@
     8% { opacity: 1; }
     70% { opacity: 1; }
     100% { transform: rotate(var(--angle, 215deg)) translateX(-900px); opacity: 0; }
+  }
+  @keyframes meteor-loop {
+    0% { transform: rotate(var(--angle, 342deg)) translateX(0); opacity: 0; }
+    2% { opacity: 1; }
+    22% { opacity: 1; }
+    30%, 100% { transform: rotate(var(--angle, 342deg)) translateX(calc(-1 * var(--meteor-travel, 125vw))); opacity: 0; }
   }
   @keyframes star-drift {
     from { transform: translate3d(0, 0, 0); }
@@ -231,27 +239,6 @@ body {
 .scene[data-instant] .lit-stroke {
   transition-delay: 0s !important;
   transition-duration: 0.3s !important;
-}
-.scene .homelink {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1) var(--d, 0s);
-}
-.scene[data-net] .homelink {
-  stroke-dashoffset: 0;
-}
-.scene[data-instant] .homelink {
-  transition-delay: 0s !important;
-  transition-duration: 0.3s !important;
-}
-.scene .homepacket {
-  stroke-dasharray: 5 95;
-  stroke-dashoffset: 100;
-  opacity: 0;
-}
-.scene[data-net] .homepacket {
-  opacity: 1;
-  animation: packet 4.2s linear infinite both;
 }
 .scene .packet {
   stroke-dasharray: 4 96;

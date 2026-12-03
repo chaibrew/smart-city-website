@@ -43,7 +43,7 @@ export function AnimatedThemeToggler({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={isDark ? "Switch to sunrise (light) mode" : "Switch to night (dark) mode"}
       className={cn(
-        "relative grid size-10 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-ink/5",
+        "relative grid size-11 lg:size-10 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-ink/5",
         className,
       )}
     >

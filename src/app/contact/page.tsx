@@ -22,15 +22,15 @@ export default function ContactPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])) }} />
       <PageHeader eyebrow="Contact" title={<>Let&apos;s have <em>a chat.</em></>} intro="Fill in the form and we'll call you back, usually the same business day. Prefer to talk now? Call us." />
-      <section id="enquire" className="mx-auto grid max-w-7xl scroll-mt-28 gap-12 px-5 pb-28 sm:px-8 lg:grid-cols-5">
-        <div className="lg:col-span-3"><EnquiryForm /></div>
-        <aside className="space-y-3 lg:col-span-2">
+      <section id="enquire" className="mx-auto grid max-w-7xl scroll-mt-28 grid-cols-1 gap-12 px-5 pb-20 sm:pb-28 sm:px-8 lg:grid-cols-5">
+        <div className="min-w-0 lg:col-span-3"><EnquiryForm /></div>
+        <aside className="min-w-0 space-y-3 lg:col-span-2">
           {items.map(({ i: Icon, l, v, h }) => (
             <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noopener" className="flex items-start gap-4 rounded-2xl border border-line p-5 transition hover:bg-ink/5">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-ink/5 text-accent"><Icon className="size-5" /></span>
-              <span>
+              <span className="min-w-0">
                 <span className="block text-sm text-muted">{l}</span>
-                <span className="block text-lg text-ink">{v}</span>
+                <span className="block text-lg text-ink [overflow-wrap:anywhere]">{v.includes("@") ? <>{v.split("@")[0]}@<wbr />{v.split("@")[1]}</> : v}</span>
               </span>
             </a>
           ))}

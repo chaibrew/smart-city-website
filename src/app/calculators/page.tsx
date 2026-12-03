@@ -18,7 +18,7 @@ export default function CalculatorsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Calculators", path: "/calculators" }])) }} />
       <PageHeader eyebrow="Calculators" title={<>Run the numbers, <em>then run them by us.</em></>} />
-      <div className="mx-auto max-w-7xl space-y-24 px-5 pb-16 sm:px-8">
+      <div className="mx-auto max-w-7xl space-y-16 sm:space-y-24 px-5 pb-16 sm:px-8">
         <section>
           <SectionHeading title="Repayment calculator" intro="See your repayments for any loan amount, rate and term." />
           <div className="mt-10"><RepaymentCalculator /></div>
@@ -29,7 +29,7 @@ export default function CalculatorsPage() {
         </section>
         <p className="max-w-3xl text-sm text-muted">{site.compliance.calculators}</p>
       </div>
-      <div className="py-28"><CtaSection /></div>
+      <div className="py-20 sm:py-28"><CtaSection /></div>
     </>
   );
 }

@@ -4,9 +4,6 @@ import { motion, type MotionValue } from "motion/react";
 import { memo, type CSSProperties } from "react";
 import {
   balloons,
-  homeNetNorth,
-  homeNetSouth,
-  homeToLandmark,
   bridges,
   civic,
   CX,
@@ -45,26 +42,6 @@ function Lamps({ lights, cool = false }: { lights: Light[]; cool?: boolean }) {
   );
 }
 
-
-/** Glowing lines between lit homes. Drawn when the scene gets data-net. */
-function HomeLinks({ links, extra = [], packets = false }: { links: { d: string; delay: number }[]; extra?: string[]; packets?: boolean }) {
-  return (
-    <g style={{ opacity: "calc(var(--s-net-o) * 0.85)" }} fill="none" stroke="var(--s-net)" strokeLinecap="round">
-      {links.map((l, i) => (
-        <path key={i} className="homelink" d={l.d} pathLength={1} strokeWidth="0.7" style={{ "--d": `${l.delay}s` } as CSSProperties} />
-      ))}
-      {extra.map((d, i) => (
-        <path key={`x${i}`} className="homelink" d={d} pathLength={1} strokeWidth="0.9" style={{ "--d": `${0.6 + i * 0.1}s` } as CSSProperties} />
-      ))}
-      {packets &&
-        links
-          .filter((_, i) => i % 6 === 0)
-          .map((l, i) => (
-            <path key={`p${i}`} className="homepacket" d={l.d} pathLength={100} strokeWidth="1.6" style={{ animationDelay: `${1.6 + (i % 7) * 0.9}s` } as CSSProperties} />
-          ))}
-    </g>
-  );
-}
 
 /** Lake surface y at a given x (top edge), matching paths.lake. */
 const lakeTop = (x: number) => (x < 700 ? 578 + (x / 700) * 10 : x > 900 ? 588 - ((x - 900) / 700) * 19 : 588);
@@ -191,7 +168,6 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
       {triangleBlocks.map((b, i) => (
         <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill="var(--s-stone-dim)" />
       ))}
-      <HomeLinks links={homeNetSouth.links} packets={!reduce} />
       <g filter="url(#glow)">
         <Lamps lights={Array.from({ length: 12 }, (_, i) => ({ x: CX - 36 + i * 6.5, y: 546, r: 0.9, delay: 1.5 + i * 0.015 }))} />
         <Lamps lights={suburbs.filter((s) => s.y >= 532 && s.y < 590)} />
@@ -374,7 +350,6 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
           <circle key={i} cx={s.x + 3} cy={s.y + 1} r={s.r * 2.2} />
         ))}
       </g>
-      <HomeLinks links={homeNetNorth.links} extra={homeToLandmark} packets={!reduce} />
       {/* Suburbs north of the lake: Reid, Braddon, Campbell */}
       <g filter="url(#glow3)">
         <Lamps lights={suburbs.filter((s) => s.y >= 606)} />
