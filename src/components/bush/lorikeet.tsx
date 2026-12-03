@@ -53,14 +53,15 @@ export function Lorikeet({ className }: { className?: string }) {
           {/* Round blue head, slightly darker at the back */}
           <circle cx="128" cy="44" r="23" fill="#3356c9" />
           <path d="M138,23 C152,30 156,48 148,62 C146,50 144,36 138,23 Z" fill="#2643a8" />
-          {/* Small orange beak, curved down */}
-          <path d="M108,40 C99,39 94,46 96,55 C97,59 101,60 103,56 C105,52 108,50 112,50 Z" fill="#f47a20" />
-          <path d="M103,56 C105,60 109,59 112,54 L110,51 Z" fill="#d85a14" />
-          {/* Eye with red-orange ring, highlight and eyelid */}
-          <circle cx="118" cy="39" r="5.4" fill="#f0582c" />
-          <circle cx="118" cy="39" r="3.4" fill="#16121f" />
-          <circle cx="116.9" cy="37.9" r="1.1" fill="#fff" />
-          <ellipse className="bird-blink" cx="118" cy="39" rx="5.8" ry="5.8" fill="#3356c9" style={{ "--blink": "5.2s" } as CSSProperties} />
+          {/* Small orange beak, closed, with a little mouth line */}
+          <path d="M111,37 C101,36 94,43 95,51 C96,58 101,61 106,59 C110,57 113,54 115,49 Z" fill="#f47a20" />
+          <path d="M101,54 C105,55 109,53 113,50" stroke="#c9541a" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+          {/* Big round eye: thin orange ring, large pupil, two highlights, eyelid */}
+          <circle cx="119" cy="39" r="7.2" fill="#f0582c" />
+          <circle cx="119" cy="39" r="6" fill="#16121f" />
+          <circle cx="117" cy="36.6" r="2.2" fill="#fff" />
+          <circle cx="121.4" cy="41.6" r="1" fill="#fff" opacity="0.85" />
+          <ellipse className="bird-blink" cx="119" cy="39" rx="7.6" ry="7.6" fill="#3356c9" style={{ "--blink": "5.2s" } as CSSProperties} />
         </g>
       </g>
     </svg>

@@ -10,18 +10,31 @@ export type FloraKind = "wattle" | "waratah" | "gum";
  */
 export function Flora({ kind, className }: { kind: FloraKind; className?: string }) {
   const Sprig = kind === "wattle" ? Wattle : kind === "waratah" ? Waratah : FloweringGum;
+  // Where each sprig's stem starts, as a fraction of its width (from the viewBox drawings below).
+  const base = kind === "wattle" ? 250 / 280 : kind === "waratah" ? 150 / 280 : 260 / 280;
   return (
-    <div aria-hidden className={cn("pointer-events-none select-none", className)}>
-      <Sprig />
+    <div aria-hidden className={cn("pointer-events-none relative select-none", className)}>
+      {/* The main sprig, plus a smaller one sharing the same stem base and fanned out to the left: a little bunch */}
+      <div className="ml-auto w-[78%]">
+        <Sprig />
+      </div>
+      <div
+        className="absolute bottom-0 w-[60%] opacity-95"
+        style={{ right: `${(1 - base) * 18}%`, transform: "rotate(-34deg)", transformOrigin: `${base * 100}% 97%` }}
+      >
+        <Sprig seed={13} delay={-3} />
+      </div>
     </div>
   );
 }
 
+type SprigProps = { seed?: number; delay?: number };
+
 const sway = (x: number, y: number, delay = 0): CSSProperties => ({ transformOrigin: `${x}px ${y}px`, animationDelay: `${delay}s` });
 
 /** Golden wattle: fluffy yellow balls along arching stems with narrow phyllodes. */
-function Wattle() {
-  const rand = seeded(7);
+function Wattle({ seed = 7, delay = 0 }: SprigProps) {
+  const rand = seeded(seed);
   // Two arching stems from the bottom right, balls clustered along them.
   const stems = [
     { d: "M250,300 C230,230 180,170 96,130", pts: [[214, 214], [196, 192], [176, 172], [154, 158], [132, 146], [110, 136]] },
@@ -38,7 +51,7 @@ function Wattle() {
   }
   return (
     <svg viewBox="0 0 280 310" className="h-auto w-full">
-      <g className="flora-sway" style={sway(250, 300)}>
+      <g className="flora-sway" style={sway(250, 300, delay)}>
         {stems.map((s, i) => <path key={i} d={s.d} stroke="#6b5a3e" strokeWidth="2.6" fill="none" strokeLinecap="round" />)}
         <GumLeaf x={226} y={250} len={64} angle={205} fill="#6f9a6b" vein="#5a8257" />
         <GumLeaf x={236} y={206} len={58} angle={230} fill="#7fa978" vein="#5a8257" />
@@ -58,7 +71,7 @@ function Wattle() {
 }
 
 /** Waratah: a crimson dome of tightly packed flowers ringed by large red bracts. */
-function Waratah() {
+function Waratah({ delay = -2 }: SprigProps) {
   // Dome florets in rows, smaller towards the top.
   const florets: [number, number, number][] = [];
   for (let row = 0; row < 7; row++) {
@@ -71,7 +84,7 @@ function Waratah() {
   const bracts = [-128, -108, -88, -70, 70, 88, 108, 128, -150, 150];
   return (
     <svg viewBox="0 0 280 310" className="h-auto w-full">
-      <g className="flora-sway" style={sway(150, 305, -2)}>
+      <g className="flora-sway" style={sway(150, 305, delay)}>
         <path d="M150,305 C148,250 144,200 140,150" stroke="#4f6b45" strokeWidth="5" fill="none" strokeLinecap="round" />
         {/* Serrated leaves */}
         <path d="M146,262 l-34,-10 l4,-5 l-16,-6 l5,-4 l-16,-8 l6,-3 l-14,-10 C108,218 136,240 146,252 Z" fill="#4f7a52" />
@@ -99,10 +112,10 @@ function Waratah() {
 }
 
 /** Red flowering gum: blossom clusters, pink buds and long gum leaves. */
-function FloweringGum() {
+function FloweringGum({ delay = -4 }: SprigProps) {
   return (
     <svg viewBox="0 0 280 310" className="h-auto w-full">
-      <g className="flora-sway" style={sway(260, 300, -4)}>
+      <g className="flora-sway" style={sway(260, 300, delay)}>
         <path d="M260,300 C236,240 200,190 140,150 M206,204 C190,160 196,120 210,84 M140,150 C116,138 92,138 70,146" stroke="#7b5b45" strokeWidth="3.4" fill="none" strokeLinecap="round" />
         <GumLeaf x={236} y={252} len={66} angle={190} />
         <GumLeaf x={220} y={226} len={60} angle={250} fill="#7fa98d" />
