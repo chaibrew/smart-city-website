@@ -25,40 +25,42 @@ export function Lorikeet({ className }: { className?: string }) {
       <GumBud x={30} y={92} s={0.85} />
       <GumBlossom x={266} y={186} r={13} seed={11} />
 
-      {/* The lorikeet, upright and facing left, feet on the branch at about y 150 */}
+      {/* The lorikeet: one smooth upright silhouette, facing left, feet on the branch at about y 150 */}
       <g className="bird-hop">
-        {/* Long tapered tail hanging below the branch */}
-        <g className="bird-tail" style={{ transformOrigin: "150px 140px" } as CSSProperties}>
-          <path d="M140,134 L160,134 L168,222 L160,226 Z" fill="#2f9a3a" />
-          <path d="M152,140 L160,140 L165,220 L161,222 Z" fill="#d9d02a" />
+        {/* Long, narrow tail angled down behind the branch */}
+        <g className="bird-tail" style={{ transformOrigin: "150px 138px" } as CSSProperties}>
+          <path d="M140,132 C148,130 156,132 160,138 L184,222 C181,226 176,227 173,224 Z" fill="#2f9a3a" />
+          <path d="M150,140 C154,140 157,142 158,146 L178,218 L175,220 Z" fill="#d6d32c" />
         </g>
-        {/* Green back and folded wing */}
-        <path d="M136,66 C156,70 166,96 164,124 C163,140 158,150 152,156 C142,140 136,110 132,82 Z" fill="#35a63c" />
-        <path d="M146,86 C154,100 158,118 156,138 M140,96 C146,110 150,126 150,144" stroke="#23842e" strokeWidth="2" fill="none" strokeLinecap="round" />
-        <path d="M150,138 C154,144 156,150 154,156 L148,150 Z" fill="#2a49a8" />
-        {/* Red chest with a yellow-orange edge */}
-        <path d="M118,70 C106,86 104,112 116,134 C124,144 136,146 144,140 C146,116 144,90 138,70 Z" fill="#e5332a" />
-        <path d="M118,74 C110,90 108,112 116,130" stroke="#f6a21a" strokeWidth="3" fill="none" strokeLinecap="round" opacity="0.9" />
-        {/* Dark blue belly above the feet */}
-        <path d="M118,132 C124,144 136,148 146,142 L144,150 C134,154 122,150 118,140 Z" fill="#23408f" />
+        {/* Body silhouette (green back) */}
+        <path d="M108,58 C98,80 98,116 112,138 C120,150 140,154 152,142 C162,126 162,90 150,62 C138,50 118,50 108,58 Z" fill="#35a63c" />
+        {/* Red chest down the front */}
+        <path d="M110,66 C102,86 102,116 114,134 C122,142 134,143 140,137 C143,112 139,86 128,68 Z" fill="#e5332a" />
+        <path d="M112,72 C106,90 106,112 114,128" stroke="#f6a21a" strokeWidth="3" fill="none" strokeLinecap="round" opacity="0.85" />
+        {/* Dark blue belly */}
+        <path d="M113,132 C121,144 137,147 148,139 L146,147 C136,156 120,152 113,140 Z" fill="#24419a" />
+        {/* Folded wing wrapping the back, tapering towards the tail */}
+        <path d="M136,64 C156,72 164,104 158,134 C156,146 152,154 148,160 C138,140 132,110 134,80 Z" fill="#2c9136" />
+        <path d="M144,84 C150,100 152,118 150,138 M139,94 C143,108 145,124 144,142" stroke="#46b84c" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        <path d="M150,148 C152,152 150,158 148,160 L144,152 Z" fill="#24419a" />
         {/* Grey feet gripping the branch */}
-        <path d="M128,146 L124,154 M134,148 L134,156 M140,148 L144,155" stroke="#8b8f99" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M126,147 L122,155 M132,149 L132,157 M138,149 L142,156" stroke="#8b8f99" strokeWidth="3.2" strokeLinecap="round" />
 
         {/* Head: tilts about the neck */}
-        <g className="bird-tilt" style={{ transformOrigin: "130px 72px" } as CSSProperties}>
-          {/* Yellow-green collar */}
-          <path d="M114,62 C120,74 140,76 146,64 L146,72 C140,82 120,82 114,72 Z" fill="#b6d531" />
-          {/* Blue head with a darker crown */}
-          <circle cx="130" cy="48" r="21" fill="#3356c9" />
-          <path d="M136,28 C150,32 156,48 150,62 C146,52 142,40 136,28 Z" fill="#2440a3" />
-          {/* Orange hooked beak */}
-          <path d="M112,42 C102,40 96,48 98,58 C100,62 104,62 106,58 C108,54 112,52 116,52 Z" fill="#f47a20" />
-          <path d="M106,58 C108,62 112,62 116,56 L112,54 Z" fill="#d85a14" />
+        <g className="bird-tilt" style={{ transformOrigin: "130px 70px" } as CSSProperties}>
+          {/* Thin yellow-green collar */}
+          <path d="M108,60 C116,70 136,72 148,62 L148,68 C136,80 116,78 108,68 Z" fill="#b6d531" />
+          {/* Round blue head, slightly darker at the back */}
+          <circle cx="128" cy="44" r="23" fill="#3356c9" />
+          <path d="M138,23 C152,30 156,48 148,62 C146,50 144,36 138,23 Z" fill="#2643a8" />
+          {/* Small orange beak, curved down */}
+          <path d="M108,40 C99,39 94,46 96,55 C97,59 101,60 103,56 C105,52 108,50 112,50 Z" fill="#f47a20" />
+          <path d="M103,56 C105,60 109,59 112,54 L110,51 Z" fill="#d85a14" />
           {/* Eye with red-orange ring, highlight and eyelid */}
-          <circle cx="122" cy="42" r="5.6" fill="#f0582c" />
-          <circle cx="122" cy="42" r="3.6" fill="#16121f" />
-          <circle cx="120.8" cy="40.8" r="1.2" fill="#fff" />
-          <ellipse className="bird-blink" cx="122" cy="42" rx="6" ry="6" fill="#3356c9" style={{ "--blink": "5.2s" } as CSSProperties} />
+          <circle cx="118" cy="39" r="5.4" fill="#f0582c" />
+          <circle cx="118" cy="39" r="3.4" fill="#16121f" />
+          <circle cx="116.9" cy="37.9" r="1.1" fill="#fff" />
+          <ellipse className="bird-blink" cx="118" cy="39" rx="5.8" ry="5.8" fill="#3356c9" style={{ "--blink": "5.2s" } as CSSProperties} />
         </g>
       </g>
     </svg>
