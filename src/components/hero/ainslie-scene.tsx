@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type MotionValue } from "motion/react";
-import { memo, type CSSProperties } from "react";
+import { memo, useSyncExternalStore, type CSSProperties } from "react";
 import {
   balloons,
   bridges,
@@ -13,6 +13,7 @@ import {
   paradeLamps,
   paths,
   homes,
+  canopyPaths,
   rollingHills,
   sparkles,
   suburbs,
@@ -66,12 +67,12 @@ const reflectionSources: Light[] = [
 ];
 
 /** A home: stone walls, terracotta roof, shaded on the side away from the sun. */
-function Home({ x, y, w, h, left }: { x: number; y: number; w: number; h: number; left: boolean }) {
+function Home({ x, y, w, h, left, roof = "var(--s-roof)" }: { x: number; y: number; w: number; h: number; left: boolean; roof?: string }) {
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} fill="var(--s-stone)" />
       <rect x={left ? x : x + w * 0.6} y={y} width={w * 0.4} height={h} fill="var(--s-shade)" opacity="0.55" />
-      <path d={`M${x - h * 0.25},${y} L${x + w / 2},${y - h * 0.7} L${x + w + h * 0.25},${y} Z`} fill="var(--s-roof)" />
+      <path d={`M${x - h * 0.25},${y} L${x + w / 2},${y - h * 0.7} L${x + w + h * 0.25},${y} Z`} fill={roof} />
     </g>
   );
 }
@@ -445,7 +446,12 @@ export const MidLayer = memo(function MidLayer({ reduce, linesProgress }: { redu
   );
 });
 
+const noSubscribe = () => () => {};
+/** True only in the browser after hydration, so heavy decoration stays out of the server HTML. */
+const useIsClient = () => useSyncExternalStore(noSubscribe, () => true, () => false);
+
 export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }) {
+  const isClient = useIsClient();
   return (
     <svg viewBox={VB} preserveAspectRatio="xMidYMax slice" className={svgCls} aria-hidden>
       <defs>
@@ -465,12 +471,6 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
         </filter>
       </defs>
 
-      {/* Homes (sunrise only): stone walls, terracotta roofs, shaded on the side away from the sun */}
-      <g style={{ opacity: "var(--s-home-o)" }}>
-        {homes.filter((h) => h.near).map((h, i) => (
-          <Home key={i} {...h} />
-        ))}
-      </g>
       {/* Suburbs north of the lake: Reid, Braddon, Campbell */}
       <g filter="url(#glow3)">
         <Lamps lights={suburbs.filter((s) => s.y >= 606)} />
@@ -481,6 +481,14 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
       <path d={paths.paradeGravel} fill="var(--s-gravel)" />
       <g filter="url(#glow3)">
         <Lamps lights={paradeLamps} />
+      </g>
+
+      {/* Sunrise only: suburbs (streets, homes, backyard trees, shops, ovals), belts of gum canopy, and Anzac Parade's avenue of trees.
+          Drawn in the browser after load: it is several hundred KB of shapes, so it stays out of the HTML. */}
+      <g style={{ opacity: "var(--s-home-o)" }}>
+        {isClient && canopyPaths.map((p, i) => (
+          <path key={i} d={p.d} fill={p.fill} opacity={p.opacity} />
+        ))}
       </g>
 
       {/* Australian War Memorial */}

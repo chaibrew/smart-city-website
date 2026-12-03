@@ -251,3 +251,214 @@ export const sparkles = Array.from({ length: 16 }, (_, i) => ({
   o: r1(0.55 + ((i * 5) % 7) / 14),
   tw: r1(1.8 + ((i * 3) % 5) * 0.6),
 }));
+
+const SUN_X = 1000; // matches SUN.x
+
+// 13. North of the lake at sunrise, as seen from Mount Ainslie: organised suburbs (street
+// grids lined with homes, backyard trees, local shops and ovals) separated by belts of gum
+// canopy, with Anzac Parade lined by trees. Sunrise only. Uses its own random stream so
+// nothing above changes.
+//
+// Ground coordinates: u is sideways (in screen px at depth 1, where Anzac Parade is 208 px
+// wide), D is distance from the lookout (1 = the War Memorial end of the parade). Things
+// shrink by 1/D and rows bunch up towards the lake, so streets converge in perspective.
+const toScreen = (u: number, D: number) => {
+  const sc = 1 / D;
+  return { x: CX + u * sc, y: 606 + (194 * (104 * sc - 14)) / 90 };
+};
+const toGround = (x: number, y: number) => {
+  const D = 104 / (14 + (90 * (y - 606)) / 194);
+  return { u: (x - CX) * D, D };
+};
+/** Half-width of Anzac Parade (with its verges) at height y. */
+const paradeHalf = (y: number) => 14 + (90 * (y - 606)) / 194;
+
+const GREENS = ["#3e5a32", "#4a6a39", "#557540", "#36502f", "#5f7c45", "#465f36"];
+const GREEN_HI = ["#7f9450", "#8c9a55", "#77904c", "#96a05a"];
+const ROOFS = ["#b4775a", "#a5654c", "#8d858f", "#c08b66", "#9c6b58"];
+const STREET = "#cfc6b6";
+
+type Suburb = { u0: number; u1: number; D0: number; D1: number; shops?: boolean; oval?: boolean };
+// Left of the parade (negative u) and right of it; Civic sits at about u 800-1750, D 3.3-3.8.
+const SUBURBS: Suburb[] = [
+  { u0: -5400, u1: -2700, D0: 4.6, D1: 6.6, shops: true }, // far left
+  { u0: -2300, u1: -420, D0: 4.4, D1: 6.6, oval: true },
+  { u0: -2900, u1: -1150, D0: 2.4, D1: 3.9, shops: true },
+  { u0: -900, u1: -300, D0: 2.2, D1: 3.9 },
+  { u0: -1250, u1: -330, D0: 1.05, D1: 1.85, oval: true },
+  { u0: 300, u1: 700, D0: 3.9, D1: 6.6 },
+  { u0: 2000, u1: 4600, D0: 3.9, D1: 6.6, oval: true },
+  { u0: 320, u1: 1500, D0: 1.9, D1: 3.0, shops: true },
+  { u0: 1750, u1: 3300, D0: 1.7, D1: 3.1 },
+  { u0: 340, u1: 1000, D0: 0.95, D1: 1.6 },
+];
+const inSuburb = (u: number, D: number) => SUBURBS.some((b) => u > b.u0 - 30 && u < b.u1 + 30 && D > b.D0 * 0.97 && D < b.D1 * 1.03);
+
+type Shape = { y: number; layer: number; fill: string; d: string; opacity?: number };
+const circleD = (x: number, y: number, r: number) =>
+  `M${r2(x - r)},${r2(y)}a${r2(r)},${r2(r)} 0 1,0 ${r2(2 * r)},0a${r2(r)},${r2(r)} 0 1,0 ${r2(-2 * r)},0`;
+const rectD = (x: number, y: number, w: number, h: number) => `M${r2(x)},${r2(y)}h${r2(w)}v${r2(h)}h${r2(-w)}Z`;
+const quadD = (a: { x: number; y: number }, b: { x: number; y: number }, c: { x: number; y: number }, d: { x: number; y: number }) =>
+  `M${r2(a.x)},${r2(a.y)}L${r2(b.x)},${r2(b.y)}L${r2(c.x)},${r2(c.y)}L${r2(d.x)},${r2(d.y)}Z`;
+
+export const canopyPaths: { d: string; fill: string; opacity?: number }[] = (() => {
+  const rand = mulberry32(2612);
+  const pick = <T,>(a: T[]) => a[Math.floor(rand() * a.length)];
+  const ground: Shape[] = []; // streets, ovals, car parks: lie flat, drawn first
+  const shapes: Shape[] = []; // trees and buildings, drawn back to front
+  const tree = (x: number, y: number, r: number) => {
+    const dir = x < SUN_X ? 1 : -1;
+    shapes.push({ y: y + r * 0.5, layer: 0, fill: pick(GREENS), d: circleD(x, y, r) });
+    if (rand() < 0.7) shapes.push({ y: y + r * 0.5, layer: 1, fill: pick(GREEN_HI), d: circleD(x + dir * r * 0.28, y - r * 0.34, r * 0.52), opacity: 0.55 });
+  };
+  const building = (cx: number, base: number, w: number, h: number, roof: string | null) => {
+    const x = cx - w / 2;
+    const y = base - h;
+    shapes.push({ y: base, layer: 2, fill: "var(--s-stone)", d: rectD(x, y, w, h) });
+    shapes.push({ y: base, layer: 3, fill: "var(--s-shade)", d: rectD(cx < SUN_X ? x : x + w * 0.6, y, w * 0.4, h), opacity: 0.55 });
+    if (roof) {
+      shapes.push({ y: base, layer: 4, fill: roof, d: `M${r2(x - h * 0.25)},${r2(y)}L${r2(cx)},${r2(y - h * 0.7)}L${r2(x + w + h * 0.25)},${r2(y)}Z` });
+    } else {
+      shapes.push({ y: base, layer: 4, fill: "#e9e4da", d: rectD(x - 0.5, y - 1, w + 1, 1.4) }); // flat roof edge
+    }
+  };
+
+  // Suburbs: rows of streets across the view (constant D) and side streets running away
+  // from the viewer (constant u), homes on both sides of each street, trees in the backyards.
+  for (const b of SUBURBS) {
+    const rows: number[] = [];
+    for (let D = b.D0; D <= b.D1; D *= 1.24) rows.push(D);
+    const sideStreets: number[] = [];
+    for (let u = b.u0 + 380; u < b.u1 - 200; u += 420 + rand() * 120) sideStreets.push(u);
+    const shopRow = b.shops ? Math.floor(rows.length / 2) : -1;
+    const ovalRow = b.oval ? Math.max(0, Math.floor(rows.length / 2) - 1) : -1;
+    const featureU = (b.u0 + b.u1) / 2;
+
+    // Streets.
+    for (const D of rows) {
+      const a = toScreen(b.u0, D);
+      const c = toScreen(b.u1, D);
+      const w = Math.max(0.7, 4.2 / D);
+      ground.push({ y: a.y, layer: 0, fill: STREET, d: rectD(a.x, a.y - w / 2, c.x - a.x, w) });
+    }
+    for (const u of sideStreets) {
+      const near = toScreen(u, b.D0);
+      const far = toScreen(u, b.D1);
+      const wn = 4.2 / b.D0 / 2;
+      const wf = 4.2 / b.D1 / 2;
+      ground.push({ y: near.y, layer: 0, fill: STREET, d: quadD({ x: far.x - wf, y: far.y }, { x: far.x + wf, y: far.y }, { x: near.x + wn, y: near.y }, { x: near.x - wn, y: near.y }) });
+    }
+
+    rows.forEach((D, ri) => {
+      const next = rows[ri + 1] ?? D * 1.24;
+      // Street trees on the nature strip, in front of the far-side homes.
+      for (let u = b.u0 + 40; u < b.u1 - 40; u += 70 + rand() * 30) {
+        if (sideStreets.some((sx) => Math.abs(u - sx) < 40)) continue;
+        const p = toScreen(u, D * 1.012);
+        tree(p.x, p.y - 2 / D, (7 + rand() * 3) / D);
+      }
+      // Oval: a playing field filling the block behind this street, around the middle.
+      if (ri === ovalRow) {
+        const mid = toScreen(featureU, (D + next) / 2);
+        const rx = 150 / D;
+        const ry = Math.max(2.5, toScreen(featureU, D).y - toScreen(featureU, next).y) * 0.36;
+        ground.push({ y: mid.y, layer: 1, fill: "#8fae66", d: `M${r2(mid.x - rx)},${r2(mid.y)}a${r2(rx)},${r2(ry)} 0 1,0 ${r2(2 * rx)},0a${r2(rx)},${r2(ry)} 0 1,0 ${r2(-2 * rx)},0` });
+        ground.push({ y: mid.y, layer: 2, fill: "#d8c39a", d: rectD(mid.x - 1.2 / D, mid.y - ry * 0.3, 2.4 / D + 0.4, ry * 0.6) });
+      }
+      for (const side of [1, -1] as const) {
+        // side 1: homes on the far side of the street (higher on screen); -1: near side.
+        const Dh = side === 1 ? D * 1.035 : D * 0.975;
+        const base = toScreen(0, Dh).y + (side === 1 ? 0 : (6.5 / Dh) * 0.62);
+        for (let u = b.u0 + 24; u < b.u1 - 24; ) {
+          const step = 46 + rand() * 8;
+          if (sideStreets.some((sx) => Math.abs(u - sx) < 34)) {
+            u += step;
+            continue;
+          }
+          if (ri === ovalRow && side === 1 && Math.abs(u - featureU) < 170) {
+            u += step;
+            continue;
+          }
+          const p = toScreen(u, Dh);
+          // Local shops: one long flat-roofed building with a car park in front.
+          if (ri === shopRow && side === 1 && Math.abs(u - featureU) < 110) {
+            if (Math.abs(u - featureU) < step / 2) {
+              const w = 200 / Dh;
+              const h = 7 / Dh;
+              ground.push({ y: base, layer: 1, fill: "#b9b3a8", d: rectD(p.x - w / 2, base - 0.2, w, Math.max(1.5, 3 / Dh)) });
+              building(p.x, base - 0.4, w * 0.9, h, null);
+            }
+            u += step;
+            continue;
+          }
+          if (rand() < 0.1) {
+            tree(p.x, base - 5 / Dh, 13 / Dh); // a garden instead of a house
+          } else {
+            const w = (24 + rand() * 6) / Dh;
+            building(p.x, base, w, w * 0.6, pick(ROOFS));
+          }
+          u += step;
+        }
+      }
+      // Backyard trees between this street's far-side homes and the next street's near-side homes.
+      if (ri < rows.length - 1 && ri !== ovalRow) {
+        const Dm = Math.sqrt(D * next);
+        for (let u = b.u0 + 20; u < b.u1 - 20; u += 22 + rand() * 18) {
+          if (rand() < 0.12) continue;
+          const p = toScreen(u + (rand() - 0.5) * 20, Dm * (0.97 + rand() * 0.06));
+          tree(p.x, p.y, (12 + rand() * 6) / Dm);
+        }
+      }
+    });
+  }
+
+  // Belts of gum canopy everywhere else north of the lake.
+  let y = 614;
+  while (y < 906) {
+    const d = (y - 606) / 294;
+    const dy = 5 + d * 11;
+    const dx = 8 + d * 18;
+    for (let x = -20 + rand() * dx; x < 1620; x += dx * (0.7 + rand() * 0.6)) {
+      const jy = y + (rand() - 0.5) * dy * 0.8;
+      if (jy <= 800 && Math.abs(x - CX) < paradeHalf(jy) + dx * 0.9) continue; // Anzac Parade and its avenue
+      if (jy > 800 && Math.abs(x - CX) < 130) continue; // War Memorial grounds
+      if (x > 1020 && x < 1320 && jy < 646) continue; // in front of Civic's towers
+      const g = toGround(x, jy);
+      if (inSuburb(g.u, g.D)) continue;
+      tree(x, jy, dx * (0.7 + rand() * 0.4));
+    }
+    y += dy;
+  }
+
+  // Anzac Parade's avenue: two rows of trees on each side.
+  for (let ay = 612; ay < 800; ) {
+    const r = 2 + ((ay - 606) / 294) * 9;
+    for (const side of [-1, 1]) {
+      for (const row of [0, 1]) tree(CX + side * (paradeHalf(ay) + r * (0.9 + row * 1.5)), ay + row * r * 0.3, r * (0.9 + rand() * 0.2));
+    }
+    ay += r * 1.1;
+  }
+
+  // Combine into a few hundred paths: ground first, then objects in 10px distance bands,
+  // one path per colour and layer within each band.
+  const out: { d: string; fill: string; opacity?: number }[] = [];
+  const flush = (list: Shape[]) => {
+    const by = new Map<string, { fill: string; opacity?: number; d: string }>();
+    for (const sh of [...list].sort((a, b) => a.layer - b.layer)) {
+      const key = `${sh.layer}|${sh.fill}|${sh.opacity ?? 1}`;
+      const cur = by.get(key);
+      if (cur) cur.d += sh.d;
+      else by.set(key, { fill: sh.fill, opacity: sh.opacity, d: sh.d });
+    }
+    out.push(...by.values());
+  };
+  flush(ground);
+  const bands = new Map<number, Shape[]>();
+  for (const sh of shapes) {
+    const k = Math.floor(sh.y / 10);
+    if (!bands.has(k)) bands.set(k, []);
+    bands.get(k)!.push(sh);
+  }
+  for (const k of [...bands.keys()].sort((a, b) => a - b)) flush(bands.get(k)!);
+  return out;
+})();
