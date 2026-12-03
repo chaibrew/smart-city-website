@@ -17,7 +17,7 @@ export default function CalculatorsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Calculators", path: "/calculators" }])) }} />
-      <PageHeader eyebrow="Calculators" title={<>Run the numbers, <em>then run them by us.</em></>} />
+      <PageHeader flora="waratah" eyebrow="Calculators" title={<>Run the numbers, <em>then run them by us.</em></>} />
       <div className="mx-auto max-w-7xl space-y-16 sm:space-y-24 px-5 pb-16 sm:px-8">
         <section>
           <SectionHeading title="Repayment calculator" intro="See your repayments for any loan amount, rate and term." />

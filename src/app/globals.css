@@ -276,3 +276,49 @@ body {
 }
 @keyframes acc-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
 @keyframes acc-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+
+/* ---------- Bush creatures and flora (decorative) ---------- */
+/* Origins are set per element in viewBox pixels (style transform-origin), so rotations pivot at a neck or stem. */
+.bird-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: bird-blink var(--blink, 5.5s) ease-in-out infinite;
+}
+.bird-tilt { animation: bird-tilt 8s ease-in-out infinite; }
+.bird-hop { animation: bird-hop 8s ease-in-out infinite; }
+.bird-tail { animation: bird-tail 4s ease-in-out infinite; }
+.owl-turn { animation: owl-turn 12s ease-in-out infinite; }
+.flora-sway { animation: flora-sway 9s ease-in-out infinite; }
+.group:hover .bird-tilt { animation-duration: 3s; }
+@keyframes bird-blink {
+  0%, 90%, 100% { transform: scaleY(0); }
+  93%, 95% { transform: scaleY(1); }
+}
+@keyframes bird-tilt {
+  0%, 20% { transform: rotate(0deg); }
+  27%, 42% { transform: rotate(-18deg); }
+  49%, 60% { transform: rotate(9deg); }
+  67%, 100% { transform: rotate(0deg); }
+}
+@keyframes bird-hop {
+  0%, 72%, 100% { transform: translateY(0); }
+  75% { transform: translateY(-4px); }
+  78% { transform: translateY(0); }
+  81% { transform: translateY(-2px); }
+  84% { transform: translateY(0); }
+}
+@keyframes bird-tail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes owl-turn {
+  0%, 28% { transform: rotate(0deg) translateX(0); }
+  36%, 52% { transform: rotate(-13deg) translateX(-2px); }
+  60%, 78% { transform: rotate(11deg) translateX(2px); }
+  86%, 100% { transform: rotate(0deg) translateX(0); }
+}
+@keyframes flora-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}

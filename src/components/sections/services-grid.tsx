@@ -1,4 +1,5 @@
 import { SpotlightCard } from "@/components/reactbits/spotlight-card";
+import { BushBird } from "@/components/bush/bush-bird";
 import { ServiceIcon } from "@/components/service-icon";
 import { services } from "@/lib/services";
 import { cn } from "@/lib/utils";
@@ -12,14 +13,15 @@ export function ServicesGrid({ limit, heading = true }: { limit?: number; headin
   return (
     <section className="mx-auto max-w-7xl px-5 sm:px-8">
       {heading && (
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div className="relative mb-12 flex flex-wrap items-end justify-between gap-6">
+          <BushBird className="absolute bottom-10 right-4 hidden w-[300px] xl:block 2xl:right-16 2xl:w-[330px]" />
           <SectionHeading
             eyebrow="How we help"
             title={<>Whatever you&apos;re buying, <em>we&apos;ve done it too.</em></>}
             intro="Home loans first, and the rest of life's finance alongside. One local team that knows your story."
           />
           {limit && (
-            <Link href="/services" className="group inline-flex min-h-11 items-center gap-1.5 text-ink hover:text-brand">
+            <Link href="/services" className="group relative inline-flex min-h-11 items-center gap-1.5 text-ink hover:text-brand">
               All {services.length} services <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           )}

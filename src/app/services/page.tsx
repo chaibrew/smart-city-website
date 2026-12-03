@@ -25,7 +25,7 @@ export default function ServicesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])) }} />
-      <PageHeader eyebrow="Services" title={<>Finance for <em>every chapter.</em></>} intro="From your first home to your first commercial premises, we compare the market and look after the detail." />
+      <PageHeader flora="gum" eyebrow="Services" title={<>Finance for <em>every chapter.</em></>} intro="From your first home to your first commercial premises, we compare the market and look after the detail." />
       <div className="mx-auto max-w-7xl space-y-16 sm:space-y-24 px-5 pb-20 sm:pb-28 sm:px-8">
         {groups.map((g) => (
           <section key={g.k}>

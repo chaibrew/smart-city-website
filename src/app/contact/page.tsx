@@ -21,7 +21,7 @@ export default function ContactPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])) }} />
-      <PageHeader eyebrow="Contact" title={<>Let&apos;s have <em>a chat.</em></>} intro="Fill in the form and we'll call you back, usually the same business day. Prefer to talk now? Call us." />
+      <PageHeader flora="waratah" eyebrow="Contact" title={<>Let&apos;s have <em>a chat.</em></>} intro="Fill in the form and we'll call you back, usually the same business day. Prefer to talk now? Call us." />
       <section id="enquire" className="mx-auto grid max-w-7xl scroll-mt-28 grid-cols-1 gap-12 px-5 pb-20 sm:pb-28 sm:px-8 lg:grid-cols-5">
         <div className="min-w-0 lg:col-span-3"><EnquiryForm /></div>
         <aside className="min-w-0 space-y-3 lg:col-span-2">
