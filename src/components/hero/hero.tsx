@@ -150,6 +150,12 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 -z-0 bg-[radial-gradient(60%_62%_at_14%_44%,color-mix(in_oklab,var(--s-scrim)_var(--s-scrim-o),transparent),transparent_72%)] max-lg:bg-[radial-gradient(110%_55%_at_50%_30%,color-mix(in_oklab,var(--s-scrim)_var(--s-scrim-o),transparent),transparent_78%)]"
       />
 
+      {/* Sunrise only: a soft cream wash behind the left-hand copy on wide screens */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-0 hidden bg-[linear-gradient(90deg,color-mix(in_oklab,var(--bg)_55%,transparent)_0%,color-mix(in_oklab,var(--bg)_34%,transparent)_30%,transparent_52%)] lg:block dark:hidden"
+      />
+
       {/* Copy */}
       <motion.div style={{ y: textY, opacity: textO }} className="relative z-10 mx-auto flex h-full max-w-7xl flex-col px-5 pt-28 sm:px-8 lg:justify-start lg:pt-[19svh]">
         <div className="max-w-2xl max-lg:mx-auto max-lg:text-center">
@@ -207,7 +213,7 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0 }}
             animate={headline ? { opacity: 1 } : undefined}
             transition={{ delay: fast ? 0 : 1, duration: 0.8 }}
-            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-ink-soft hover:text-ink max-lg:justify-center sm:mt-7"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-ink-soft [text-shadow:0_1px_10px_var(--s-scrim)] hover:text-ink max-lg:justify-center sm:mt-7"
           >
             <span className="flex text-accent">
               {Array.from({ length: 5 }).map((_, i) => (
@@ -222,7 +228,7 @@ export function Hero() {
       </motion.div>
 
       {/* Fade into the page */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-b from-transparent to-bg" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-b from-transparent via-bg/60 to-bg dark:h-12 dark:via-transparent" />
     </section>
   );
 }

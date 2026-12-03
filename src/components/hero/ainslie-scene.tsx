@@ -12,13 +12,22 @@ import {
   nodes,
   paradeLamps,
   paths,
+  homes,
+  rollingHills,
+  sparkles,
   suburbs,
+  SUN,
   tower,
   towerLights,
   triangleBlocks,
 } from "./scene-data";
 
 const VB = "0 0 1600 900";
+
+/** Shade on the side of a building facing away from the sun (sunrise only; invisible at night). */
+const shade = { fill: "var(--s-shade)", style: { opacity: "var(--s-shade-o)" } as CSSProperties };
+/** Which side of something at x faces away from the sun. */
+const awaySide = (x: number) => (x < SUN.x ? "left" : "right");
 const svgCls = "absolute inset-0 size-full overflow-visible";
 
 const lampStyle = (l: Light): CSSProperties =>
@@ -56,6 +65,32 @@ const reflectionSources: Light[] = [
   { x: tower.x, y: 294, r: 2.5, delay: 2.3 },
 ];
 
+/** A home: stone walls, terracotta roof, shaded on the side away from the sun. */
+function Home({ x, y, w, h, left }: { x: number; y: number; w: number; h: number; left: boolean }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} fill="var(--s-stone)" />
+      <rect x={left ? x : x + w * 0.6} y={y} width={w * 0.4} height={h} fill="var(--s-shade)" opacity="0.55" />
+      <path d={`M${x - h * 0.25},${y} L${x + w / 2},${y - h * 0.7} L${x + w + h * 0.25},${y} Z`} fill="var(--s-roof)" />
+    </g>
+  );
+}
+
+/** Telstra Tower's silhouette, drawn once lit and once clipped for its shaded side. */
+function TowerShape() {
+  return (
+    <>
+      <path d={`M${tower.x - 5},${tower.base} L${tower.x - 2.4},284 L${tower.x + 2.4},284 L${tower.x + 5},${tower.base} Z`} />
+      <rect x={tower.x - 10} y="256" width="20" height="6" rx="2" />
+      <rect x={tower.x - 19} y="263" width="38" height="7" rx="2.5" />
+      <rect x={tower.x - 16} y="272" width="32" height="5" rx="2" />
+      <rect x={tower.x - 13} y="279" width="26" height="4" rx="2" />
+      <rect x={tower.x - 1.6} y="220" width="3.2" height="37" />
+      <rect x={tower.x - 0.6} y="194" width="1.2" height="27" />
+    </>
+  );
+}
+
 export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean; reduce: boolean }) {
   return (
     <svg viewBox={VB} preserveAspectRatio="xMidYMax slice" className={svgCls} aria-hidden>
@@ -68,6 +103,24 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
           <stop offset="0%" stopColor="var(--s-sun)" stopOpacity="0.9" />
           <stop offset="100%" stopColor="var(--s-sun)" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id="sunHalo">
+          <stop offset="0%" stopColor="#fff3d4" stopOpacity="0.95" />
+          <stop offset="22%" stopColor="#ffdc9c" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#ffc27a" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="bmShade" gradientUnits="userSpaceOnUse" x1="1090" y1="0" x2="1250" y2="0">
+          <stop offset="0%" stopColor="var(--s-bm-lit)" />
+          <stop offset="100%" stopColor="var(--s-bm)" />
+        </linearGradient>
+        <clipPath id="towerShadeClip">
+          <rect x={tower.x} y="0" width="60" height="900" />
+        </clipPath>
+        <clipPath id="axisShadeClip">
+          <rect x={CX - 140} y="0" width="140" height="900" />
+        </clipPath>
+        <filter id="mistBlur" x="-20%" y="-200%" width="140%" height="500%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
         <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="2.4" result="b" />
           <feMerge>
@@ -80,6 +133,12 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
       <rect x="-400" y="120" width="2400" height="420" fill="url(#horizon)" />
       <rect x="-400" y="0" width="2400" height="600" fill="url(#sun)" />
 
+      {/* Rising sun behind the ranges (sunrise only) */}
+      <g style={{ opacity: "var(--s-sunrise-o)" }}>
+        <circle cx={SUN.x} cy={SUN.y} r="210" fill="url(#sunHalo)" />
+        <circle cx={SUN.x} cy={SUN.y} r="30" fill="#fff6e2" />
+      </g>
+
       {/* Hot air balloons: sunrise only */}
       <g style={{ opacity: "var(--s-balloon-o)" }}>
         {balloons.map((b, i) => (
@@ -88,7 +147,7 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
             className={reduce ? "" : "animate-balloon"}
             style={{ "--bx": `${b.bx}px`, "--by": `${b.by}px`, "--bd": `${b.bd}s` } as CSSProperties}
           >
-            <g transform={`translate(${b.x} ${b.y}) scale(${b.s})`}>
+            <g transform={`translate(${b.x} ${b.y}) scale(${b.s})`} opacity={b.o}>
               <path d="M0,-34 C22,-34 30,-16 26,0 C22,14 10,22 6,30 L-6,30 C-10,22 -22,14 -26,0 C-30,-16 -22,-34 0,-34 Z" fill={b.hue[0]} />
               <path d="M0,-34 C10,-34 13,-16 11,0 C9,14 4,22 3,30 L-3,30 C-4,22 -9,14 -11,0 C-13,-16 -10,-34 0,-34 Z" fill={b.hue[1]} />
               <path d="M-26,0 C-22,14 -10,22 -6,30 L6,30 C10,22 22,14 26,0 Z" fill={b.hue[2]} opacity="0.55" />
@@ -109,17 +168,24 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
       <rect x="-200" y="400" width="2000" height="80" fill="url(#haze)" opacity="0.7" />
       <path d={paths.rangeNear} fill="var(--s-range-near)" />
       <rect x="-200" y="450" width="2000" height="70" fill="url(#haze)" opacity="0.45" />
+      {/* Morning mist in the valleys */}
+      <g filter="url(#mistBlur)" fill="#fff" style={{ opacity: "calc(var(--s-mist-o) * 0.6)" }}>
+        <ellipse cx="330" cy="470" rx="430" ry="9" />
+        <ellipse cx="1260" cy="466" rx="400" ry="8" />
+      </g>
 
       {/* Black Mountain and Telstra Tower */}
-      <path d={paths.blackMountain} fill="var(--s-bm)" />
+      <path d={paths.blackMountain} fill="url(#bmShade)" />
+      <g filter="url(#mistBlur)" fill="#fff" style={{ opacity: "calc(var(--s-mist-o) * 0.5)" }}>
+        <ellipse cx="1060" cy="528" rx="320" ry="10" />
+      </g>
       <g data-landmark="telstra-tower" transform={`translate(0 ${tower.dy})`}>
-        <path d={`M${tower.x - 5},${tower.base} L${tower.x - 2.4},284 L${tower.x + 2.4},284 L${tower.x + 5},${tower.base} Z`} fill="var(--s-tower)" />
-        <rect x={tower.x - 10} y="256" width="20" height="6" rx="2" fill="var(--s-tower)" />
-        <rect x={tower.x - 19} y="263" width="38" height="7" rx="2.5" fill="var(--s-tower)" />
-        <rect x={tower.x - 16} y="272" width="32" height="5" rx="2" fill="var(--s-tower)" />
-        <rect x={tower.x - 13} y="279" width="26" height="4" rx="2" fill="var(--s-tower)" />
-        <rect x={tower.x - 1.6} y="220" width="3.2" height="37" fill="var(--s-tower)" />
-        <rect x={tower.x - 0.6} y="194" width="1.2" height="27" fill="var(--s-tower)" />
+        <g fill="var(--s-tower)">
+          <TowerShape />
+        </g>
+        <g clipPath="url(#towerShadeClip)" {...shade}>
+          <TowerShape />
+        </g>
         <g filter="url(#glow)">
           <Lamps lights={towerLights} />
           <circle
@@ -144,6 +210,10 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
         <path d={`M${CX - 108},507 Q${CX},494 ${CX + 108},507 L${CX + 108},511 L${CX - 108},511 Z`} fill="var(--s-stone-dim)" />
         <path d={`M${CX - 96},506 Q${CX},484 ${CX + 96},506`} fill="none" stroke="var(--s-stone)" strokeWidth="1.6" />
         <rect x={CX - 26} y="500" width="52" height="8" fill="var(--s-stone)" />
+        <g clipPath="url(#axisShadeClip)" {...shade}>
+          <path d={`M${CX - 108},507 Q${CX},494 ${CX + 108},507 L${CX + 108},511 L${CX - 108},511 Z`} />
+          <rect x={CX - 26} y="500" width="52" height="8" />
+        </g>
         <g className="lit-stroke" stroke="var(--s-tower)" strokeWidth="1.1" style={{ "--d": "1.7s" } as CSSProperties}>
           <line x1={CX - 20} y1="503" x2={CX} y2="414" />
           <line x1={CX + 20} y1="503" x2={CX} y2="414" />
@@ -165,9 +235,21 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
       {/* Old Parliament House and the Parliamentary Triangle */}
       <rect x={CX - 42} y="540" width="84" height="11" fill="var(--s-stone)" />
       <rect x={CX - 14} y="536" width="28" height="5" fill="var(--s-stone)" />
+      <g clipPath="url(#axisShadeClip)" {...shade}>
+        <rect x={CX - 42} y="540" width="84" height="11" />
+        <rect x={CX - 14} y="536" width="28" height="5" />
+      </g>
       {triangleBlocks.map((b, i) => (
-        <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill="var(--s-stone-dim)" />
+        <g key={i}>
+          <rect x={b.x} y={b.y} width={b.w} height={b.h} fill="var(--s-stone)" />
+          <rect x={awaySide(b.x) === "left" ? b.x : b.x + b.w * 0.55} y={b.y} width={b.w * 0.45} height={b.h} {...shade} />
+        </g>
       ))}
+      <g style={{ opacity: "var(--s-home-o)" }}>
+        {homes.filter((h) => !h.near).map((h, i) => (
+          <Home key={i} {...h} />
+        ))}
+      </g>
       <g filter="url(#glow)">
         <Lamps lights={Array.from({ length: 12 }, (_, i) => ({ x: CX - 36 + i * 6.5, y: 546, r: 0.9, delay: 1.5 + i * 0.015 }))} />
         <Lamps lights={suburbs.filter((s) => s.y >= 532 && s.y < 590)} />
@@ -178,6 +260,11 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
         />
       </g>
 
+      {/* Mist hanging over the lake shore */}
+      <g filter="url(#mistBlur)" fill="#fff" style={{ opacity: "calc(var(--s-mist-o) * 0.45)" }}>
+        <ellipse cx="420" cy="566" rx="460" ry="9" />
+        <ellipse cx="1240" cy="562" rx="420" ry="8" />
+      </g>
     </svg>
   );
 });
@@ -209,6 +296,11 @@ export const MidLayer = memo(function MidLayer({ reduce, linesProgress }: { redu
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+        <radialGradient id="glint">
+          <stop offset="0%" stopColor="#ffe9b0" stopOpacity="1" />
+          <stop offset="40%" stopColor="#f7b955" stopOpacity="0.75" />
+          <stop offset="100%" stopColor="#f0a040" stopOpacity="0" />
+        </radialGradient>
         <linearGradient id="net" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stopColor="var(--s-net)" stopOpacity="0.2" />
           <stop offset="50%" stopColor="var(--s-net)" stopOpacity="1" />
@@ -219,6 +311,23 @@ export const MidLayer = memo(function MidLayer({ reduce, linesProgress }: { redu
       <path d={paths.lake} fill="url(#lake)" />
       {/* Morning mist on the lake */}
       <ellipse cx={CX} cy="590" rx="900" ry="12" fill="#ffffff" style={{ opacity: "calc(var(--s-mist-o) * 0.5)" }} />
+      {/* The sun's reflection and glitter on the water (sunrise only) */}
+      <g clipPath="url(#lakeClip)" style={{ opacity: "var(--s-sunrise-o)" }}>
+        <ellipse cx={SUN.x} cy="596" rx="150" ry="16" fill="url(#glint)" />
+        {sparkles.map((p, i) => (
+          <rect
+            key={i}
+            x={p.x}
+            y={p.y}
+            width={p.w}
+            height="1.1"
+            rx="0.5"
+            fill="#fffaf0"
+            className={reduce ? "" : "animate-twinkle"}
+            style={{ opacity: p.o, "--o": p.o, "--tw": `${p.tw}s` } as CSSProperties}
+          />
+        ))}
+      </g>
 
       {/* Reflections: light streaks below each lit point on the far shore, rippled */}
       <g clipPath="url(#lakeClip)">
@@ -255,11 +364,20 @@ export const MidLayer = memo(function MidLayer({ reduce, linesProgress }: { redu
 
       {/* North shore */}
       <path d={paths.northLand} fill="var(--s-north)" />
+      {/* Rolling hills and valleys (sunrise only) */}
+      <g style={{ opacity: "var(--s-sunrise-o)" }}>
+        {rollingHills.map((h, i) => (
+          <path key={i} d={h.d} fill={h.fill} />
+        ))}
+      </g>
 
       {/* Civic */}
       <g data-landmark="civic">
         {civic.map((t, i) => (
-          <rect key={i} x={t.x} y={t.base - t.h} width={t.w} height={t.h} fill="var(--s-bm)" />
+          <g key={i}>
+            <rect x={t.x} y={t.base - t.h} width={t.w} height={t.h} fill="var(--s-civic)" />
+            <rect x={t.x + Math.round(t.w * 0.55)} y={t.base - t.h} width={t.w - Math.round(t.w * 0.55)} height={t.h} {...shade} />
+          </g>
         ))}
         <g filter="url(#glow2)">
           {civic.map((t, i) => (
@@ -335,6 +453,9 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
           <stop offset="0%" stopColor="var(--s-light)" stopOpacity="0.55" />
           <stop offset="100%" stopColor="var(--s-light)" stopOpacity="0" />
         </radialGradient>
+        <clipPath id="memorialShadeClip">
+          <rect x={CX - 140} y="0" width="140" height="900" />
+        </clipPath>
         <filter id="glow3" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="2" result="b" />
           <feMerge>
@@ -344,10 +465,10 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
         </filter>
       </defs>
 
-      {/* Daytime texture: gum trees and rooftops (sunrise only) */}
-      <g fill="var(--s-tree)" style={{ opacity: "var(--s-tex-o)" }}>
-        {suburbs.filter((s) => s.y >= 606).map((s, i) => (
-          <circle key={i} cx={s.x + 3} cy={s.y + 1} r={s.r * 2.2} />
+      {/* Homes (sunrise only): stone walls, terracotta roofs, shaded on the side away from the sun */}
+      <g style={{ opacity: "var(--s-home-o)" }}>
+        {homes.filter((h) => h.near).map((h, i) => (
+          <Home key={i} {...h} />
         ))}
       </g>
       {/* Suburbs north of the lake: Reid, Braddon, Campbell */}
@@ -372,6 +493,11 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
         <path d={`M${CX - 21},762 Q${CX},722 ${CX + 21},762 Z`} fill="#4f8c86" />
         <rect x={CX - 1} y="728" width="2" height="7" fill="var(--s-stone)" />
         <rect x={CX - 40} y="798" width="80" height="8" fill="#5a7f8f" opacity="0.6" />
+        <g clipPath="url(#memorialShadeClip)" {...shade}>
+          <rect x={CX - 112} y="806" width="224" height="22" />
+          <rect x={CX - 64} y="790" width="128" height="38" />
+          <rect x={CX - 22} y="760" width="44" height="32" />
+        </g>
         <g filter="url(#glow3)">
           <Lamps
             lights={[
@@ -395,7 +521,7 @@ export const ForegroundTrees = memo(function ForegroundTrees() {
   ];
   return (
     <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" className={svgCls} aria-hidden>
-      <g fill="var(--s-tree)">
+      <g fill="var(--s-fg-tree)">
         {blobs.map(([x, y, r], i) => (
           <g key={i}>
             <circle cx={x} cy={y} r={r} />
@@ -405,6 +531,7 @@ export const ForegroundTrees = memo(function ForegroundTrees() {
         ))}
         <rect x="0" y="880" width="1600" height="20" />
       </g>
+
     </svg>
   );
 });
