@@ -278,45 +278,34 @@ body {
 @keyframes acc-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
 
 /* ---------- Bush creatures and flora (decorative) ---------- */
+/* Drawn like natural-history plates: ink outlines over off-register colour washes.
+   The ink is dark on cream paper and a soft cream on the dark theme, so the linework always reads. */
+:root { --plate-ink: #2f2a2c; }
+.dark { --plate-ink: #d8ccb4; }
 /* Origins are set per element in viewBox pixels (style transform-origin), so rotations pivot at a neck or stem. */
 .bird-blink {
   transform-box: fill-box;
   transform-origin: 50% 0;
   transform: scaleY(0);
-  animation: bird-blink var(--blink, 5.5s) ease-in-out infinite;
+  animation: bird-blink var(--blink, 6.5s) ease-in-out infinite;
 }
-.bird-tilt { animation: bird-tilt 8s ease-in-out infinite; }
-.bird-hop { animation: bird-hop 8s ease-in-out infinite; }
-.bird-tail { animation: bird-tail 4s ease-in-out infinite; }
-.owl-turn { animation: owl-turn 12s ease-in-out infinite; }
+/* Calm: one slow, curious head tilt every 14s, otherwise still. */
+.bird-tilt { animation: bird-tilt 14s ease-in-out infinite; }
+.owl-turn { animation: owl-turn 16s ease-in-out infinite; }
 .flora-sway { animation: flora-sway 9s ease-in-out infinite; }
-.group:hover .bird-tilt { animation-duration: 3s; }
 @keyframes bird-blink {
-  0%, 90%, 100% { transform: scaleY(0); }
-  93%, 95% { transform: scaleY(1); }
+  0%, 92%, 100% { transform: scaleY(0); }
+  94%, 96% { transform: scaleY(1); }
 }
 @keyframes bird-tilt {
-  0%, 20% { transform: rotate(0deg); }
-  27%, 42% { transform: rotate(-18deg); }
-  49%, 60% { transform: rotate(9deg); }
-  67%, 100% { transform: rotate(0deg); }
-}
-@keyframes bird-hop {
-  0%, 72%, 100% { transform: translateY(0); }
-  75% { transform: translateY(-4px); }
-  78% { transform: translateY(0); }
-  81% { transform: translateY(-2px); }
-  84% { transform: translateY(0); }
-}
-@keyframes bird-tail {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(3deg); }
+  0%, 55% { transform: rotate(0deg); }
+  62%, 76% { transform: rotate(-14deg); }
+  84%, 100% { transform: rotate(0deg); }
 }
 @keyframes owl-turn {
-  0%, 28% { transform: rotate(0deg) translateX(0); }
-  36%, 52% { transform: rotate(-13deg) translateX(-2px); }
-  60%, 78% { transform: rotate(11deg) translateX(2px); }
-  86%, 100% { transform: rotate(0deg) translateX(0); }
+  0%, 40% { transform: rotate(0deg); }
+  48%, 62% { transform: rotate(-12deg); }
+  70%, 100% { transform: rotate(0deg); }
 }
 @keyframes flora-sway {
   0%, 100% { transform: rotate(-1.6deg); }
