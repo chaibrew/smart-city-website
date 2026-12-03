@@ -254,102 +254,112 @@ export const sparkles = Array.from({ length: 16 }, (_, i) => ({
 
 const SUN_X = 1000; // matches SUN.x
 
-// 13. Suburbs north of the lake (sunrise only): homes along curving streets, with gardens,
-// a park in each, fountains, a pond and a sports oval. Sized by distance from the lookout.
-// Uses its own random stream so nothing above changes.
-export type House = { x: number; y: number; w: number; h: number; left: boolean; roof: string };
-export type Suburb = {
-  streets: { d: string; w: number }[];
-  houses: House[];
-  trees: { x: number; y: number; r: number; c: string }[];
-  park?: { x: number; y: number; rx: number; ry: number };
-  fountain?: { x: number; y: number; s: number };
-  pond?: { x: number; y: number; rx: number; ry: number };
-  oval?: { x: number; y: number; rx: number; ry: number };
-};
+// 13. North of the lake at sunrise, as seen from Mount Ainslie: an almost continuous gum
+// canopy with roofs peeking through, a few open playing fields, and Anzac Parade lined
+// with autumn trees. Sized by distance from the lookout. Uses its own random stream so
+// nothing above changes. Sunrise only.
+export type CanopyItem =
+  | { kind: "tree"; x: number; y: number; r: number; c: string; hi?: { x: number; y: number; r: number; c: string } }
+  | { kind: "home"; x: number; y: number; w: number; h: number; left: boolean; roof: string };
 
-const ROOFS = ["var(--s-roof)", "#9a5a45", "#8a8290", "#b98a62"];
-const GARDEN = ["#5a7a40", "#6f8f4c", "#4e6b39", "#7d9a57"];
+const GREENS = ["#3e5a32", "#4a6a39", "#557540", "#36502f", "#5f7c45", "#465f36"];
+const GREEN_HI = ["#7f9450", "#8c9a55", "#77904c", "#96a05a"];
+const AUTUMN = ["#d98b3a", "#e3a447", "#c9702f", "#eab85a", "#b8642c"];
+const AUTUMN_HI = ["#f6cf7a", "#f8dc93", "#efb865"];
+const ROOFS = ["#e8e1d4", "#cfc8c0", "#b98a6a", "#d9d2c6", "#a9776a"];
 
-/** Is (x, y) on Anzac Parade or its verges? */
-const onParade = (x: number, y: number) => y < 820 && Math.abs(x - CX) < 14 + (90 * (y - 606)) / 194 + 34;
-/** Is (x, y) inside Civic or the War Memorial grounds? */
-const reserved = (x: number, y: number) =>
-  (x > 1010 && x < 1330 && y < 662) || (Math.abs(x - CX) < 175 && y > 735);
+/** Open playing fields among the trees. */
+export const fields = [
+  { x: 420, y: 652, rx: 26, ry: 8 },
+  { x: 1230, y: 712, rx: 30, ry: 10 },
+  { x: 1470, y: 668, rx: 22, ry: 7 },
+  { x: 300, y: 768, rx: 40, ry: 13 },
+  { x: 610, y: 700, rx: 22, ry: 8 },
+];
+const inField = (x: number, y: number) => fields.some((f) => ((x - f.x) / (f.rx + 2)) ** 2 + ((y - f.y) / (f.ry + 2)) ** 2 < 1);
+/** Half-width of Anzac Parade (with its verges) at height y. */
+const paradeHalf = (y: number) => 14 + (90 * (y - 606)) / 194;
 
-export const suburbs2: Suburb[] = (() => {
-  const rand = mulberry32(2602); // Ainslie's postcode
-  const plan: { cx: number; cy: number; r: number; streets: number; extra?: "fountain" | "pond" | "oval" }[] = [
-    { cx: 170, cy: 640, r: 120, streets: 3, extra: "fountain" }, // Reid
-    { cx: 440, cy: 652, r: 130, streets: 3, extra: "oval" }, // Braddon
-    { cx: 600, cy: 726, r: 90, streets: 3, extra: "fountain" }, // Ainslie
-    { cx: 330, cy: 760, r: 140, streets: 3, extra: "pond" }, // Dickson
-    { cx: 980, cy: 690, r: 80, streets: 3, extra: "fountain" }, // Campbell
-    { cx: 1220, cy: 715, r: 120, streets: 3, extra: "oval" }, // Russell
-    { cx: 1460, cy: 670, r: 110, streets: 3, extra: "pond" }, // Duntroon
-    { cx: 1080, cy: 800, r: 110, streets: 3, extra: "fountain" }, // Hackett
-  ];
-  return plan.map(({ cx, cy, r, streets: n, extra }) => {
-    const s = 0.8 + ((cy - 606) / 294) * 1.4; // perspective scale
-    const sub: Suburb = { streets: [], houses: [], trees: [] };
-    const gap = 22 * s;
-    const pickGreen = () => GARDEN[Math.floor(rand() * GARDEN.length)];
-    for (let i = 0; i < n; i++) {
-      const y0 = cy + (i - (n - 1) / 2) * gap;
-      const half = r * (0.7 + 0.3 * Math.cos(((i - (n - 1) / 2) / n) * Math.PI)) * (0.8 + rand() * 0.25);
-      const x0 = cx - half + (rand() - 0.5) * 20 * s;
-      const x1 = cx + half + (rand() - 0.5) * 20 * s;
-      const tilt = (rand() - 0.5) * 0.12; // streets are not all parallel
-      const bend = (rand() - 0.5) * 28 * s; // and they curve
-      const yAt = (x: number) => {
-        const t = (x - x0) / (x1 - x0);
-        return y0 + tilt * (x - cx) + bend * 4 * t * (1 - t);
-      };
-      const mx = (x0 + x1) / 2;
-      sub.streets.push({
-        d: `M${r2(x0)},${r2(yAt(x0))} Q${r2(mx)},${r2(yAt(mx) * 2 - (yAt(x0) + yAt(x1)) / 2)} ${r2(x1)},${r2(yAt(x1))}`,
-        w: r2(1.8 * s),
-      });
-      // Homes face the street on its upper side, with uneven gaps, gardens and trees between them.
-      let x = x0 + 6 * s;
-      while (x < x1 - 6 * s) {
-        const sy = yAt(x);
-        const w = r2((6.5 + rand() * 2.5) * s);
-        if (onParade(x, sy) || reserved(x, sy)) {
-          x += w + 4 * s;
-          continue;
-        }
-        if (rand() < 0.16) {
-          // A gap: a garden with a couple of trees.
-          sub.trees.push({ x: r2(x), y: r2(sy - 5 * s), r: r2(3.4 * s), c: pickGreen() });
-          if (rand() < 0.6) sub.trees.push({ x: r2(x + 3 * s), y: r2(sy - 8 * s), r: r2(2.8 * s), c: pickGreen() });
-          x += 9 * s;
-          continue;
-        }
-        const h = r2(w * 0.62);
-        const setback = (1.6 + rand() * 1.6) * s;
-        sub.houses.push({ x: r2(x - w / 2), y: r2(sy - h - setback), w, h, left: x < SUN_X, roof: ROOFS[Math.floor(rand() * ROOFS.length)] });
-        // Back-garden tree behind the house, sometimes one beside it.
-        if (rand() < 0.55) sub.trees.push({ x: r2(x + (rand() - 0.5) * w), y: r2(sy - h - setback - 3 * s), r: r2((2.4 + rand() * 1.8) * s), c: pickGreen() });
-        if (rand() < 0.3) sub.trees.push({ x: r2(x + w / 2 + 1.5 * s), y: r2(sy - 2.5 * s), r: r2((1.6 + rand()) * s), c: pickGreen() });
-        x += w + (2.5 + rand() * 3) * s;
+export const canopy: CanopyItem[] = (() => {
+  const rand = mulberry32(2612);
+  const pick = <T,>(a: T[]) => a[Math.floor(rand() * a.length)];
+  const items: CanopyItem[] = [];
+  const tree = (x: number, y: number, r: number, autumn: boolean) => {
+    const dir = x < SUN_X ? 1 : -1; // sunlit side faces the sun
+    items.push({
+      kind: "tree",
+      x: r2(x),
+      y: r2(y),
+      r: r2(r),
+      c: autumn ? pick(AUTUMN) : pick(GREENS),
+      hi: rand() < 0.7 ? { x: r2(x + dir * r * 0.28), y: r2(y - r * 0.34), r: r2(r * 0.52), c: autumn ? pick(AUTUMN_HI) : pick(GREEN_HI) } : undefined,
+    });
+  };
+
+  // The canopy, row by row from the lake shore to the lookout.
+  let y = 614;
+  while (y < 906) {
+    const d = (y - 606) / 294;
+    const dy = 5 + d * 11;
+    const dx = 8 + d * 18;
+    for (let x = -20 + rand() * dx; x < 1620; x += dx * (0.7 + rand() * 0.6)) {
+      const jy = y + (rand() - 0.5) * dy * 0.8;
+      if (jy <= 800 && Math.abs(x - CX) < paradeHalf(jy) + dx * 0.9) continue; // Anzac Parade and its avenue
+      if (jy > 800 && Math.abs(x - CX) < 130) continue; // War Memorial grounds
+      if (x > 1020 && x < 1320 && jy < 646) continue; // in front of Civic's towers
+      if (inField(x, jy)) continue;
+      if (rand() < 0.09) {
+        const w = r2((4 + d * 9) * (0.8 + rand() * 0.5));
+        items.push({ kind: "home", x: r2(x - w / 2), y: r2(jy - w * 0.6), w, h: r2(w * 0.6), left: x < SUN_X, roof: pick(ROOFS) });
+      } else {
+        tree(x, jy, dx * (0.7 + rand() * 0.4), rand() < 0.05);
       }
     }
-    // Park at the end of the suburb nearest the parade, with the suburb's feature in it.
-    const free = (x: number) => !onParade(x, cy) && !reserved(x, cy) && x > 20 && x < 1580;
-    const near = cx + (cx < CX ? 1 : -1) * (r + 22 * s);
-    const far = cx - (cx < CX ? 1 : -1) * (r + 22 * s);
-    const px = free(near) ? near : far;
-    if (free(px)) {
-      sub.park = { x: r2(px), y: r2(cy), rx: r2(24 * s), ry: r2(11 * s) };
-      if (extra === "fountain") sub.fountain = { x: r2(px), y: r2(cy + 1 * s), s: r2(s * 1.5) };
-      if (extra === "pond") sub.pond = { x: r2(px), y: r2(cy + 1 * s), rx: r2(14 * s), ry: r2(5.5 * s) };
-      if (extra === "oval") sub.oval = { x: r2(px), y: r2(cy), rx: r2(18 * s), ry: r2(8 * s) };
-      for (let k = 0; k < 6; k++) {
-        const a = (k / 6) * Math.PI * 2 + rand();
-        sub.trees.push({ x: r2(px + Math.cos(a) * 23 * s), y: r2(cy + Math.sin(a) * 10 * s), r: r2(3.6 * s), c: GARDEN[k % GARDEN.length] });
+    y += dy;
+  }
+
+  // Anzac Parade's avenue: two rows of autumn trees on each side.
+  for (let ay = 612; ay < 800; ) {
+    const d = (ay - 606) / 294;
+    const r = 2 + d * 9;
+    for (const side of [-1, 1]) {
+      for (const row of [0, 1]) {
+        tree(CX + side * (paradeHalf(ay) + r * (0.9 + row * 1.5)), ay + row * r * 0.3, r * (0.9 + rand() * 0.2), rand() < 0.85);
       }
     }
-    return sub;
-  });
+    ay += r * 1.1;
+  }
+
+  return items.sort((a, b) => (a.kind === "tree" ? a.y + a.r * 0.5 : a.y + a.h) - (b.kind === "tree" ? b.y + b.r * 0.5 : b.y + b.h));
+})();
+
+// The canopy has thousands of trees, so it is drawn as a few hundred combined paths: one per
+// colour within each distance band (back to front), instead of one element per tree.
+const circleD = (x: number, y: number, r: number) =>
+  `M${r2(x - r)},${y}a${r},${r} 0 1,0 ${r2(2 * r)},0a${r},${r} 0 1,0 ${r2(-2 * r)},0`;
+export const canopyPaths: { d: string; fill: string; opacity?: number }[] = (() => {
+  const out: { d: string; fill: string; opacity?: number }[] = [];
+  const BAND = 24;
+  const bands = new Map<number, CanopyItem[]>();
+  for (const c of canopy) {
+    const k = Math.floor((c.kind === "tree" ? c.y : c.y + c.h) / BAND);
+    if (!bands.has(k)) bands.set(k, []);
+    bands.get(k)!.push(c);
+  }
+  for (const k of [...bands.keys()].sort((a, b) => a - b)) {
+    const group = (entries: [string, string][], opacity?: number) => {
+      const by = new Map<string, string>();
+      for (const [fill, d] of entries) by.set(fill, (by.get(fill) ?? "") + d);
+      for (const [fill, d] of by) out.push({ d, fill, opacity });
+    };
+    const items = bands.get(k)!;
+    const trees = items.filter((c): c is Extract<CanopyItem, { kind: "tree" }> => c.kind === "tree");
+    const homesIn = items.filter((c): c is Extract<CanopyItem, { kind: "home" }> => c.kind === "home");
+    group(trees.map((t) => [t.c, circleD(t.x, t.y, t.r)]));
+    group(trees.filter((t) => t.hi).map((t) => [t.hi!.c, circleD(t.hi!.x, t.hi!.y, t.hi!.r)]), 0.55);
+    group(homesIn.map((h) => ["var(--s-stone)", `M${h.x},${h.y}h${h.w}v${h.h}h${-h.w}Z`]));
+    group(homesIn.map((h) => ["var(--s-shade)", `M${r2(h.left ? h.x : h.x + h.w * 0.6)},${h.y}h${r2(h.w * 0.4)}v${h.h}h${r2(-h.w * 0.4)}Z`]), 0.55);
+    group(homesIn.map((h) => [h.roof, `M${r2(h.x - h.h * 0.25)},${h.y}L${r2(h.x + h.w / 2)},${r2(h.y - h.h * 0.7)}L${r2(h.x + h.w + h.h * 0.25)},${h.y}Z`]));
+  }
+  return out;
 })();

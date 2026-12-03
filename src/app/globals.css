@@ -27,11 +27,11 @@
   --s-sky-mid: #f1cdb6;
   --s-sky-hor: #ffcb85;
   --s-sun: #ffd9a0;
-  --s-range-far: #c2b9d3;
-  --s-range-mid: #a9a3c4;
-  --s-range-near: #8f8eae;
-  --s-bm: #5d6b68;
-  --s-bm-lit: #94a088;
+  --s-range-far: #dcb39f;
+  --s-range-mid: #c4927f;
+  --s-range-near: #9e7d72;
+  --s-bm: #4f5d4a;
+  --s-bm-lit: #96985f;
   /* Buildings: one lighting model. Walls are sunlit stone; the side facing away from the sun gets --s-shade. */
   --s-civic: #efe4cf;
   --s-shade: #8b87a3;
@@ -41,7 +41,7 @@
   --s-hill-a: #728c52;
   --s-hill-b: #617b47;
   --s-south: #7f8d72;
-  --s-north: #65744f;
+  --s-north: #4b6539;
   --s-tree: #2c3826;
   --s-fg-tree: #526d3d;
   --s-lake: #9fbbd9;
@@ -49,8 +49,8 @@
   --s-stone: #efe4cf;
   --s-stone-dim: #d9c9ac;
   --s-tower: #aaa5ad;
-  --s-gravel: #b9876a;
-  --s-grass: #6f8a4f;
+  --s-gravel: #b8664a;
+  --s-grass: #8f8c84;
   --s-light: #ffd08a;
   --s-lamp-o: 0;
   --s-window-o: 0.12;
