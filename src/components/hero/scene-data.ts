@@ -20,6 +20,8 @@ function mulberry32(seed: number) {
 }
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
+/** Round to 2 decimals so server and browser print identical attribute values (avoids hydration mismatches). */
+const r2 = (n: number) => Math.round(n * 100) / 100;
 
 /** A ridge line made from a few seeded sine waves, closed down to the bottom of the frame. */
 function ridge(seed: number, base: number, amp: number, opts: { step?: number; extra?: (x: number) => number } = {}) {
@@ -87,18 +89,19 @@ export const paradeLamps: Light[] = [];
 for (let i = 0; i < 24; i++) {
   const t = i / 23;
   const p = paradeAt(t);
-  const delay = 0.35 + i * 0.045;
-  paradeLamps.push({ x: CX - p.half - 3 * p.scale, y: p.y, r: 0.8 + 2.2 * p.scale, delay, warm: true });
-  paradeLamps.push({ x: CX + p.half + 3 * p.scale, y: p.y, r: 0.8 + 2.2 * p.scale, delay, warm: true });
+  const delay = r2(0.35 + i * 0.045);
+  const r = r2(0.8 + 2.2 * p.scale);
+  paradeLamps.push({ x: r2(CX - p.half - 3 * p.scale), y: r2(p.y), r, delay, warm: true });
+  paradeLamps.push({ x: r2(CX + p.half + 3 * p.scale), y: r2(p.y), r, delay, warm: true });
 }
 
 // 2. Bridges: Kings Avenue (left/east) and Commonwealth Avenue (right/west).
 function bridge(x1: number, y1: number, x2: number, y2: number, n: number, start: number): Light[] {
   return Array.from({ length: n }, (_, i) => ({
-    x: x1 + ((x2 - x1) * i) / (n - 1),
-    y: y1 + ((y2 - y1) * i) / (n - 1),
+    x: r2(x1 + ((x2 - x1) * i) / (n - 1)),
+    y: r2(y1 + ((y2 - y1) * i) / (n - 1)),
     r: 1.3,
-    delay: start + i * 0.035,
+    delay: r2(start + i * 0.035),
     warm: true,
   }));
 }
@@ -211,13 +214,40 @@ export const stars = Array.from({ length: 220 }, () => {
   };
 });
 
-// 9. Hot air balloons for the sunrise view.
+// 9. Hot air balloons for the sunrise view: a loose group on the right, clear of the copy.
+// Smaller balloons are further away, so they are fainter.
 export const balloons = [
-  { x: 900, y: 175, s: 1.0, hue: ["#e4572e", "#f3a712", "#2e86ab"], bx: 70, by: -50, bd: 46 },
-  { x: 650, y: 105, s: 0.5, hue: ["#3d5a80", "#ee6c4d", "#e0fbfc"], bx: 50, by: -30, bd: 38 },
-  { x: 1050, y: 300, s: 0.55, hue: ["#7b2cbf", "#f72585", "#ffd166"], bx: -60, by: -40, bd: 52 },
-  { x: 1390, y: 245, s: 0.5, hue: ["#2a9d8f", "#e9c46a", "#264653"], bx: -40, by: -36, bd: 41 },
-  { x: 1470, y: 105, s: 0.66, hue: ["#f4a261", "#2b2d42", "#edf2f4"], bx: -50, by: -30, bd: 48 },
-  { x: 770, y: 275, s: 0.36, hue: ["#4361ee", "#f8961e", "#f9c74f"], bx: 34, by: -28, bd: 44 },
-  { x: 1230, y: 150, s: 0.38, hue: ["#ef476f", "#ffd166", "#06d6a0"], bx: 40, by: -24, bd: 35 },
+  { x: 1085, y: 205, s: 0.95, o: 1, hue: ["#e4572e", "#f3a712", "#2e86ab"], bx: 40, by: -36, bd: 46 },
+  { x: 1345, y: 150, s: 0.62, o: 0.95, hue: ["#f4a261", "#2b2d42", "#edf2f4"], bx: -36, by: -26, bd: 48 },
+  { x: 930, y: 320, s: 0.44, o: 0.85, hue: ["#7b2cbf", "#f72585", "#ffd166"], bx: 30, by: -30, bd: 52 },
+  { x: 1440, y: 290, s: 0.4, o: 0.8, hue: ["#2a9d8f", "#e9c46a", "#264653"], bx: -30, by: -24, bd: 41 },
+  { x: 1215, y: 120, s: 0.28, o: 0.7, hue: ["#ef476f", "#ffd166", "#06d6a0"], bx: 26, by: -18, bd: 35 },
 ];
+
+// 11. Homes among the gums north of the lake (sunrise only), one beside every third suburb light.
+// Sized by distance; the side away from the sun is shaded.
+const r2h = (n: number) => Math.round(n * 100) / 100;
+export const homes = suburbs
+  .filter((s) => s.y >= 538 && !(s.y > 578 && s.y < 612))
+  .map((s) => {
+    // Bigger nearer the lookout, tiny across the lake.
+    const w = r2h(s.y >= 612 ? 3.5 + (s.r ?? 1) * 3.2 : 2 + (s.r ?? 1) * 1.6);
+    return { x: r2h(s.x - w / 2), y: r2h(s.y - w * 0.3), w, h: r2h(w * 0.6), left: s.x < 1000, near: s.y >= 612 };
+  });
+
+// 12. Gentle rolling hills and valleys on the north side of the lake (sunrise only), back to front.
+export const rollingHills = [
+  { d: ridge(51, 640, 10, { step: 20 }), fill: "var(--s-hill-a)" },
+  { d: ridge(63, 700, 14, { step: 20 }), fill: "var(--s-hill-b)" },
+  { d: ridge(77, 770, 16, { step: 20 }), fill: "var(--s-hill-a)" },
+];
+
+// 10. The rising sun (sunrise only), just above the Brindabellas left of Black Mountain.
+export const SUN = { x: 1000, y: 336 };
+export const sparkles = Array.from({ length: 16 }, (_, i) => ({
+  x: SUN.x - 112 + i * 14 + (i % 3) * 3,
+  y: 588 + ((i * 7) % 15),
+  w: 4 + (i % 3) * 2,
+  o: r1(0.55 + ((i * 5) % 7) / 14),
+  tw: r1(1.8 + ((i * 3) % 5) * 0.6),
+}));

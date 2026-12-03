@@ -23,33 +23,44 @@
   --ring: #2f4bb5;
 
   /* Scene: sunrise */
-  --s-sky-top: #8fb6df;
-  --s-sky-mid: #e9d3cf;
-  --s-sky-hor: #ffc58f;
+  --s-sky-top: #5f93d2;
+  --s-sky-mid: #f1cdb6;
+  --s-sky-hor: #ffcb85;
   --s-sun: #ffd9a0;
   --s-range-far: #c2b9d3;
   --s-range-mid: #a9a3c4;
   --s-range-near: #8f8eae;
-  --s-bm: #66746f;
+  --s-bm: #5d6b68;
+  --s-bm-lit: #94a088;
+  /* Buildings: one lighting model. Walls are sunlit stone; the side facing away from the sun gets --s-shade. */
+  --s-civic: #efe4cf;
+  --s-shade: #8b87a3;
+  --s-shade-o: 0.55;
+  --s-roof: #b4775a;
+  --s-home-o: 1;
+  --s-hill-a: #728c52;
+  --s-hill-b: #617b47;
   --s-south: #7f8d72;
   --s-north: #65744f;
   --s-tree: #2c3826;
+  --s-fg-tree: #526d3d;
   --s-lake: #9fbbd9;
   --s-lake-hi: #f3f0ea;
   --s-stone: #efe4cf;
   --s-stone-dim: #d9c9ac;
-  --s-tower: #d9dde3;
+  --s-tower: #aaa5ad;
   --s-gravel: #b9876a;
   --s-grass: #6f8a4f;
   --s-light: #ffd08a;
   --s-lamp-o: 0;
   --s-window-o: 0.12;
-  --s-net: #2f4bb5;
-  --s-net-o: 0.35;
+  --s-net: #e39a2f;
+  --s-net-o: 0.7;
   --s-star-o: 0;
   --s-mist-o: 0.75;
   --s-balloon-o: 1;
   --s-tex-o: 0.28;
+  --s-sunrise-o: 1;
 }
 
 .dark {
@@ -80,9 +91,18 @@
   --s-range-mid: #1a2050;
   --s-range-near: #11173c;
   --s-bm: #0c112e;
+  --s-bm-lit: #0c112e;
+  --s-civic: #0c112e;
+  --s-shade: #000000;
+  --s-shade-o: 0;
+  --s-roof: #000000;
+  --s-home-o: 0;
+  --s-hill-a: #070a1d;
+  --s-hill-b: #070a1d;
   --s-south: #0a0e26;
   --s-north: #070a1d;
   --s-tree: #020309;
+  --s-fg-tree: #020309;
   --s-lake: #0e1a40;
   --s-lake-hi: #2b3c7c;
   --s-stone: #8f7d63;
@@ -99,6 +119,7 @@
   --s-mist-o: 0;
   --s-balloon-o: 0;
   --s-tex-o: 0;
+  --s-sunrise-o: 0;
 }
 
 @theme inline {
