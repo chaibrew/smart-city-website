@@ -256,7 +256,7 @@ const SUN_X = 1000; // matches SUN.x
 
 // 13. North of the lake at sunrise, as seen from Mount Ainslie: an almost continuous gum
 // canopy with roofs peeking through, a few open playing fields, and Anzac Parade lined
-// with autumn trees. Sized by distance from the lookout. Uses its own random stream so
+// with trees. Sized by distance from the lookout. Uses its own random stream so
 // nothing above changes. Sunrise only.
 export type CanopyItem =
   | { kind: "tree"; x: number; y: number; r: number; c: string; hi?: { x: number; y: number; r: number; c: string } }
@@ -264,8 +264,6 @@ export type CanopyItem =
 
 const GREENS = ["#3e5a32", "#4a6a39", "#557540", "#36502f", "#5f7c45", "#465f36"];
 const GREEN_HI = ["#7f9450", "#8c9a55", "#77904c", "#96a05a"];
-const AUTUMN = ["#d98b3a", "#e3a447", "#c9702f", "#eab85a", "#b8642c"];
-const AUTUMN_HI = ["#f6cf7a", "#f8dc93", "#efb865"];
 const ROOFS = ["#e8e1d4", "#cfc8c0", "#b98a6a", "#d9d2c6", "#a9776a"];
 
 /** Open playing fields among the trees. */
@@ -284,15 +282,15 @@ export const canopy: CanopyItem[] = (() => {
   const rand = mulberry32(2612);
   const pick = <T,>(a: T[]) => a[Math.floor(rand() * a.length)];
   const items: CanopyItem[] = [];
-  const tree = (x: number, y: number, r: number, autumn: boolean) => {
+  const tree = (x: number, y: number, r: number) => {
     const dir = x < SUN_X ? 1 : -1; // sunlit side faces the sun
     items.push({
       kind: "tree",
       x: r2(x),
       y: r2(y),
       r: r2(r),
-      c: autumn ? pick(AUTUMN) : pick(GREENS),
-      hi: rand() < 0.7 ? { x: r2(x + dir * r * 0.28), y: r2(y - r * 0.34), r: r2(r * 0.52), c: autumn ? pick(AUTUMN_HI) : pick(GREEN_HI) } : undefined,
+      c: pick(GREENS),
+      hi: rand() < 0.7 ? { x: r2(x + dir * r * 0.28), y: r2(y - r * 0.34), r: r2(r * 0.52), c: pick(GREEN_HI) } : undefined,
     });
   };
 
@@ -312,19 +310,19 @@ export const canopy: CanopyItem[] = (() => {
         const w = r2((4 + d * 9) * (0.8 + rand() * 0.5));
         items.push({ kind: "home", x: r2(x - w / 2), y: r2(jy - w * 0.6), w, h: r2(w * 0.6), left: x < SUN_X, roof: pick(ROOFS) });
       } else {
-        tree(x, jy, dx * (0.7 + rand() * 0.4), rand() < 0.05);
+        tree(x, jy, dx * (0.7 + rand() * 0.4));
       }
     }
     y += dy;
   }
 
-  // Anzac Parade's avenue: two rows of autumn trees on each side.
+  // Anzac Parade's avenue: two rows of trees on each side.
   for (let ay = 612; ay < 800; ) {
     const d = (ay - 606) / 294;
     const r = 2 + d * 9;
     for (const side of [-1, 1]) {
       for (const row of [0, 1]) {
-        tree(CX + side * (paradeHalf(ay) + r * (0.9 + row * 1.5)), ay + row * r * 0.3, r * (0.9 + rand() * 0.2), rand() < 0.85);
+        tree(CX + side * (paradeHalf(ay) + r * (0.9 + row * 1.5)), ay + row * r * 0.3, r * (0.9 + rand() * 0.2));
       }
     }
     ay += r * 1.1;

@@ -472,7 +472,7 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
         </filter>
       </defs>
 
-      {/* Sunrise only: gum canopy with roofs peeking through, playing fields, and Anzac Parade's autumn avenue */}
+      {/* Sunrise only: gum canopy with roofs peeking through, playing fields, and Anzac Parade's avenue of trees */}
       <g style={{ opacity: "var(--s-home-o)" }}>
         {fields.map((f, i) => (
           <ellipse key={i} cx={f.x} cy={f.y} rx={f.rx} ry={f.ry} fill="#8fae66" />
@@ -490,7 +490,7 @@ export const NearLayer = memo(function NearLayer({ reduce }: { reduce: boolean }
         <Lamps lights={paradeLamps} />
       </g>
 
-      {/* Sunrise only: gum canopy with roofs peeking through, and Anzac Parade's autumn avenue.
+      {/* Sunrise only: gum canopy with roofs peeking through, and Anzac Parade's avenue of trees.
           Drawn in the browser after load: it is several hundred KB of shapes, so it stays out of the HTML. */}
       <g style={{ opacity: "var(--s-home-o)" }}>
         {isClient && canopyPaths.map((p, i) => (
