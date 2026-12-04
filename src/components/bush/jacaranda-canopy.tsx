@@ -106,8 +106,8 @@ function fissures(l: Limb) {
 }
 
 const LIMBS: Limb[] = [
-  // Trunk, leaning in from the bottom-right corner
-  { p: [[426, 724], [398, 626], [376, 548], [354, 470]], w0: 50, w1: 32, flare: 2.2, seed: 1 },
+  // Trunk, curving in from beyond the right edge of the page, sagging, then rising into the fork
+  { p: [[530, 418], [452, 470], [392, 514], [354, 468]], w0: 58, w1: 32, seed: 1 },
   // Main limbs
   { p: [[358, 482], [322, 424], [252, 362], [150, 306]], w0: 28, w1: 8, seed: 2 },
   { p: [[356, 480], [352, 404], [342, 302], [318, 188]], w0: 26, w1: 9, seed: 3 },
@@ -124,8 +124,7 @@ const LIMBS: Limb[] = [
 
 /** A burl where the trunk forks, and a healed knot lower down. */
 const KNOTS: [number, number, number, number, number][] = [
-  [372, 590, 6, 9, -18],
-  [388, 652, 4.5, 7, -16],
+  [404, 482, 6, 9, 70],
 ];
 
 function Branches() {
@@ -274,7 +273,7 @@ function canopy() {
 function JacarandaTree() {
   const { back, front } = canopy();
   return (
-    <svg viewBox="-10 -10 410 570" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
+    <svg viewBox="-10 -10 440 570" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
       <Defs />
       <g className="branch-sway" style={{ transformOrigin: "400px 700px" }}>
         <g>{back.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
