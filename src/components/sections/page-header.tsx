@@ -5,7 +5,7 @@ import { Eyebrow } from "./section-heading";
 
 export function PageHeader({ eyebrow, title, intro, children, className, flora }: { eyebrow: string; title: React.ReactNode; intro?: React.ReactNode; children?: React.ReactNode; className?: string; flora?: FloraKind }) {
   return (
-    <section className={cn("relative overflow-hidden pb-16 pt-32 sm:pt-48", className)}>
+    <section className={cn("relative pb-16 pt-32 sm:pt-48", flora === "jacaranda" ? "overflow-x-clip" : "overflow-hidden", className)}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_70%_0%,color-mix(in_oklab,var(--brand)_22%,transparent),transparent_70%),radial-gradient(50%_50%_at_0%_30%,color-mix(in_oklab,var(--violet)_14%,transparent),transparent_70%)]" />
       {/* Jacaranda gets a whole branch reaching in from the right with falling petals; the others a small bunch */}
       {flora === "jacaranda" && <JacarandaCanopy />}

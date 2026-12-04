@@ -106,8 +106,8 @@ function fissures(l: Limb) {
 }
 
 const LIMBS: Limb[] = [
-  // Trunk: a long limb sweeping in from beyond the right edge of the page and rising into the fork
-  { p: [[640, 560], [530, 540], [420, 520], [350, 458]], w0: 56, w1: 30, seed: 1 },
+  // Trunk: rises into the fork, then dips and sweeps down and out past the right edge of the page
+  { p: [[540, 650], [420, 640], [330, 560], [350, 458]], w0: 56, w1: 30, seed: 1 },
   // Main limbs
   { p: [[356, 464], [320, 414], [252, 362], [150, 306]], w0: 28, w1: 8, seed: 2 },
   { p: [[354, 462], [350, 396], [342, 302], [318, 188]], w0: 26, w1: 9, seed: 3 },
@@ -124,7 +124,8 @@ const LIMBS: Limb[] = [
 
 /** A burl where the trunk forks, and a healed knot lower down. */
 const KNOTS: [number, number, number, number, number][] = [
-  [409, 497, 6, 9, 117],
+  [390, 588, 6, 9, 132],
+  [348, 516, 4, 6.5, 100],
 ];
 
 function Branches() {
