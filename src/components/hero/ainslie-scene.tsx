@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useTransform, type MotionValue } from "motion/react";
-import { memo, useRef, useSyncExternalStore, type CSSProperties } from "react";
+import { motion, type MotionValue } from "motion/react";
+import { memo, useSyncExternalStore, type CSSProperties } from "react";
 import {
   balloons,
   bridges,
@@ -270,65 +270,7 @@ export const FarLayer = memo(function FarLayer({ play, reduce }: { play: boolean
   );
 });
 
-/**
- * The far end of Anzac Parade, from the lake shore to where the parade (on the near layer) starts. The near layer
- * moves further than this one as you scroll, opening a gap; this stretch fills it, narrowing towards the lake so the
- * perspective holds, with its lamps carried on. `gap` is how far apart the two layers are, in CSS pixels.
- */
-const SHORE = 603;
-const TOP_HALF = 14; // half-width of the parade's far end
-const REACH_LAMPS = Array.from({ length: 18 }, (_, k) => SHORE + 4 + k * 6.5);
-function reach(gapPx: number, svg: SVGSVGElement | null | undefined) {
-  const scale = svg && svg.clientWidth ? svg.clientWidth / 1600 : 1;
-  const d = Math.max(0, gapPx / scale); // gap in drawing units
-  const join = 606 + d; // where the parade's far end now sits
-  const shoreHalf = TOP_HALF - Math.min(8, d * 0.1);
-  const half = (y: number) =>
-    y <= join ? shoreHalf + ((TOP_HALF - shoreHalf) * (y - SHORE)) / Math.max(1, join - SHORE) : TOP_HALF + 0.464 * (y - join);
-  return { join, half };
-}
-function ParadeReach({ gap }: { gap: MotionValue<number> }) {
-  const ref = useRef<SVGGElement>(null);
-  const strip = (k: number) => (g: number) => {
-    const { join, half } = reach(g, ref.current?.ownerSVGElement);
-    const b = 760;
-    const w = (y: number) => Math.round(half(y) * k * 10) / 10;
-    return `M${CX - w(SHORE)},${SHORE} L${CX + w(SHORE)},${SHORE} L${CX + w(join)},${join} L${CX + w(b)},${b} L${CX - w(b)},${b} L${CX - w(join)},${join} Z`;
-  };
-  const grass = useTransform(gap, strip(1));
-  const gravel = useTransform(gap, strip(6 / 14));
-  return (
-    <g ref={ref}>
-      <motion.path d={grass} fill="var(--s-grass)" />
-      <motion.path d={gravel} fill="var(--s-gravel)" />
-      <g filter="url(#glow2)">
-        {REACH_LAMPS.map((y, i) => (
-          <ReachLamp key={i} y={y} gap={gap} svg={ref} />
-        ))}
-      </g>
-    </g>
-  );
-}
-/** A pair of lamps at a fixed distance from the shore, set just outside the parade's edge; hidden under the parade. */
-function ReachLamp({ y, gap, svg }: { y: number; gap: MotionValue<number>; svg: React.RefObject<SVGGElement | null> }) {
-  const at = (side: number) => (g: number) => {
-    const { half } = reach(g, svg.current?.ownerSVGElement);
-    return CX + side * (half(y) + 1);
-  };
-  const left = useTransform(gap, at(-1));
-  const right = useTransform(gap, at(1));
-  // Shrink with distance like the parade's own lamps, and only show in the open gap.
-  const r = useTransform(gap, (g) => (y < reach(g, svg.current?.ownerSVGElement).join - 3 ? 1.1 + 0.5 * ((y - SHORE) / 140) : 0));
-  const style = { "--d": "1.4s" } as CSSProperties;
-  return (
-    <>
-      <motion.circle className="lamp" cx={left} cy={y} r={r} fill="var(--s-light)" style={style} />
-      <motion.circle className="lamp" cx={right} cy={y} r={r} fill="var(--s-light)" style={style} />
-    </>
-  );
-}
-
-export const MidLayer = memo(function MidLayer({ reduce, linesProgress, gap }: { reduce: boolean; linesProgress: boolean; gap?: MotionValue<number> }) {
+export const MidLayer = memo(function MidLayer({ reduce, linesProgress }: { reduce: boolean; linesProgress: boolean }) {
   return (
     <svg viewBox={VB} preserveAspectRatio="xMidYMax slice" className={svgCls} aria-hidden>
       <defs>
@@ -429,8 +371,6 @@ export const MidLayer = memo(function MidLayer({ reduce, linesProgress, gap }: {
           <path key={i} d={h.d} fill={h.fill} />
         ))}
       </g>
-
-      {gap && <ParadeReach gap={gap} />}
 
       {/* Civic */}
       <g data-landmark="civic">
