@@ -28,7 +28,7 @@ export function Flora({ kind, className }: { kind: FloraKind; className?: string
       {/* Ground plants get a grassy tuft where the stems meet, so the pair reads as one plant.
           Branch flora (wattle, gum, jacaranda) simply fork from the shared base. */}
       {GROUND.has(kind) && (
-        <div className="absolute -bottom-1 w-[38%]" style={{ right: `${(1 - base) * 78 - 19}%` }}>
+        <div className="absolute -bottom-1 w-[26%]" style={{ right: `${(1 - base) * 78 - 13}%` }}>
           <GrassTuft />
         </div>
       )}
@@ -60,7 +60,10 @@ function GrassTuft() {
   blades.sort((p, q) => Math.abs(Number(q.d.split(",")[0].slice(1)) - 60) - Math.abs(Number(p.d.split(",")[0].slice(1)) - 60));
   return (
     <svg viewBox="0 0 120 102" className="h-auto w-full" style={{ overflow: "visible" }}>
-      {blades.map((b, i) => <Inked key={i} d={b.d} fill={b.fill} width={0.7} />)}
+      {/* Sways with the flowers, pivoting at the root */}
+      <g className="flora-sway" style={sway(60, 100, -1.5)}>
+        {blades.map((b, i) => <Inked key={i} d={b.d} fill={b.fill} width={0.7} />)}
+      </g>
     </svg>
   );
 }
@@ -233,7 +236,7 @@ function Orchid({ delay = -1 }: SprigProps) {
 }
 
 /** A pinnate jacaranda leaf: a rachis with pairs of small leaflets. */
-function PinnateLeaf({ x, y, angle, len }: { x: number; y: number; angle: number; len: number }) {
+export function PinnateLeaf({ x, y, angle, len }: { x: number; y: number; angle: number; len: number }) {
   const pairs = 9;
   const leaflet = "M0,0 C2,-2.6 7,-2.6 9,0 C7,2.2 2,2.2 0,0 Z";
   return (

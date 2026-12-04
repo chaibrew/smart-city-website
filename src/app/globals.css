@@ -312,3 +312,20 @@ body {
   50% { transform: rotate(1.6deg); }
 }
 
+/* Jacaranda branch: a slow, slight sway from where it enters the page. */
+.branch-sway { animation: branch-sway 11s ease-in-out infinite; }
+@keyframes branch-sway {
+  0%, 100% { transform: rotate(-0.7deg); }
+  50% { transform: rotate(0.7deg); }
+}
+/* Petals drift down from the branch, tumbling side to side, settle on the bottom edge, then fade. */
+.petal-fall { opacity: 0; animation: petal-fall 12s linear infinite; }
+@keyframes petal-fall {
+  0% { transform: translate(0, calc(-1 * var(--rise))) rotate(0deg); opacity: 0; }
+  6% { opacity: 1; }
+  30% { transform: translate(var(--dx1), calc(-0.68 * var(--rise))) rotate(140deg); }
+  60% { transform: translate(var(--dx2), calc(-0.3 * var(--rise))) rotate(260deg); }
+  82% { transform: translate(var(--dx3), 0) rotate(var(--land)); opacity: 1; }
+  96% { transform: translate(var(--dx3), 0) rotate(var(--land)); opacity: 1; }
+  100% { transform: translate(var(--dx3), 0) rotate(var(--land)); opacity: 0; }
+}
