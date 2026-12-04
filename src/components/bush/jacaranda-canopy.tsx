@@ -106,11 +106,11 @@ function fissures(l: Limb) {
 }
 
 const LIMBS: Limb[] = [
-  // Trunk, curving in from beyond the right edge of the page, sagging, then rising into the fork
-  { p: [[530, 418], [452, 470], [392, 514], [354, 468]], w0: 58, w1: 32, seed: 1 },
+  // Trunk: a long limb sweeping in from beyond the right edge of the page and rising into the fork
+  { p: [[640, 560], [530, 540], [420, 520], [350, 458]], w0: 56, w1: 30, seed: 1 },
   // Main limbs
-  { p: [[358, 482], [322, 424], [252, 362], [150, 306]], w0: 28, w1: 8, seed: 2 },
-  { p: [[356, 480], [352, 404], [342, 302], [318, 188]], w0: 26, w1: 9, seed: 3 },
+  { p: [[356, 464], [320, 414], [252, 362], [150, 306]], w0: 28, w1: 8, seed: 2 },
+  { p: [[354, 462], [350, 396], [342, 302], [318, 188]], w0: 26, w1: 9, seed: 3 },
   { p: [[346, 440], [304, 364], [254, 264], [222, 170]], w0: 17, w1: 6, seed: 4 },
   { p: [[350, 340], [372, 294], [392, 262], [414, 230]], w0: 11, w1: 4, seed: 5 },
   // Twigs reaching into the canopy
@@ -124,7 +124,7 @@ const LIMBS: Limb[] = [
 
 /** A burl where the trunk forks, and a healed knot lower down. */
 const KNOTS: [number, number, number, number, number][] = [
-  [404, 482, 6, 9, 70],
+  [409, 497, 6, 9, 117],
 ];
 
 function Branches() {
@@ -273,7 +273,7 @@ function canopy() {
 function JacarandaTree() {
   const { back, front } = canopy();
   return (
-    <svg viewBox="-10 -10 440 570" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
+    <svg viewBox="-10 -10 480 570" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
       <Defs />
       <g className="branch-sway" style={{ transformOrigin: "400px 700px" }}>
         <g>{back.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
