@@ -39,7 +39,7 @@ export function Header() {
               href={n.href}
               className={cn(
                 "rounded-full px-4 py-2 text-[15px] text-ink-soft transition-colors hover:text-ink",
-                pathname.startsWith(n.href) && "text-ink",
+                (n.href === "/" ? pathname === "/" : pathname.startsWith(n.href)) && "text-ink",
               )}
             >
               {n.label}
