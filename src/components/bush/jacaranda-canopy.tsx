@@ -11,25 +11,35 @@ const shade = (t: number) => SHADES[Math.min(SHADES.length - 1, Math.floor(t * S
 const BARK = "#6b5040";
 type P = [number, number];
 
-// The canopy is a few overlapping masses (cx, cy, rx, ry) in the tree's 400x700 drawing.
+// The canopy is separate clumps of blossom (cx, cy, rx, ry) at the ends of the limbs, with sky between them:
+// a wide umbrella with a fairly flat top, drooping at the outer left and off the right edge.
 const MASSES: [number, number, number, number][] = [
-  [200, 150, 160, 105],
-  [335, 105, 105, 95],
-  [85, 265, 85, 62],
-  [360, 245, 62, 82],
-  [255, 265, 95, 62],
+  [70, 220, 64, 50],
+  [172, 180, 80, 56],
+  [285, 96, 88, 66],
+  [410, 60, 92, 58],
+  [540, 64, 86, 56],
+  [622, 166, 62, 64],
+  [122, 288, 44, 34],
 ];
+
+const massDepth = ([cx, cy, rx, ry]: (typeof MASSES)[number], x: number, y: number) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
 
 /** How far inside the canopy a point is: below 1 is inside. */
 function depth(x: number, y: number) {
-  return Math.min(...MASSES.map(([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2));
+  return Math.min(...MASSES.map((m) => massDepth(m, x, y)));
+}
+
+/** The clump a point belongs to. */
+function clumpOf(x: number, y: number) {
+  return MASSES.reduce((best, m) => (massDepth(m, x, y) < massDepth(best, x, y) ? m : best));
 }
 
 /** Points scattered on a jittered grid through the canopy, with a ragged edge. */
 function scatter(rand: () => number, step: number, keep: number, edge: number) {
   const out: P[] = [];
-  for (let y = -10; y < 380; y += step * 0.85) {
-    for (let x = -20; x < 440; x += step) {
+  for (let y = -20; y < 340; y += step * 0.85) {
+    for (let x = -20; x < 700; x += step) {
       const px = x + (rand() - 0.5) * step * 0.9;
       const py = y + (rand() - 0.5) * step * 0.9;
       if (depth(px, py) < edge + (rand() - 0.5) * 0.35 && rand() < keep) out.push([r1(px), r1(py)]);
@@ -53,7 +63,8 @@ function normal(p: P[], t: number): P {
   return [-dy / l, dx / l];
 }
 
-type Limb = { p: P[]; w0: number; w1: number; flare?: number; seed: number };
+/** `d` is how many forks out from the main limb this one grows (0 is the main limb itself). */
+type Limb = { p: P[]; w0: number; w1: number; d: number; flare?: number; seed: number };
 
 /** Half-width of a limb at t, tapering, flaring at the base and slightly knobbly. */
 function halfWidth(l: Limb, t: number, wob: number) {
@@ -106,29 +117,34 @@ function fissures(l: Limb) {
 }
 
 const LIMBS: Limb[] = [
-  // Trunk: a gentle arc from the fork down and out past the right edge of the page
-  { p: [[560, 660], [470, 620], [390, 560], [350, 458]], w0: 56, w1: 30, seed: 1 },
-  // Main limbs
-  { p: [[364, 492], [348, 452], [270, 368], [150, 306]], w0: 22, w1: 8, seed: 2 },
-  { p: [[360, 490], [346, 446], [342, 302], [318, 188]], w0: 22, w1: 9, seed: 3 },
-  { p: [[356, 480], [338, 436], [262, 300], [222, 170]], w0: 15, w1: 6, seed: 4 },
-  { p: [[350, 340], [372, 294], [392, 262], [414, 230]], w0: 11, w1: 4, seed: 5 },
-  // Twigs reaching into the canopy
-  { p: [[156, 308], [112, 284], [72, 254], [28, 232]], w0: 8, w1: 2.6, seed: 6 },
-  { p: [[252, 362], [232, 322], [202, 282], [168, 240]], w0: 9, w1: 3, seed: 7 },
-  { p: [[320, 194], [310, 142], [330, 100], [362, 58]], w0: 9, w1: 3, seed: 8 },
-  { p: [[224, 176], [202, 140], [170, 110], [128, 90]], w0: 6.5, w1: 2.4, seed: 9 },
-  { p: [[330, 250], [298, 220], [270, 180], [262, 120]], w0: 7, w1: 2.4, seed: 10 },
-  { p: [[200, 290], [160, 250], [130, 200], [110, 160]], w0: 6, w1: 2.2, seed: 11 },
+  // The main limb: a thick bough arching in from a tree that stands just off the right edge of the page
+  { p: [[720, 392], [620, 362], [540, 312], [486, 244]], w0: 64, w1: 36, d: 0, seed: 1 },
+  // It forks unevenly: one long limb reaching far out to the left, almost level …
+  { p: [[506, 272], [410, 240], [290, 256], [160, 206]], w0: 30, w1: 11, d: 1, seed: 2 },
+  // … the bough carrying on upward, bending back to the left …
+  { p: [[488, 252], [474, 196], [446, 152], [424, 104]], w0: 36, w1: 15, d: 1, seed: 3 },
+  // … and a steeper limb lower down, rising to the right
+  { p: [[566, 326], [574, 276], [588, 226], [606, 170]], w0: 22, w1: 7, d: 1, seed: 4 },
+  // The upright bough splits again, left and right, under the flat top of the canopy
+  { p: [[428, 114], [400, 90], [352, 78], [300, 62]], w0: 13, w1: 5, d: 2, seed: 5 },
+  { p: [[430, 116], [446, 84], [476, 58], [514, 42]], w0: 13, w1: 5, d: 2, seed: 6 },
+  // Off the long limb: one rising, one drooping, and its tip sagging under the weight of the flowers
+  { p: [[340, 246], [326, 210], [302, 170], [262, 140]], w0: 13, w1: 4, d: 2, seed: 7 },
+  { p: [[216, 226], [196, 248], [162, 266], [124, 276]], w0: 9, w1: 3, d: 2, seed: 8 },
+  { p: [[166, 208], [128, 196], [92, 200], [54, 222]], w0: 11, w1: 3, d: 2, seed: 9 },
+  // Twigs
+  { p: [[358, 80], [340, 62], [318, 50], [290, 46]], w0: 6, w1: 2, d: 3, seed: 10 },
+  { p: [[596, 202], [572, 170], [556, 130], [548, 92]], w0: 8, w1: 3, d: 2, seed: 11 },
+  { p: [[452, 162], [420, 156], [384, 146], [350, 126]], w0: 8, w1: 3, d: 2, seed: 12 },
 ];
 
-// The three main limbs grow out of the trunk: their shading starts above the fork so no seams show.
-const FORK = new Set([1, 2, 3]);
+// Fill the outermost limbs first, so each limb covers the bases of those growing out of it and they blend in.
+const FILL_ORDER = LIMBS.map((_, i) => i).sort((a, b) => LIMBS[b].d - LIMBS[a].d);
 
-/** A burl where the trunk forks, and a healed knot lower down. */
+/** A burl on the bough, and a healed knot where it forks. */
 const KNOTS: [number, number, number, number, number][] = [
-  [436, 582, 6, 9, 120],
-  [378, 514, 4, 6.5, 159],
+  [622, 352, 7, 11, 108],
+  [512, 290, 4.5, 7, 140],
 ];
 
 function Branches() {
@@ -140,14 +156,14 @@ function Branches() {
       </g>
       {/* The fork limbs go under the trunk, so the trunk covers their bases and they grow out of it */}
       <g fill={BARK}>
-        {[1, 2, 3, 0, ...LIMBS.map((_, i) => i).slice(4)].map((i) => <path key={i} d={band(LIMBS[i])} />)}
+        {FILL_ORDER.map((i) => <path key={i} d={band(LIMBS[i])} />)}
       </g>
       {/* Shadow down the right side, light catching the left */}
       <g fill="#3f2d23" opacity="0.55">
-        {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, FORK.has(i) ? 0.14 : 0.02, i === 0 ? 0.9 : 0.96)} />)}
+        {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, l.d ? 0.14 : 0.02, i === 0 ? 0.9 : 0.96)} />)}
       </g>
       <g fill="#a68a70" opacity="0.5">
-        {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, FORK.has(i) ? 0.16 : 0.04, i === 0 ? 0.88 : 0.9)} />)}
+        {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, l.d ? 0.16 : 0.04, i === 0 ? 0.88 : 0.9)} />)}
       </g>
       <path d={LIMBS.map(fissures).join(" ")} stroke={INK} strokeWidth="0.7" fill="none" strokeLinecap="round" opacity="0.5" />
       {KNOTS.map(([x, y, rx, ry, rot], i) => (
@@ -262,25 +278,26 @@ function canopy() {
     pts.map(([x, y]) => {
       const isFrond = rand() < frondShare;
       const id = isFrond ? fronds[Math.floor(rand() * fronds.length)] : kinds[Math.floor(rand() * kinds.length)];
-      // Fronds splay outward from the canopy's centre; panicles hang, leaning a little with the wind.
-      const rot = isFrond ? Math.round((Math.atan2(y - 200, x - 260) * 180) / Math.PI + (rand() - 0.5) * 70) : Math.round((rand() - 0.6) * 40);
+      // Fronds splay outward from the middle of their clump; panicles hang, leaning a little with the wind.
+      const [cx, cy] = clumpOf(x, y);
+      const rot = isFrond ? Math.round((Math.atan2(y - cy - 12, x - cx) * 180) / Math.PI + (rand() - 0.5) * 70) : Math.round((rand() - 0.6) * 40);
       const s = r1(scale[0] + rand() * (scale[1] - scale[0]));
       return { id, t: `translate(${x} ${y}) rotate(${rot}) scale(${s})` };
     });
-  const back = place(scatter(rand, 26, 0.95, 1.05), ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.42, [1, 1.25]);
-  const front = place(scatter(rand, 25, 0.8, 0.92), ["jc0", "jc1", "jc2", "jc3"], ["jf0", "jf1"], 0.3, [0.9, 1.15]);
+  const back = place(scatter(rand, 22, 0.97, 1.05), ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.4, [1, 1.25]);
+  const front = place(scatter(rand, 21, 0.88, 0.92), ["jc0", "jc1", "jc2", "jc3"], ["jf0", "jf1"], 0.24, [0.9, 1.15]);
   // Light falls from the upper left: draw the front layer from the top down so lower sprays overlap.
   front.sort((a, b) => Number(a.t.split(" ")[1].replace(")", "")) - Number(b.t.split(" ")[1].replace(")", "")));
   return { back, front };
 }
 
-/** The tree itself: a trunk rising from the bottom-right, forking into limbs under a dense canopy of blossom. */
+/** A bough arching in from off the right edge, forking into limbs under wide, separate clumps of blossom. */
 function JacarandaTree() {
   const { back, front } = canopy();
   return (
-    <svg viewBox="-10 -10 480 570" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
+    <svg viewBox="0 -10 640 440" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
       <Defs />
-      <g className="branch-sway" style={{ transformOrigin: "400px 700px" }}>
+      <g className="branch-sway" style={{ transformOrigin: "700px 400px" }}>
         <g>{back.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
         <Branches />
         <g>{front.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
@@ -299,8 +316,8 @@ function Petal({ fill, className, style }: { fill: string; className?: string; s
 }
 
 /**
- * A jacaranda tree on the right fifth of the header — the trunk rising from the bottom corner, a dense canopy of
- * blossom and fern-like leaves across the top — with a few flowers carried off by the wind, fading as they drift.
+ * A jacaranda bough arching into the header from a tree just off the right edge — a wide, flat-topped canopy of
+ * blossom clumps and fern-like leaves with sky between them — with a few flowers carried off by the wind.
  * Sydney in spring. Place inside a `relative overflow-hidden` section. Purely decorative.
  */
 export function JacarandaCanopy() {
