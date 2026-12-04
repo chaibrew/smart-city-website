@@ -109,9 +109,9 @@ const LIMBS: Limb[] = [
   // Trunk: a gentle arc from the fork down and out past the right edge of the page
   { p: [[560, 660], [470, 620], [390, 560], [350, 458]], w0: 56, w1: 30, seed: 1 },
   // Main limbs
-  { p: [[356, 464], [320, 414], [252, 362], [150, 306]], w0: 28, w1: 8, seed: 2 },
-  { p: [[354, 462], [350, 396], [342, 302], [318, 188]], w0: 26, w1: 9, seed: 3 },
-  { p: [[346, 440], [304, 364], [254, 264], [222, 170]], w0: 17, w1: 6, seed: 4 },
+  { p: [[364, 492], [348, 452], [270, 368], [150, 306]], w0: 22, w1: 8, seed: 2 },
+  { p: [[360, 490], [346, 446], [342, 302], [318, 188]], w0: 22, w1: 9, seed: 3 },
+  { p: [[356, 480], [338, 436], [262, 300], [222, 170]], w0: 15, w1: 6, seed: 4 },
   { p: [[350, 340], [372, 294], [392, 262], [414, 230]], w0: 11, w1: 4, seed: 5 },
   // Twigs reaching into the canopy
   { p: [[156, 308], [112, 284], [72, 254], [28, 232]], w0: 8, w1: 2.6, seed: 6 },
@@ -121,6 +121,9 @@ const LIMBS: Limb[] = [
   { p: [[330, 250], [298, 220], [270, 180], [262, 120]], w0: 7, w1: 2.4, seed: 10 },
   { p: [[200, 290], [160, 250], [130, 200], [110, 160]], w0: 6, w1: 2.2, seed: 11 },
 ];
+
+// The three main limbs grow out of the trunk: their shading starts above the fork so no seams show.
+const FORK = new Set([1, 2, 3]);
 
 /** A burl where the trunk forks, and a healed knot lower down. */
 const KNOTS: [number, number, number, number, number][] = [
@@ -135,15 +138,16 @@ function Branches() {
       <g fill="none" stroke={INK} strokeWidth="2.4" strokeLinejoin="round">
         {LIMBS.map((l, i) => <path key={i} d={band(l)} />)}
       </g>
+      {/* The fork limbs go under the trunk, so the trunk covers their bases and they grow out of it */}
       <g fill={BARK}>
-        {LIMBS.map((l, i) => <path key={i} d={band(l)} />)}
+        {[1, 2, 3, 0, ...LIMBS.map((_, i) => i).slice(4)].map((i) => <path key={i} d={band(LIMBS[i])} />)}
       </g>
       {/* Shadow down the right side, light catching the left */}
       <g fill="#3f2d23" opacity="0.55">
-        {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, 0.02, 0.96)} />)}
+        {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, FORK.has(i) ? 0.14 : 0.02, i === 0 ? 0.9 : 0.96)} />)}
       </g>
       <g fill="#a68a70" opacity="0.5">
-        {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, 0.04, 0.9)} />)}
+        {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, FORK.has(i) ? 0.16 : 0.04, i === 0 ? 0.88 : 0.9)} />)}
       </g>
       <path d={LIMBS.map(fissures).join(" ")} stroke={INK} strokeWidth="0.7" fill="none" strokeLinecap="round" opacity="0.5" />
       {KNOTS.map(([x, y, rx, ry, rot], i) => (
