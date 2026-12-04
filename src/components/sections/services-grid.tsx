@@ -1,5 +1,4 @@
 import { SpotlightCard } from "@/components/reactbits/spotlight-card";
-import { BushBird } from "@/components/bush/bush-bird";
 import { ServiceIcon } from "@/components/service-icon";
 import { services } from "@/lib/services";
 import { cn } from "@/lib/utils";
@@ -26,13 +25,7 @@ export function ServicesGrid({ limit, heading = true }: { limit?: number; headin
           )}
         </div>
       )}
-      <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {heading && limit && (
-          /* A small bird perched on the top edge of the top-right card */
-          <Reveal delay={0.12} className="absolute right-[18%] top-0 z-10 hidden lg:block">
-            <BushBird />
-          </Reveal>
-        )}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((s, i) => (
           <Reveal key={s.slug} delay={(i % 3) * 0.06} className={cn(limit && i === 0 && "sm:col-span-2 lg:col-span-1 lg:row-span-2")}>
             <Link href={`/services/${s.slug}`} className="block h-full">
