@@ -1,4 +1,3 @@
-import { PetalCarpet } from "@/components/bush/jacaranda-canopy";
 import { BorrowingCalculator } from "@/components/calculators/borrowing";
 import { RepaymentCalculator } from "@/components/calculators/repayment";
 import { CtaSection } from "@/components/sections/cta";
@@ -30,11 +29,7 @@ export default function CalculatorsPage() {
         </section>
         <p className="max-w-3xl text-sm text-muted">{site.compliance.calculators}</p>
       </div>
-      <div className="relative py-20 sm:py-28">
-        <CtaSection />
-        {/* Jacaranda petals that have drifted all the way down the page, gathered above the footer */}
-        <PetalCarpet />
-      </div>
+      <div className="py-20 sm:py-28"><CtaSection /></div>
     </>
   );
 }

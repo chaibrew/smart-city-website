@@ -318,14 +318,13 @@ body {
   0%, 100% { transform: rotate(-0.7deg); }
   50% { transform: rotate(0.7deg); }
 }
-/* Petals drift down from the branch, tumbling side to side, settle on the bottom edge, then fade. */
-.petal-fall { opacity: 0; animation: petal-fall 12s linear infinite; }
-@keyframes petal-fall {
-  0% { transform: translate(0, calc(-1 * var(--rise))) rotate(0deg); opacity: 0; }
-  6% { opacity: 1; }
-  30% { transform: translate(var(--dx1), calc(-0.68 * var(--rise))) rotate(140deg); }
-  60% { transform: translate(var(--dx2), calc(-0.3 * var(--rise))) rotate(260deg); }
-  82% { transform: translate(var(--dx3), 0) rotate(var(--land)); opacity: 1; }
-  96% { transform: translate(var(--dx3), 0) rotate(var(--land)); opacity: 1; }
-  100% { transform: translate(var(--dx3), 0) rotate(var(--land)); opacity: 0; }
+/* Jacaranda flowers carried off by the wind: drift down and left across the header, fluttering, then fade. */
+.petal-blow { opacity: 0; animation: petal-blow 16s linear infinite; }
+@keyframes petal-blow {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  30% { transform: translate(calc(var(--dx) * 0.28), calc(var(--dy) * 0.2 - 12px)) rotate(110deg); }
+  55% { transform: translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.5 + 10px)) rotate(220deg); opacity: 0.75; }
+  80% { transform: translate(calc(var(--dx) * 0.8), calc(var(--dy) * 0.78 - 6px)) rotate(320deg); opacity: 0.35; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(400deg); opacity: 0; }
 }
