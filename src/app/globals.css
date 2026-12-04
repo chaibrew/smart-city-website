@@ -276,3 +276,32 @@ body {
 }
 @keyframes acc-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
 @keyframes acc-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+
+/* ---------- Bush flora (decorative) ---------- */
+/* Drawn like natural-history plates: ink outlines over off-register colour washes.
+   The ink is dark on cream paper and a soft cream on the dark theme, so the linework always reads. */
+:root { --plate-ink: #2f2a2c; }
+.dark { --plate-ink: #d8ccb4; }
+/* Origins are set per element in viewBox pixels (style transform-origin), so rotations pivot at a stem. */
+.flora-sway { animation: flora-sway 9s ease-in-out infinite; }
+@keyframes flora-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+/* Jacaranda branch: a slow, slight sway from where it enters the page. */
+.branch-sway { animation: branch-sway 11s ease-in-out infinite; }
+@keyframes branch-sway {
+  0%, 100% { transform: rotate(-0.7deg); }
+  50% { transform: rotate(0.7deg); }
+}
+/* Jacaranda flowers carried off by the wind: drift down and left across the header, fluttering, then fade. */
+.petal-blow { opacity: 0; animation: petal-blow 16s linear infinite; }
+@keyframes petal-blow {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  30% { transform: translate(calc(var(--dx) * 0.28), calc(var(--dy) * 0.2 - 12px)) rotate(110deg); }
+  55% { transform: translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.5 + 10px)) rotate(220deg); opacity: 0.75; }
+  80% { transform: translate(calc(var(--dx) * 0.8), calc(var(--dy) * 0.78 - 6px)) rotate(320deg); opacity: 0.35; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(400deg); opacity: 0; }
+}

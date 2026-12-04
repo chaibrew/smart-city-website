@@ -49,7 +49,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld) }} />
-      <PageHeader eyebrow={`Services · ${s.category === "home" ? "Home loans" : s.category === "business" ? "Finance" : "Protection"}`} title={s.title} intro={s.intro}>
+      <PageHeader flora={s.category === "home" ? "wattle" : s.category === "business" ? "gum" : "hibiscus"} eyebrow={`Services · ${s.category === "home" ? "Home loans" : s.category === "business" ? "Finance" : "Protection"}`} title={s.title} intro={s.intro}>
         <div className="mt-9 flex flex-wrap gap-3">
           <Button asChild size="lg" variant="glow"><Link href="#enquire">Talk to us about this <ArrowRight /></Link></Button>
           <Button asChild size="lg" variant="outline"><a href={site.phoneHref}><Phone /> {site.phone}</a></Button>

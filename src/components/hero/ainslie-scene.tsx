@@ -372,6 +372,12 @@ export const MidLayer = memo(function MidLayer({ reduce, linesProgress }: { redu
         ))}
       </g>
 
+      {/* The far end of Anzac Parade, from the lake shore down. The parade itself is on the near layer, which
+          moves further than this one as you scroll; this stretch sits hidden under it and shows in the gap
+          that opens, so the parade always reaches the lake. Same width as the parade's far end where they meet. */}
+      <path d={`M${CX - 12},603 L${CX + 12},603 L${CX + 14},606 L${CX + 14},740 L${CX - 14},740 L${CX - 14},606 Z`} fill="var(--s-grass)" />
+      <path d={`M${CX - 5},603 L${CX + 5},603 L${CX + 6},606 L${CX + 6},740 L${CX - 6},740 L${CX - 6},606 Z`} fill="var(--s-gravel)" />
+
       {/* Civic */}
       <g data-landmark="civic">
         {civic.map((t, i) => (

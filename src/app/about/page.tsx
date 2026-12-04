@@ -31,7 +31,7 @@ export default function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])) }} />
-      <PageHeader eyebrow="About SmartCity" title={<>Canberra is home. <em>We&apos;d like it to be yours too.</em></>} intro="We're a small, local team in Wright. We've bought here, invested here and are raising our families here, and we bring that experience to every loan." />
+      <PageHeader flora="wattle" eyebrow="About SmartCity" title={<>Canberra is home. <em>We&apos;d like it to be yours too.</em></>} intro="We're a small, local team in Wright. We've bought here, invested here and are raising our families here, and we bring that experience to every loan." />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 sm:pb-28 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <Reveal>
