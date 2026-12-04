@@ -1,3 +1,4 @@
+import { Birdwing } from "@/components/bush/birdwing";
 import { RepaymentCalculator } from "@/components/calculators/repayment";
 import { Hero } from "@/components/hero/hero";
 import { CtaSection } from "@/components/sections/cta";
@@ -37,7 +38,11 @@ export default function Home() {
           <p className="mt-4 text-xs text-muted">Estimates only, not a quote or offer of credit.</p>
         </section>
         <section className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-3">
-          <SectionHeading eyebrow="FAQ" title={<>Good <em>questions.</em></>} intro={<>More in our <Link className="underline underline-offset-4" href="/faq">full FAQ</Link>.</>} />
+          <div>
+            <SectionHeading eyebrow="FAQ" title={<>Good <em>questions.</em></>} intro={<>More in our <Link className="underline underline-offset-4" href="/faq">full FAQ</Link>.</>} />
+            {/* A birdwing butterfly drifting through the empty space beside the questions */}
+            <Birdwing className="ml-6 mt-10 hidden w-[110px] lg:block" />
+          </div>
           <div className="lg:col-span-2"><FaqList items={homeFaqs} /></div>
         </section>
         <CtaSection />

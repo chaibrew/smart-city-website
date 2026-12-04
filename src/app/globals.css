@@ -311,3 +311,25 @@ body {
   0%, 100% { transform: rotate(-1.6deg); }
   50% { transform: rotate(1.6deg); }
 }
+
+/* Birdwing butterfly: wings beat about the body; the whole insect drifts as its section scrolls past. */
+.wing-flap { transform-origin: 0px 0px; animation: wing-flap 0.9s ease-in-out infinite alternate; }
+@keyframes wing-flap { from { transform: scaleX(1); } to { transform: scaleX(0.45); } }
+.wing-flap[transform] { animation-name: wing-flap-left; }
+@keyframes wing-flap-left { from { transform: scale(-1, 1); } to { transform: scale(-0.45, 1); } }
+@supports (animation-timeline: view()) {
+  .butterfly-drift {
+    animation: butterfly-drift linear both;
+    animation-timeline: view();
+    animation-range: entry 10% exit 90%;
+  }
+}
+@keyframes butterfly-drift {
+  0% { transform: translate(-30px, -40px) rotate(-14deg); }
+  30% { transform: translate(70px, 40px) rotate(10deg); }
+  60% { transform: translate(10px, 120px) rotate(-8deg); }
+  100% { transform: translate(90px, 200px) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-drift, .wing-flap { animation: none !important; }
+}

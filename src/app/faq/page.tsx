@@ -17,7 +17,7 @@ export default function FaqPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]), faqJsonLd(all)]) }} />
-      <PageHeader flora="wattle" eyebrow="FAQ" title={<>Plain answers to <em>common questions.</em></>} />
+      <PageHeader flora="orchid" eyebrow="FAQ" title={<>Plain answers to <em>common questions.</em></>} />
       <section aria-labelledby="faq-heading" className="mx-auto max-w-4xl px-5 pb-20 sm:pb-28 sm:px-8"><h2 id="faq-heading" className="sr-only">Common questions</h2><FaqList items={all} /></section>
       <div className="pb-20 sm:pb-28"><CtaSection /></div>
     </>

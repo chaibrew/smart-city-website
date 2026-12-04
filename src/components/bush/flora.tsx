@@ -2,16 +2,16 @@ import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { GumBlossom, GumBud, GumLeaf, INK, InkStem, Inked, r1, seeded } from "./shared";
 
-export type FloraKind = "wattle" | "waratah" | "gum";
+export type FloraKind = "wattle" | "waratah" | "gum" | "orchid" | "jacaranda" | "hibiscus";
 
 /**
  * Australian bush flora sprigs for page headers (original illustrations).
  * Each sprig sways gently from the base of its stem; still for reduced motion.
  */
 export function Flora({ kind, className }: { kind: FloraKind; className?: string }) {
-  const Sprig = kind === "wattle" ? Wattle : kind === "waratah" ? Waratah : FloweringGum;
+  const Sprig = SPRIGS[kind];
   // Where each sprig's stem starts, as a fraction of its width (from the viewBox drawings below).
-  const base = kind === "wattle" ? 250 / 280 : kind === "waratah" ? 140 / 280 : 260 / 280;
+  const base = BASE_X[kind] / 280;
   return (
     <div aria-hidden className={cn("pointer-events-none relative select-none", className)}>
       {/* The main sprig, plus a smaller one sharing the same stem base and fanned out to the left: a little bunch */}
@@ -159,3 +159,143 @@ function FloweringGum({ delay = -4 }: SprigProps) {
     </svg>
   );
 }
+
+/** A pink rock orchid flower (Dendrobium kingianum): five pink tepals and a white, magenta-spotted lip. */
+function OrchidFlower({ x, y, s = 1, rot = 0 }: { x: number; y: number; s?: number; rot?: number }) {
+  const tepal = "M0,0 C-5,-6 -5.5,-18 0,-24 C5.5,-18 5,-6 0,0 Z";
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      {[0, -62, 62, -142, 142].map((a, i) => (
+        <g key={i} transform={`rotate(${a})`}>
+          <Inked d={tepal} fill={i === 1 || i === 2 ? "#eea0c1" : "#f3b8d0"} width={0.7} />
+          <path d="M0,-3 L0,-14" stroke="#d66c9c" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+        </g>
+      ))}
+      <Inked d="M-5,1 C-7,9 -3,14 0,14 C3,14 7,9 5,1 Z" fill="#fbeef3" width={0.6} />
+      {[[-2, 6], [2, 7], [0, 10], [-3, 10], [3, 10]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="0.9" fill="#b8236d" />)}
+      <circle r="2" fill="#f6e7a8" stroke={INK} strokeWidth="0.4" />
+    </g>
+  );
+}
+
+/** Pink rock orchid: a cane with long strap leaves and an arching spray of small pink flowers. */
+function Orchid({ delay = -1 }: SprigProps) {
+  return (
+    <svg viewBox="0 0 280 310" className="h-auto w-full">
+      <g className="flora-sway" style={sway(150, 302, delay)}>
+        <Inked d="M146,302 C146,276 147,254 149,232 L157,232 C157,254 156,276 155,302 Z" fill="#a7b36f" />
+        <path d="M147,282 L155,282 M148,258 L156,258" stroke={INK} strokeWidth="0.6" opacity="0.7" />
+        <BroadLeaf x={154} y={236} angle={-58} len={118} w={13} />
+        <BroadLeaf x={150} y={244} angle={206} len={104} w={12} />
+        <InkStem d="M152,232 C150,196 142,160 126,128 C118,112 112,100 104,90" w={1.6} color="#86a05e" />
+        <path d="M140,170 L156,176 M132,146 L116,150 M146,196 L162,200 M124,124 L140,118" stroke="#86a05e" strokeWidth="1.2" />
+        <OrchidFlower x={102} y={86} s={0.95} rot={-20} />
+        <OrchidFlower x={142} y={116} rot={10} />
+        <OrchidFlower x={112} y={150} rot={-14} />
+        <OrchidFlower x={160} y={176} s={0.95} rot={16} />
+        <OrchidFlower x={128} y={200} s={0.85} rot={-6} />
+      </g>
+    </svg>
+  );
+}
+
+/** A pinnate jacaranda leaf: a rachis with pairs of small leaflets. */
+function PinnateLeaf({ x, y, angle, len }: { x: number; y: number; angle: number; len: number }) {
+  const pairs = 9;
+  const leaflet = "M0,0 C2,-2.6 7,-2.6 9,0 C7,2.2 2,2.2 0,0 Z";
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <path d={`M0,0 L${len},0`} stroke={INK} strokeWidth="0.7" />
+      {Array.from({ length: pairs }, (_, i) => {
+        const t = r1(((i + 1) / (pairs + 1)) * len);
+        return (
+          <g key={i}>
+            <Inked transform={`translate(${t} 0) rotate(-58)`} d={leaflet} fill="#78ab62" width={0.5} />
+            <Inked transform={`translate(${t} 0) rotate(58)`} d={leaflet} fill="#6a9e57" width={0.5} />
+          </g>
+        );
+      })}
+      <Inked transform={`translate(${len} 0)`} d={leaflet} fill="#78ab62" width={0.5} />
+    </g>
+  );
+}
+
+/** Jacaranda: a pale, twisting branch with a large drooping cluster of violet bells and fern-like leaves. */
+function Jacaranda({ delay = -5 }: SprigProps) {
+  const rand = seeded(21);
+  // The cluster hangs from (128,150) on the branch; each bell points away from that point, so the spray droops.
+  const top: [number, number] = [128, 150];
+  const bells: [number, number, number][] = [];
+  for (let i = 0; i < 34; i++) {
+    const a = rand() * Math.PI * 2;
+    const d = Math.sqrt(rand());
+    const x = 122 + Math.cos(a) * d * 52;
+    const y = 200 + Math.sin(a) * d * 50;
+    const rot = (Math.atan2(y - top[1], x - top[0]) * 180) / Math.PI - 90 + (rand() - 0.5) * 30;
+    bells.push([r1(x), r1(y), r1(rot)]);
+  }
+  bells.sort((p, q) => p[1] - q[1]);
+  const bell = "M0,0 C-3,5 -5,11 -7,17 C-9,19 -9,22 -6,23 C-3,24.5 3,24.5 6,23 C9,22 9,19 7,17 C5,11 3,5 0,0 Z";
+  return (
+    <svg viewBox="0 0 280 310" className="h-auto w-full" style={{ overflow: "visible" }}>
+      <g className="flora-sway" style={sway(230, 302, delay)}>
+        <InkStem d="M232,302 C226,252 206,206 166,170 C140,148 106,128 70,104" w={7} color="#ddd4c3" />
+        <InkStem d="M186,190 C196,160 210,140 230,122" w={3} color="#ddd4c3" />
+        <PinnateLeaf x={212} y={140} angle={-74} len={72} />
+        <PinnateLeaf x={196} y={210} angle={14} len={66} />
+        <PinnateLeaf x={90} y={118} angle={-150} len={58} />
+        {/* Panicle stalks */}
+        <InkStem d="M128,150 C126,168 122,186 118,206 M128,150 C140,168 150,186 156,206 M128,150 C112,166 98,184 90,200" w={1.2} color="#7f9a5c" />
+        {bells.map(([x, y, rot], i) => (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${rot}) scale(1.25)`}>
+            <Inked d={bell} fill={i % 3 ? "#8f7fd0" : "#a291de"} width={0.6} />
+            <ellipse cx="0" cy="22" rx="6" ry="2.2" fill="#b9acec" stroke={INK} strokeWidth="0.45" />
+            <ellipse cx="0" cy="22.2" rx="2.2" ry="0.9" fill="#f5f1fd" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/** Red hibiscus: a broad five-petalled bloom with a long stamen column, a bud and leaves. */
+function Hibiscus({ delay = -3 }: SprigProps) {
+  const petal = "M0,0 C-26,-8 -34,-40 -16,-52 C-6,-58 8,-57 16,-50 C32,-38 24,-8 0,0 Z";
+  return (
+    <svg viewBox="0 0 280 310" className="h-auto w-full">
+      <g className="flora-sway" style={sway(150, 302, delay)}>
+        <InkStem d="M150,302 C148,250 144,200 140,150 M146,214 C160,196 174,176 184,156" w={3} color="#7f9a5c" />
+        <BroadLeaf x={147} y={246} angle={200} len={72} w={26} />
+        <BroadLeaf x={145} y={206} angle={-24} len={66} w={24} />
+        <BroadLeaf x={149} y={276} angle={-10} len={54} w={20} />
+        {/* Bud */}
+        <g transform="translate(184 156) rotate(28)">
+          <Inked d="M0,0 C-7,-8 -7,-28 0,-36 C7,-28 7,-8 0,0 Z" fill="#e47a6b" />
+          <Inked d="M-6,-2 L-4,-12 L0,-4 L4,-12 L6,-2 Z" fill="#8fa86a" width={0.7} />
+        </g>
+        {/* Bloom */}
+        {[0, 72, 144, 216, 288].map((a, i) => (
+          <g key={i} transform={`translate(140 120) rotate(${a})`}>
+            <Inked d={petal} fill={i % 2 ? "#e85c49" : "#e1513f"} />
+            <path d="M0,-4 L-9,-40 M0,-4 L0,-48 M0,-4 L10,-40 M0,-4 L-16,-30 M0,-4 L17,-30" stroke="#a8312a" strokeWidth="0.7" opacity="0.5" />
+          </g>
+        ))}
+        <circle cx="140" cy="120" r="7" fill="#8f1f27" stroke={INK} strokeWidth="0.6" />
+        <InkStem d="M140,120 C150,106 160,94 172,82" w={2} color="#f2a0a0" />
+        {[[168, 80], [173, 77], [176, 82], [171, 86], [166, 84], [175, 87], [170, 74]].map(([cx, cy], i) => (
+          <circle key={i} cx={cx} cy={cy} r="1.7" fill="#f2c43a" stroke={INK} strokeWidth="0.4" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+const SPRIGS: Record<FloraKind, (p: SprigProps) => React.JSX.Element> = {
+  wattle: Wattle,
+  waratah: Waratah,
+  gum: FloweringGum,
+  orchid: Orchid,
+  jacaranda: Jacaranda,
+  hibiscus: Hibiscus,
+};
+const BASE_X: Record<FloraKind, number> = { wattle: 250, waratah: 140, gum: 260, orchid: 150, jacaranda: 230, hibiscus: 150 };
