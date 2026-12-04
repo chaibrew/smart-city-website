@@ -14,21 +14,56 @@ export function Flora({ kind, className }: { kind: FloraKind; className?: string
   const base = BASE_X[kind] / 280;
   return (
     <div aria-hidden className={cn("pointer-events-none relative select-none", className)}>
-      {/* The main sprig, plus a smaller one sharing the same stem base and fanned out to the left: a little bunch */}
-      <div className="ml-auto w-[78%]">
-        <Sprig />
-      </div>
+      {/* A smaller sprig behind, sharing the main stem's base and fanned out to the left */}
       <div
         className="absolute bottom-0 w-[60%] opacity-95"
         style={{ right: `${(1 - base) * 18}%`, transform: "rotate(-34deg)", transformOrigin: `${base * 100}% 97%` }}
       >
         <Sprig seed={13} delay={-3} />
       </div>
+      {/* The main sprig in front */}
+      <div className="relative ml-auto w-[78%]">
+        <Sprig />
+      </div>
+      {/* Ground plants get a grassy tuft where the stems meet, so the pair reads as one plant.
+          Branch flora (wattle, gum, jacaranda) simply fork from the shared base. */}
+      {GROUND.has(kind) && (
+        <div className="absolute -bottom-1 w-[38%]" style={{ right: `${(1 - base) * 78 - 19}%` }}>
+          <GrassTuft />
+        </div>
+      )}
     </div>
   );
 }
 
 type SprigProps = { seed?: number; delay?: number };
+
+/** A tuft of grass blades fanning up from (60,100), in the same ink-and-wash style. */
+function GrassTuft() {
+  const rand = seeded(5);
+  const blades = Array.from({ length: 15 }, (_, i) => {
+    const t = i / 14;
+    const angle = (t - 0.5) * 140 + (rand() - 0.5) * 14; // degrees from vertical
+    const len = 46 + Math.sin(t * Math.PI) * 40 + rand() * 12;
+    const a = (angle * Math.PI) / 180;
+    const x0 = 60 + (t - 0.5) * 22;
+    const tip = [x0 + Math.sin(a) * len, 100 - Math.cos(a) * len];
+    const bend = (angle > 0 ? 1 : -1) * 8; // blades droop outward
+    const mid = [x0 + Math.sin(a) * len * 0.5 - bend * 0.3, 100 - Math.cos(a) * len * 0.5 - 4];
+    const w = 3.2;
+    return {
+      d: `M${r1(x0 - w)},100 Q${r1(mid[0] - w * 0.6)},${r1(mid[1])} ${r1(tip[0] + bend * 0.4)},${r1(tip[1])} Q${r1(mid[0] + w * 0.6)},${r1(mid[1])} ${r1(x0 + w)},100 Z`,
+      fill: i % 3 === 0 ? "#8ea876" : i % 3 === 1 ? "#a3ba8b" : "#7d9a68",
+    };
+  });
+  // Draw the outer blades first so the upright ones sit in front.
+  blades.sort((p, q) => Math.abs(Number(q.d.split(",")[0].slice(1)) - 60) - Math.abs(Number(p.d.split(",")[0].slice(1)) - 60));
+  return (
+    <svg viewBox="0 0 120 102" className="h-auto w-full" style={{ overflow: "visible" }}>
+      {blades.map((b, i) => <Inked key={i} d={b.d} fill={b.fill} width={0.7} />)}
+    </svg>
+  );
+}
 
 const sway = (x: number, y: number, delay = 0): CSSProperties => ({ transformOrigin: `${x}px ${y}px`, animationDelay: `${delay}s` });
 
@@ -160,19 +195,17 @@ function FloweringGum({ delay = -4 }: SprigProps) {
   );
 }
 
-/** A pink rock orchid flower (Dendrobium kingianum): five pink tepals and a white, magenta-spotted lip. */
+/** A pink rock orchid flower (Dendrobium kingianum), simplified to a five-petalled star with a small centre. */
 function OrchidFlower({ x, y, s = 1, rot = 0 }: { x: number; y: number; s?: number; rot?: number }) {
   const tepal = "M0,0 C-5,-6 -5.5,-18 0,-24 C5.5,-18 5,-6 0,0 Z";
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-      {[0, -62, 62, -142, 142].map((a, i) => (
+      {[0, 72, 144, 216, 288].map((a, i) => (
         <g key={i} transform={`rotate(${a})`}>
-          <Inked d={tepal} fill={i === 1 || i === 2 ? "#eea0c1" : "#f3b8d0"} width={0.7} />
+          <Inked d={tepal} fill={i % 2 ? "#eea0c1" : "#f3b8d0"} width={0.7} />
           <path d="M0,-3 L0,-14" stroke="#d66c9c" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
         </g>
       ))}
-      <Inked d="M-5,1 C-7,9 -3,14 0,14 C3,14 7,9 5,1 Z" fill="#fbeef3" width={0.6} />
-      {[[-2, 6], [2, 7], [0, 10], [-3, 10], [3, 10]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="0.9" fill="#b8236d" />)}
       <circle r="2" fill="#f6e7a8" stroke={INK} strokeWidth="0.4" />
     </g>
   );
@@ -235,7 +268,8 @@ function Jacaranda({ delay = -5 }: SprigProps) {
     bells.push([r1(x), r1(y), r1(rot)]);
   }
   bells.sort((p, q) => p[1] - q[1]);
-  const bell = "M0,0 C-3,5 -5,11 -7,17 C-9,19 -9,22 -6,23 C-3,24.5 3,24.5 6,23 C9,22 9,19 7,17 C5,11 3,5 0,0 Z";
+  // A trumpet: slim tube flaring into a lobed mouth.
+  const bell = "M-1.4,0 C-1.6,6 -2.4,11 -3.4,14 C-6,16 -9,19 -8.5,22 C-6,21.5 -4.5,23.5 -2,22.6 C-0.5,24 1.5,24 2.6,22.6 C4.8,23.5 6.5,21.5 8.8,22 C9,19 6,16 3.4,14 C2.4,11 1.6,6 1.4,0 Z";
   return (
     <svg viewBox="0 0 280 310" className="h-auto w-full" style={{ overflow: "visible" }}>
       <g className="flora-sway" style={sway(230, 302, delay)}>
@@ -249,8 +283,8 @@ function Jacaranda({ delay = -5 }: SprigProps) {
         {bells.map(([x, y, rot], i) => (
           <g key={i} transform={`translate(${x} ${y}) rotate(${rot}) scale(1.25)`}>
             <Inked d={bell} fill={i % 3 ? "#8f7fd0" : "#a291de"} width={0.6} />
-            <ellipse cx="0" cy="22" rx="6" ry="2.2" fill="#b9acec" stroke={INK} strokeWidth="0.45" />
-            <ellipse cx="0" cy="22.2" rx="2.2" ry="0.9" fill="#f5f1fd" />
+            <path d="M0,9 C0.3,13 0.4,17 0.2,21" stroke="#f3effc" strokeWidth="1.3" fill="none" strokeLinecap="round" opacity="0.75" />
+            <path d="M-6.5,19.5 C-3,17.8 3,17.8 6.5,19.5" stroke="#c3b7f0" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity="0.8" />
           </g>
         ))}
       </g>
@@ -298,4 +332,5 @@ const SPRIGS: Record<FloraKind, (p: SprigProps) => React.JSX.Element> = {
   jacaranda: Jacaranda,
   hibiscus: Hibiscus,
 };
+const GROUND = new Set<FloraKind>(["waratah", "orchid", "hibiscus"]);
 const BASE_X: Record<FloraKind, number> = { wattle: 250, waratah: 140, gum: 260, orchid: 150, jacaranda: 230, hibiscus: 150 };
