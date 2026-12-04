@@ -130,3 +130,57 @@ export function JacarandaCanopy() {
     </div>
   );
 }
+
+/**
+ * Jacaranda petals gathered along the very bottom of a page, with a few still drifting down onto them.
+ * Place inside a `relative` wrapper; it fills the wrapper's bottom edge. Purely decorative.
+ */
+export function PetalCarpet() {
+  const rand = seeded(77);
+  // Uneven drifts: petals bunch up in a few soft heaps across the width.
+  const heaps = [12, 34, 58, 81, 95];
+  const landed = Array.from({ length: 90 }, () => {
+    const heap = heaps[Math.floor(rand() * heaps.length)];
+    return {
+      left: r1(Math.min(99, Math.max(0, heap + (rand() - 0.5) * 30))),
+      bottom: r1(Math.pow(rand(), 2.2) * 30),
+      rot: Math.round(rand() * 360),
+      size: r1(9 + rand() * 7),
+      shade: i_shade(rand()),
+    };
+  });
+  const falling = Array.from({ length: 10 }, () => ({
+    left: r1(4 + rand() * 92),
+    rise: Math.round(110 + rand() * 60),
+    dur: r1(9 + rand() * 7),
+    delay: r1(-rand() * 14),
+    dx1: Math.round((rand() - 0.5) * 40),
+    dx2: Math.round((rand() - 0.5) * 60),
+    dx3: Math.round((rand() - 0.5) * 50),
+    land: Math.round(rand() * 360),
+    size: r1(11 + rand() * 5),
+  }));
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-44 select-none overflow-hidden">
+      {falling.map((p, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 12 10"
+          className="petal-fall absolute"
+          style={{
+            left: `${p.left}%`, bottom: 6, width: p.size,
+            "--rise": `${p.rise}px`, "--dx1": `${p.dx1}px`, "--dx2": `${p.dx2}px`, "--dx3": `${p.dx3}px`, "--land": `${p.land}deg`,
+            animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s`,
+          } as CSSProperties}
+        >
+          <path d={PETAL} fill={i % 2 ? "#9d8cdb" : "#8f7fd0"} stroke={INK} strokeWidth="0.5" />
+        </svg>
+      ))}
+      {landed.map((p, i) => (
+        <svg key={`l${i}`} viewBox="0 0 12 10" className="absolute" style={{ left: `${p.left}%`, bottom: p.bottom, width: p.size, transform: `rotate(${p.rot}deg)`, opacity: 0.85 }}>
+          <path d={PETAL} fill={p.shade} stroke={INK} strokeWidth="0.5" />
+        </svg>
+      ))}
+    </div>
+  );
+}
