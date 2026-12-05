@@ -29,10 +29,6 @@ const MASSES: [number, number, number, number][] = [
   [284, 88, 86, 66],
   [408, 86, 80, 52],
   [538, 58, 88, 60],
-  // A few sprays poking out past the edge
-  [470, 30, 26, 20],
-  [342, 28, 22, 18],
-  [214, 132, 26, 20],
   [622, 166, 62, 64],
   [122, 288, 44, 34],
   // The lower tier, on the branch that forks off low down
@@ -41,7 +37,7 @@ const MASSES: [number, number, number, number][] = [
 ];
 
 // The middle dome and the clump off the right edge sit further back, behind the limbs.
-const FAR = new Set([3, 8]);
+const FAR = new Set([3, 5]);
 
 const massDepth = ([cx, cy, rx, ry]: (typeof MASSES)[number], x: number, y: number) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
 
@@ -250,7 +246,8 @@ function panicle(seed: number, n: number) {
     const r = 3 + Math.sqrt(rand()) * 17;
     return { x: r1(Math.sin(a) * r), y: r1(Math.cos(a) * r * 1.15 - 2), rot: Math.round((-a * 180) / Math.PI + (rand() - 0.5) * 30), k: Math.floor(rand() * 4) };
   }).sort((p, q) => p.y - q.y);
-  const stalks = bells.filter((_, i) => i % 3 === 0).map((b) => `M0,-2 Q${r1(b.x * 0.3)},${r1(b.y * 0.5)} ${b.x},${b.y}`).join(" ");
+  // Every flower on its own stalk from the panicle's stem, so none float loose
+  const stalks = bells.map((b) => `M0,-2 Q${r1(b.x * 0.3)},${r1(b.y * 0.5)} ${b.x},${b.y}`).join(" ");
   return { bells, stalks };
 }
 
@@ -279,7 +276,7 @@ function Defs() {
         <g key={i}>
           {(Object.keys(TONES) as Tone[]).map((tone) => (
             <g key={tone} id={`jc${tone}${i}`}>
-              <path d={c.stalks} stroke="#7f8a56" strokeWidth="0.9" fill="none" />
+              <path d={c.stalks} stroke="#7a6f95" strokeWidth="0.6" fill="none" />
               {c.bells.map((b, j) => <use key={j} href={`#jb${tone}${b.k}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(0.48)`} />)}
             </g>
           ))}
@@ -307,6 +304,19 @@ function Defs() {
 }
 
 /** Lay out the canopy: a deep back layer behind the limbs and a bright front layer over them. */
+/**
+ * Turn for a panicle (which hangs straight down at 0°). Deep inside a clump it just hangs; towards the edge it turns
+ * to point outward along (ox, oy), drooping slightly, so its stem end stays inside the clump. `edge` runs 0 (centre)
+ * to 1 (edge).
+ */
+function outward(ox: number, oy: number, edge: number, rand: () => number) {
+  const w = Math.min(1, Math.max(0, (edge - 0.35) / 0.4));
+  const ol = Math.hypot(ox, oy + 0.5) || 1;
+  const vx = (w * ox) / ol, vy = 1 - w + (w * (oy + 0.5)) / ol;
+  const deg = (Math.atan2(vy, vx) * 180) / Math.PI;
+  return Math.round(deg - 90 + (rand() - 0.5) * 36);
+}
+
 function canopy() {
   const rand = seeded(42);
   type Placed = { id: string; t: string; y: number; far: boolean };
@@ -319,47 +329,117 @@ function canopy() {
       const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
       const tone: Tone = far ? "f" : t < 0.4 ? "l" : t > 0.72 ? "s" : "m";
       // Few leaves on top, so the crown is blossom; more tucked in underneath and between the clumps.
-      const isFrond = rand() < frondShare * (t < 0.3 ? 0.25 : t > 0.6 ? 1.5 : 1);
+      // None at the very bottom edge, where they would dangle below the clump on nothing.
+      const isFrond = t < 0.8 && rand() < frondShare * (t < 0.3 ? 0.25 : t > 0.6 ? 1.5 : 1);
       const options = isFrond ? fronds : kinds(tone);
       const id = options[Math.floor(rand() * options.length)];
       // Fronds are soft and feathery: they lean outward from their clump but hang down. Panicles hang, leaning a
       // little with the wind.
       const ox = (x - cx) / rx, oy = (y - cy) / ry, ol = Math.hypot(ox, oy) || 1;
       const droop = (Math.atan2(oy / ol + 1.1, ox / ol) * 180) / Math.PI;
-      const rot = isFrond ? Math.round(droop + (rand() - 0.5) * 50) : Math.round((rand() - 0.6) * 40);
+      // Panicles grow out from inside their clump: the stem end points in towards the limbs, the flowers outward
+      // (drooping a little), so no stalk starts in open sky.
+      const rot = isFrond ? Math.round(droop + (rand() - 0.5) * 50) : outward(ox / ol, oy / ol, ol, rand);
       const s = r1(scale[0] + rand() * (scale[1] - scale[0]));
       return { id, t: `translate(${x} ${y}) rotate(${rot}) scale(${s})`, y, far };
     });
-  const back = place(scatter(rand, 22, 0.97, 1.05), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.18, [1, 1.25]);
-  const front = place(scatter(rand, 21, 0.88, 0.92), (tone) => [0, 1, 2, 3].map((i) => `jc${tone}${i}`), ["jf0", "jf1"], 0.09, [0.9, 1.15]);
-  // Single sprays hanging off the underside and outer edges of each clump, so their outlines break up
-  // instead of reading as smooth balls.
-  MASSES.forEach(([cx, cy, rx, ry], i) => {
-    if (rx < 40) return;
+  const back = place(scatter(rand, 22, 0.97, 1.05), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.07, [1, 1.25]);
+  // In front of the limbs, every spray hangs from a thin twig. Each clump gets a fan of twigs growing out from the
+  // tips of the limbs inside it; sprays hang all along each twig, and the twig's end carries one pointing onward,
+  // so nothing floats and the clump stays as full as before.
+  const front: Placed[] = [];
+  const twigs: { d: string; w: number; far: boolean }[] = [];
+  const q = (a: P, c: P, e: P, t: number): P => [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * e[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * e[1]];
+  const spray = (x: number, y: number, rot: number, far: boolean, m: (typeof MASSES)[number]) => {
+    const [, cy, , ry] = m;
+    const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
+    const tone: Tone = far ? "f" : t < 0.4 ? "l" : t > 0.72 ? "s" : "m";
+    const frond = t > 0.3 && t < 0.8 && rand() < 0.08;
+    const id = frond ? `jf${Math.floor(rand() * 2)}` : `jc${tone}${Math.floor(rand() * 4)}`;
+    const r = frond ? rot + 20 : rot;
+    front.push({ id, t: `translate(${r1(x)} ${r1(y)}) rotate(${r}) scale(${r1(0.9 + rand() * 0.25)})`, y, far });
+  };
+  // One twig from `o` out along `ang` until `reach` of the way to the clump's edge, with sprays along it.
+  const twig = (o: P, ang: number, reach: number, w: number, far: boolean, m: (typeof MASSES)[number], forks: number) => {
+    const [cx, cy, rx, ry] = m;
+    const dx = Math.cos(ang), dy = Math.sin(ang);
+    // Distance from o to the clump's edge along (dx, dy)
+    const A = (dx / rx) ** 2 + (dy / ry) ** 2, B = 2 * (((o[0] - cx) * dx) / rx ** 2 + ((o[1] - cy) * dy) / ry ** 2), C = ((o[0] - cx) / rx) ** 2 + ((o[1] - cy) / ry) ** 2 - 1;
+    const edge = (-B + Math.sqrt(Math.max(0, B * B - 4 * A * C))) / (2 * A);
+    const len = Math.max(14, edge * reach);
+    const e: P = [o[0] + dx * len, o[1] + dy * len];
+    const bow = (rand() - 0.5) * 0.35 * len;
+    const c: P = [(o[0] + e[0]) / 2 - dy * bow, (o[1] + e[1]) / 2 + dx * bow + len * 0.08];
+    twigs.push({ d: `M${r1(o[0])},${r1(o[1])} Q${r1(c[0])},${r1(c[1])} ${r1(e[0])},${r1(e[1])}`, w, far });
+    const n = Math.max(1, Math.round(len / 12));
+    for (let k = 1; k < n; k++) {
+      const [x, y] = q(o, c, e, (k + rand() * 0.4) / n);
+      spray(x + (rand() - 0.5) * 6, y + (rand() - 0.5) * 4, Math.round((rand() - 0.6) * 40), far, m);
+    }
+    // The end spray continues the twig outward, drooping a little
+    spray(e[0], e[1], outward(dx, dy, 1, rand), far, m);
+    // A side twig or two forking off partway
+    for (let f = 0; f < forks; f++) {
+      const at = q(o, c, e, 0.4 + rand() * 0.3);
+      twig(at, ang + (rand() < 0.5 ? -1 : 1) * (0.5 + rand() * 0.4), 0.85, w * 0.7, far, m, 0);
+    }
+  };
+  MASSES.forEach((m, i) => {
+    const [cx, cy, rx, ry] = m;
     const far = FAR.has(i);
-    for (let k = Math.round(rx / 13); k > 0; k--) {
-      const a = ((12 + rand() * 156) * Math.PI) / 180;
-      const x = r1(cx + Math.cos(a) * rx * 0.94), y = r1(cy + Math.sin(a) * ry * 0.94);
-      const id = `jc${far ? "f" : "s"}${Math.floor(rand() * 4)}`;
-      front.push({ id, t: `translate(${x} ${y}) rotate(${Math.round((rand() - 0.5) * 24)}) scale(${r1(0.75 + rand() * 0.3)})`, y, far });
+    // Where twigs can start: the tips of limbs ending inside this clump (or its middle, low down, if none do)
+    const tips = LIMBS.filter((l) => l.d >= 1 && massDepth(m, l.p[3][0], l.p[3][1]) < 1.1).map((l) => l.p[3]);
+    const origins: P[] = tips.length ? tips : [[cx, cy + ry * 0.3]];
+    const count = Math.round((rx + ry) / 10);
+    for (let k = 0; k < count; k++) {
+      const o = origins[k % origins.length];
+      const ang = ((k + rand() * 0.8) / count) * Math.PI * 2;
+      twig(o, ang, 0.7 + rand() * 0.25, 1.4, far, m, rx > 50 ? 1 : 0);
+    }
+  });
+  // Every twig ends in blossom: a few sprays drawn over each limb's tip, so no branch stops short in the open,
+  // even where its clump sits behind the limbs.
+  LIMBS.forEach((l) => {
+    const [ex, ey] = l.p[3];
+    // Only real tips inside the canopy (not a kink or fork part-way along a limb)
+    if (l.d < 2 || depth(ex, ey) > 1) return;
+    const far = FAR.has(MASSES.indexOf(clumpOf(ex, ey)));
+    for (let k = 0; k < 3; k++) {
+      const x = r1(ex + (rand() - 0.5) * 16), y = r1(ey + (rand() - 0.5) * 12);
+      const id = `jc${far ? "f" : "m"}${Math.floor(rand() * 4)}`;
+      front.push({ id, t: `translate(${x} ${y}) rotate(${Math.round((rand() - 0.6) * 40)}) scale(${r1(0.85 + rand() * 0.2)})`, y, far: false });
     }
   });
   // Light falls from above: draw from the top down so lower sprays overlap.
   front.sort((a, b) => a.y - b.y);
-  return { back, far: front.filter((u) => u.far), near: front.filter((u) => !u.far) };
+  return { back, twigs, far: front.filter((u) => u.far), near: front.filter((u) => !u.far) };
+}
+
+/** Thin twigs through the clumps: all the ink first, then the bark, so they join without seams. */
+function Twigs({ list }: { list: { d: string; w: number }[] }) {
+  return (
+    <g fill="none" strokeLinecap="round">
+      {list.map((t, i) => <path key={i} d={t.d} stroke={INK} strokeWidth={t.w + 1.3} />)}
+      {list.map((t, i) => <path key={i} d={t.d} stroke={BARK} strokeWidth={t.w} />)}
+    </g>
+  );
 }
 
 /** A bough arching in from off the right edge, forking into limbs under wide, separate clumps of blossom. */
 function JacarandaTree() {
-  const { back, far, near } = canopy();
+  const { back, twigs, far, near } = canopy();
   return (
     <svg viewBox="0 -10 640 440" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
       <Defs />
       <g className="branch-sway" style={{ transformOrigin: "700px 400px" }}>
         <g>{back.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
         {/* Clumps further back sit behind the limbs, a little faded */}
-        <g opacity="0.85">{far.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
+        <g opacity="0.85">
+          <Twigs list={twigs.filter((t) => t.far)} />
+          {far.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}
+        </g>
         <Branches />
+        <Twigs list={twigs.filter((t) => !t.far)} />
         <g>{near.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
       </g>
     </svg>
