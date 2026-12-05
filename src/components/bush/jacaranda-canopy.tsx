@@ -18,8 +18,8 @@ const TONES = {
 type Tone = keyof typeof TONES;
 const shade = (t: number) => SHADES[Math.min(SHADES.length - 1, Math.floor(t * SHADES.length))];
 
-// Grey-brown, like jacaranda bark, so the blossom leads rather than the wood
-const BARK = "#5f524b";
+// Dark grey-brown, nearly a silhouette against the blossom, as jacaranda wood reads in full flower
+const BARK = "#3d3430";
 type P = [number, number];
 
 // The canopy is separate clumps of blossom (cx, cy, rx, ry) at the ends of the limbs, with sky between them:
@@ -106,6 +106,27 @@ function normal(p: P[], t: number): P {
   return [-dy / l, dx / l];
 }
 
+/**
+ * Jacaranda limbs don't curve smoothly: they run a little way, turn at an elbow, run on, turn back. So each limb's
+ * centre line is pushed sideways by a triangle wave, zero at both ends so the joins at the forks stay put.
+ */
+function zig(l: Limb, t: number) {
+  const k = 2 + (l.seed % 2);
+  const ph = ((l.seed * 0.37) % 1) * 2;
+  const w = ((t * k + ph) % 2) - 1;
+  const tri = 1 - 2 * Math.abs(w);
+  const len = Math.hypot(l.p[3][0] - l.p[0][0], l.p[3][1] - l.p[0][1]);
+  return tri * Math.sin(Math.PI * t) * Math.min(7, len * 0.045);
+}
+
+/** A point on the limb's (zig-zagging) centre line. */
+function centre(l: Limb, t: number): P {
+  const [x, y] = bez(l.p, t);
+  const [nx, ny] = normal(l.p, t);
+  const z = zig(l, t);
+  return [x + nx * z, y + ny * z];
+}
+
 /** `d` is how many forks out from the main limb this one grows (0 is the main limb itself). */
 type Limb = { p: P[]; w0: number; w1: number; d: number; flare?: number; seed: number };
 
@@ -118,11 +139,11 @@ function halfWidth(l: Limb, t: number, wob: number) {
 /** Outline of a band along the limb: centred at `off` (−1 left edge … 1 right edge), `frac` of its width. */
 function band(l: Limb, off = 0, frac = 1, from = 0, to = 1) {
   const rand = seeded(l.seed);
-  const n = 22;
+  const n = 36;
   const left: P[] = [], right: P[] = [];
   for (let i = 0; i <= n; i++) {
     const t = from + ((to - from) * i) / n;
-    const [x, y] = bez(l.p, t);
+    const [x, y] = centre(l, t);
     const [nx, ny] = normal(l.p, t);
     const hw = halfWidth(l, t, (rand() - 0.5) * 0.12);
     const c = off * hw, h = frac * hw;
@@ -130,7 +151,7 @@ function band(l: Limb, off = 0, frac = 1, from = 0, to = 1) {
     right.push([x + nx * (c + h), y + ny * (c + h)]);
   }
   const f = (q: P) => `${r1(q[0])},${r1(q[1])}`;
-  const tip = bez(l.p, Math.min(1, to + 0.02));
+  const tip = centre(l, Math.min(1, to + 0.02));
   return `M${left.map(f).join(" L")} Q${f(tip)} ${right.reverse().map(f).join(" L")} Z`;
 }
 
@@ -147,7 +168,7 @@ function fissures(l: Limb) {
       const pts: string[] = [];
       for (let s = 0; s <= 4; s++) {
         const tt = Math.min(0.97, t + (len * s) / 4);
-        const [x, y] = bez(l.p, tt);
+        const [x, y] = centre(l, tt);
         const [nx, ny] = normal(l.p, tt);
         const hw = halfWidth(l, tt, 0) * (off + (rand() - 0.5) * 0.12);
         pts.push(`${r1(x + nx * hw)},${r1(y + ny * hw)}`);
@@ -161,35 +182,35 @@ function fissures(l: Limb) {
 
 const LIMBS: Limb[] = [
   // The main limb: a thick bough coming in from a tree that stands just off the right edge of the page
-  { p: [[722, 404], [680, 390], [636, 370], [602, 342]], w0: 68, w1: 54, d: 0, seed: 1 },
+  { p: [[722, 404], [680, 390], [636, 370], [602, 342]], w0: 44.2, w1: 35.1, d: 0, seed: 1 },
   // Soon after it enters, it forks: an upper bough rising to the flat top of the canopy …
-  { p: [[612, 352], [566, 320], [524, 290], [486, 244]], w0: 46, w1: 36, d: 1, seed: 13 },
+  { p: [[612, 352], [566, 320], [524, 290], [486, 244]], w0: 29.9, w1: 23.4, d: 1, seed: 13 },
   // … and a lower branch reaching out to the left under it, carrying its own, lower clumps of blossom
-  { p: [[606, 362], [562, 378], [512, 384], [466, 372]], w0: 34, w1: 22, d: 1, seed: 14 },
+  { p: [[606, 362], [562, 378], [512, 384], [466, 372]], w0: 22.1, w1: 14.3, d: 1, seed: 14 },
   // (sagging first, then kinking back up towards the light)
-  { p: [[470, 374], [440, 354], [400, 334], [362, 320]], w0: 22, w1: 12, d: 2, seed: 18 },
+  { p: [[470, 374], [440, 354], [400, 334], [362, 320]], w0: 14.3, w1: 7.8, d: 2, seed: 18 },
   // The upper bough forks unevenly: one long limb reaching far out to the left, almost level …
-  { p: [[506, 266], [452, 248], [396, 244], [338, 256]], w0: 28, w1: 19, d: 2, seed: 2 },
+  { p: [[506, 266], [452, 248], [396, 244], [338, 256]], w0: 18.2, w1: 12.3, d: 2, seed: 2 },
   // (it dips, then changes its mind and heads up and out again, the way jacaranda limbs zig-zag)
-  { p: [[342, 256], [300, 244], [236, 234], [160, 206]], w0: 19, w1: 11, d: 3, seed: 17 },
+  { p: [[342, 256], [300, 244], [236, 234], [160, 206]], w0: 12.3, w1: 7.2, d: 3, seed: 17 },
   // … the bough carrying on upward, bending back to the left …
-  { p: [[488, 252], [474, 196], [446, 152], [424, 104]], w0: 34, w1: 15, d: 2, seed: 3 },
+  { p: [[488, 252], [474, 196], [446, 152], [424, 104]], w0: 22.1, w1: 9.8, d: 2, seed: 3 },
   // … and a steeper limb rising to the right
-  { p: [[566, 322], [574, 276], [588, 226], [606, 170]], w0: 20, w1: 7, d: 2, seed: 4 },
+  { p: [[566, 322], [574, 276], [588, 226], [606, 170]], w0: 13, w1: 4.5, d: 2, seed: 4 },
   // The upright bough splits again, left and right, under the flat top of the canopy
-  { p: [[428, 114], [400, 90], [352, 78], [300, 62]], w0: 13, w1: 5, d: 3, seed: 5 },
-  { p: [[430, 116], [446, 84], [476, 58], [514, 42]], w0: 13, w1: 5, d: 3, seed: 6 },
+  { p: [[428, 114], [400, 90], [352, 78], [300, 62]], w0: 8.5, w1: 3.2, d: 3, seed: 5 },
+  { p: [[430, 116], [446, 84], [476, 58], [514, 42]], w0: 8.5, w1: 3.2, d: 3, seed: 6 },
   // Off the long limb: one rising, one drooping, and its tip sagging under the weight of the flowers
-  { p: [[340, 252], [326, 214], [302, 172], [262, 140]], w0: 13, w1: 4, d: 3, seed: 7 },
-  { p: [[216, 226], [196, 248], [162, 266], [124, 276]], w0: 9, w1: 3, d: 4, seed: 8 },
-  { p: [[166, 208], [128, 196], [92, 200], [54, 222]], w0: 11, w1: 3, d: 4, seed: 9 },
+  { p: [[340, 252], [326, 214], [302, 172], [262, 140]], w0: 8.5, w1: 2.6, d: 3, seed: 7 },
+  { p: [[216, 226], [196, 248], [162, 266], [124, 276]], w0: 5.9, w1: 2, d: 4, seed: 8 },
+  { p: [[166, 208], [128, 196], [92, 200], [54, 222]], w0: 7.2, w1: 2, d: 4, seed: 9 },
   // Off the lower branch: a twig hanging down, and one lifting into the clump at its end
-  { p: [[468, 380], [458, 392], [442, 398], [426, 396]], w0: 9, w1: 3, d: 2, seed: 15 },
-  { p: [[420, 346], [404, 326], [382, 308], [352, 296]], w0: 9, w1: 3, d: 3, seed: 16 },
+  { p: [[468, 380], [458, 392], [442, 398], [426, 396]], w0: 5.9, w1: 2, d: 2, seed: 15 },
+  { p: [[420, 346], [404, 326], [382, 308], [352, 296]], w0: 5.9, w1: 2, d: 3, seed: 16 },
   // Twigs
-  { p: [[358, 80], [340, 62], [318, 50], [290, 46]], w0: 6, w1: 2, d: 4, seed: 10 },
-  { p: [[596, 202], [572, 170], [556, 130], [548, 92]], w0: 8, w1: 3, d: 3, seed: 11 },
-  { p: [[452, 162], [420, 156], [384, 146], [350, 126]], w0: 8, w1: 3, d: 3, seed: 12 },
+  { p: [[358, 80], [340, 62], [318, 50], [290, 46]], w0: 3.9, w1: 1.6, d: 4, seed: 10 },
+  { p: [[596, 202], [572, 170], [556, 130], [548, 92]], w0: 5.2, w1: 2, d: 3, seed: 11 },
+  { p: [[452, 162], [420, 156], [384, 146], [350, 126]], w0: 5.2, w1: 2, d: 3, seed: 12 },
 ];
 
 // Fill the outermost limbs first, so each limb covers the bases of those growing out of it and they blend in.
@@ -197,8 +218,8 @@ const FILL_ORDER = LIMBS.map((_, i) => i).sort((a, b) => LIMBS[b].d - LIMBS[a].d
 
 /** A burl on the bough, and a healed knot on the upper bough. */
 const KNOTS: [number, number, number, number, number][] = [
-  [666, 384, 7, 11, 108],
-  [512, 286, 4.5, 7, 140],
+  [666, 384, 5, 7.5, 108],
+  [512, 286, 3.2, 5, 140],
 ];
 
 function Branches() {
@@ -213,16 +234,16 @@ function Branches() {
         {FILL_ORDER.map((i) => <path key={i} d={band(LIMBS[i])} />)}
       </g>
       {/* Shadow down the right side, light catching the left */}
-      <g fill="#3a302c" opacity="0.55">
+      <g fill="#211a17" opacity="0.6">
         {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, l.d ? 0.14 : 0.02, i < 2 ? 0.9 : 0.96)} />)}
       </g>
-      <g fill="#8e837b" opacity="0.5">
+      <g fill="#6a5e57" opacity="0.45">
         {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, l.d ? 0.16 : 0.04, i < 2 ? 0.88 : 0.9)} />)}
       </g>
-      <path d={LIMBS.map(fissures).join(" ")} stroke={INK} strokeWidth="0.7" fill="none" strokeLinecap="round" opacity="0.5" />
+      <path d={LIMBS.map(fissures).join(" ")} stroke={INK} strokeWidth="0.6" fill="none" strokeLinecap="round" opacity="0.35" />
       {KNOTS.map(([x, y, rx, ry, rot], i) => (
         <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}>
-          <ellipse rx={rx} ry={ry} fill="#463b35" stroke={INK} strokeWidth="0.8" />
+          <ellipse rx={rx} ry={ry} fill="#2c2420" stroke={INK} strokeWidth="0.8" />
           <ellipse rx={rx * 0.45} ry={ry * 0.5} fill="none" stroke={INK} strokeWidth="0.6" opacity="0.7" />
         </g>
       ))}
@@ -359,14 +380,71 @@ function outward(ox: number, oy: number, edge: number, rand: () => number) {
 /** Whether (x, y) lies on or just beside one of the thick limbs, where a spray would look stuck on the bark. */
 function overLimb(x: number, y: number) {
   return LIMBS.some((l) => {
-    if (l.w1 < 10) return false;
+    if (l.w1 < 7) return false;
     for (let i = 0; i <= 16; i++) {
       const t = i / 16;
-      const [bx, by] = bez(l.p, t);
-      if (Math.hypot(x - bx, y - by) < halfWidth(l, t, 0) + 8) return true;
+      const [bx, by] = centre(l, t);
+      if (Math.hypot(x - bx, y - by) < halfWidth(l, t, 0) + 6) return true;
     }
     return false;
   });
+}
+
+/**
+ * Bare, zig-zagging twigs off the limbs, mostly drooping, each with a few sprays hanging from its joints and tip: the
+ * fine dark network seen below and between the clumps of a real jacaranda, with blossom along it, not only at the ends.
+ */
+function hangers(rand: () => number) {
+  const twigs: { d: string; w: number; far: boolean }[] = [];
+  const sprays: { id: string; t: string; y: number; far: boolean; behind?: boolean }[] = [];
+  const f = (q: P) => `${r1(q[0])},${r1(q[1])}`;
+  const hang = (x: number, y: number, size: number) => {
+    // Low down, under the canopy, the flowers are in shade
+    const tone = y > 300 || rand() < 0.4 ? "s" : "m";
+    sprays.push({ id: `jc${tone}${Math.floor(rand() * 4)}`, t: `translate(${r1(x)} ${r1(y)}) rotate(${Math.round((rand() - 0.5) * 30)}) scale(${r1((0.9 + rand() * 0.25) * size)})`, y, far: false });
+  };
+  /** A twig of `segs` straight runs from o, heading `ang`, turning at each elbow; returns its joints. */
+  const grow = (o: P, ang: number, segs: number, w: number, fork: boolean) => {
+    let p = o, a = ang, turn = rand() < 0.5 ? 1 : -1;
+    const joints: P[] = [];
+    for (let k = 0; k < segs; k++) {
+      const len = 11 + rand() * 7;
+      const q: P = [p[0] + Math.cos(a) * len, p[1] + Math.sin(a) * len];
+      twigs.push({ d: `M${f(p)} L${f(q)}`, w: r1(Math.max(0.8, w * (1 - k / (segs + 1)))), far: false });
+      joints.push(q);
+      p = q;
+      // Turn at the elbow the other way each time, sagging a little as the twig thins
+      a += turn * (0.3 + rand() * 0.25) + 0.08 * Math.cos(a);
+      turn = -turn;
+      if (fork && k === 2 && rand() < 0.6) grow(q, a - turn * 0.7, 3, w * 0.6, false).forEach((j, i, all) => i === all.length - 1 && hang(j[0], j[1], 0.85));
+    }
+    return joints;
+  };
+  LIMBS.forEach((l) => {
+    if (l.d > 3 || l.w0 < 8) return;
+    for (const t of [0.28, 0.52, 0.76]) {
+      if (rand() > 0.6) continue;
+      const o = centre(l, t);
+      const [nx, ny] = normal(l.p, t);
+      const [tx, ty] = [ny, -nx];
+      // Mostly off the underside, drooping; now and then up off the top
+      const s = (ny > 0 ? 1 : -1) * (rand() < 0.72 ? 1 : -1);
+      const dx = nx * s * 0.8 + tx * 0.6, dy = ny * s * 0.8 + ty * 0.6;
+      const segs = 4 + Math.floor(rand() * 3);
+      const joints = grow(o, Math.atan2(dy, dx), segs, Math.min(2.6, l.w1 * 0.3 + 1), true);
+      joints.forEach(([x, y], i) => {
+        // A little bunch at the tip, not a lone spray
+        if (i === joints.length - 1) {
+          hang(x, y, 1);
+          hang(x + (rand() - 0.5) * 10, y - 2 - rand() * 3, 0.9);
+          if (rand() < 0.5) hang(x + (rand() - 0.5) * 12, y - 4, 0.85);
+        }
+        // Bare for most of its length, flowering towards the end
+        else if (i === joints.length - 2 && rand() < 0.6) hang(x, y, 0.85);
+      });
+    }
+  });
+  return { twigs, sprays };
 }
 
 /** Lay out the canopy: a deep back layer, then sprays on twigs in front of the limbs. */
@@ -475,6 +553,9 @@ function canopy() {
       front.push({ id, t: `translate(${x} ${y}) rotate(${Math.round((rand() - 0.6) * 40)}) scale(${r1(0.85 + rand() * 0.2)})`, y, far: false });
     }
   });
+  const h = hangers(rand);
+  twigs.push(...h.twigs);
+  front.push(...h.sprays);
   // Light falls from above: draw from the top down so lower sprays overlap.
   front.sort((a, b) => a.y - b.y);
   ends.sort((a, b) => a.y - b.y);
