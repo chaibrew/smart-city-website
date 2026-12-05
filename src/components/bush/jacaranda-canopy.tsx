@@ -6,12 +6,14 @@ const BELL = "M-1.4,0 C-1.6,6 -2.4,11 -3.4,14 C-6,16 -9,19 -8.5,22 C-6,21.5 -4.5
 const BELL_BOX = "-10 -1 20 26";
 const BELL_INK = "#3a2f63";
 const SHADES = ["#8f7fd0", "#9d8cdb", "#8473c7", "#a99be3"];
-const DEEP = ["#6f5fb3", "#7868bd", "#6656a6"];
+const DEEP = ["#55479a", "#5d4fa3", "#4d408f"];
 // Light falls from above: pale lilac on top of each clump, the usual purples through the middle, deep violet underneath.
 const TONES = {
-  l: ["#a091dd", "#a99ae2", "#9686d6", "#ad9fe5"],
+  l: ["#b0a3ec", "#b9adf1", "#a698e6", "#c0b5f4"],
   m: SHADES,
-  s: ["#7a6bc0", "#6f60b5", "#8473c7", "#7464ba"],
+  s: ["#6d5eb4", "#6354a9", "#7566bb", "#6758ad"],
+  // The undersides of the sheets of blossom, in deep shadow
+  x: ["#55489c", "#4e4193", "#5b4ea3", "#514596"],
   // Clumps further back: softer and a little bluer, as if seen through more air
   f: ["#8782c6", "#918dcf", "#7d78bc", "#9893d3"],
 } as const;
@@ -56,17 +58,40 @@ const PUFFS: [number, number, number, number][] = (() => {
   const out: [number, number, number, number][] = [];
   MASSES.forEach(([cx, cy, rx, ry], i) => {
     const v = VIGOR[i];
-    const n = Math.max(2, Math.round(((rx + ry) / 28) * v)) + 1;
-    for (let k = 0; k < n; k++) {
-      // Spread around the clump, favouring the top and sides; the first one fills the middle a little
-      const a = k === 0 ? Math.PI / 2 : -Math.PI / 2 + ((k - 0.5) / (n - 1) - 0.5) * 3.4 + (rand() - 0.5) * 0.5;
-      const f = k === 0 ? 0.15 : 0.5 + rand() * 0.25;
-      const r = ((rx + ry) / 2) * (0.3 + rand() * 0.14) * (0.75 + v * 0.25);
-      out.push([r1(cx + Math.cos(a) * rx * f), r1(cy + Math.sin(a) * ry * f), r1(r), i]);
+    // Jacaranda blossom grows in loose, roughly level layers, each a row of small puffs, the lower layers stepping
+    // out a little past the ones above. A puff missing here and there leaves a hole through the sheet.
+    const tiers = ry > 55 ? 3 : 2;
+    for (let j = 0; j < tiers; j++) {
+      const ty = cy - ry * 0.5 + (ry * 1.05 * j) / Math.max(1, tiers - 1) * (tiers > 2 ? 1 : 0.85);
+      const span = rx * (0.62 + j * 0.12 + (rand() - 0.5) * 0.15);
+      const n = Math.max(2, Math.round((span / 17) * v));
+      for (let k = 0; k < n; k++) {
+        if (n > 2 && rand() < 0.16) continue;
+        const x = cx - span + (2 * span * (k + 0.5)) / n + (rand() - 0.5) * 12;
+        const y = ty + (rand() - 0.5) * ry * 0.22 + Math.abs(x - cx) / rx * ry * 0.18;
+        const r = ((rx + ry) / 2) * (0.27 + rand() * 0.1) * (0.8 + v * 0.2);
+        out.push([r1(x), r1(y), r1(r), i]);
+      }
     }
   });
   return out;
 })();
+
+/** Gaps right through the blossom, a couple per big clump, where twigs and sky show. */
+const HOLES: [number, number, number][] = (() => {
+  const rand = seeded(91);
+  const out: [number, number, number][] = [];
+  MASSES.forEach(([cx, cy, rx, ry], i) => {
+    const n = rx > 70 ? 2 : rx > 55 ? 1 : 0;
+    for (let k = 0; k < n; k++) {
+      const a = rand() * Math.PI * 2;
+      out.push([r1(cx + Math.cos(a) * rx * (0.25 + rand() * 0.3)), r1(cy + Math.sin(a) * ry * 0.3), r1(((rx + ry) / 2) * (0.11 + rand() * 0.06))]);
+    }
+    void i;
+  });
+  return out;
+})();
+const inHole = (x: number, y: number) => HOLES.some(([hx, hy, r]) => (x - hx) ** 2 + ((y - hy) * 1.4) ** 2 < r * r);
 
 /** How far inside the blossom a point is: below 1 is inside a puff. */
 function depth(x: number, y: number) {
@@ -329,7 +354,7 @@ function Defs() {
             {/* Outlined in deep violet, not the page ink: in dark mode the pale ink rims every small flower and
                 washes the whole tree out */}
             <path d={BELL} fill="none" stroke={BELL_INK} strokeWidth="0.9" strokeLinejoin="round" />
-            <path d="M-5.6,19.6 C-2.6,18 2.6,18 5.6,19.6" stroke={tone === "s" ? "#a99be3" : "#c9bdf3"} strokeWidth="1.4" fill="none" strokeLinecap="round" opacity={tone === "s" ? 0.4 : 0.55} />
+            <path d="M-5.6,19.6 C-2.6,18 2.6,18 5.6,19.6" stroke={tone === "s" || tone === "x" ? "#a99be3" : "#d6ccf8"} strokeWidth="1.4" fill="none" strokeLinecap="round" opacity={tone === "x" ? 0.25 : tone === "s" ? 0.4 : tone === "l" ? 0.75 : 0.55} />
           </g>
         )),
       )}
@@ -458,7 +483,7 @@ function canopy() {
       const far = FAR.has(MASSES.indexOf(m));
       // How far down its clump a point is: 0 at the top, 1 at the bottom.
       const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
-      const tone: Tone = far ? "f" : t < 0.28 ? "l" : t > 0.66 ? "s" : "m";
+      const tone: Tone = far ? "f" : t < 0.28 ? "l" : t > 0.8 ? "x" : t > 0.58 ? "s" : "m";
       const options = kinds(tone);
       const id = options[Math.floor(rand() * options.length)];
       const ox = (x - cx) / rx, oy = (y - cy) / ry, ol = Math.hypot(ox, oy) || 1;
@@ -468,7 +493,7 @@ function canopy() {
     });
   // The deep layer behind the limbs fills in between the front sprays. It stays well inside the front blossom,
   // since its flowers have no stalks of their own.
-  const back = place(scatter(rand, 20, 0.75, 0.8), () => ["jk0", "jk1", "jk2", "jk3"], [1, 1.25]);
+  const back = place(scatter(rand, 20, 0.75, 0.8).filter(([x, y]) => !inHole(x, y)), () => ["jk0", "jk1", "jk2", "jk3"], [1, 1.25]);
   // In front of the limbs, every spray hangs from a thin twig. A twig runs from a limb tip inside each clump out to
   // each of its puffs, then splits into a few short fingers; sprays hang along the fingers and their ends point
   // onward. So the blossom is thickest at the twig ends, thinner between the puffs, and nothing floats.
@@ -479,10 +504,13 @@ function canopy() {
   const over: { d: string; w: number; far: boolean }[] = [];
   const ends: Placed[] = [];
   const q = (a: P, c: P, e: P, t: number): P => [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * e[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * e[1]];
-  const spray = (x: number, y: number, rot: number, far: boolean, m: (typeof MASSES)[number], size = 1, into = front) => {
+  const spray = (x: number, y: number, rot: number, far: boolean, m: (typeof MASSES)[number], size = 1, into = front, local = 0.5) => {
+    if (inHole(x, y)) return;
     const [, cy, , ry] = m;
-    const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
-    const tone: Tone = far ? "f" : t < 0.28 ? "l" : t > 0.66 ? "s" : "m";
+    // Lit from above: down the clump as a whole, and down each layer of it too, so every sheet of blossom has a bright
+    // top and a shadowed underside.
+    const t = ((y - (cy - ry)) / (2 * ry)) * 0.5 + local * 0.5 + (rand() - 0.5) * 0.16;
+    const tone: Tone = far ? "f" : t < 0.3 ? "l" : t > 0.78 ? "x" : t > 0.58 ? "s" : "m";
     const id = `jc${tone}${Math.floor(rand() * 4)}`;
     // A spray over a thick limb goes behind it rather than sitting on the bark with no twig
     into.push({ id, t: `translate(${r1(x)} ${r1(y)}) rotate(${rot}) scale(${r1((1.05 + rand() * 0.25) * size)})`, y, far, behind: overLimb(x, y) });
@@ -518,22 +546,24 @@ function canopy() {
     for (let k = 0; k < fingers; k++) {
       const ang = ((k + rand() * 0.7) / fingers) * Math.PI * 2;
       const fl = pr * (0.65 + rand() * 0.5);
-      const e: P = [px + Math.cos(ang) * fl, py + Math.sin(ang) * fl];
+      // Spreading sideways more than up or down, and shortest underneath: each puff is a flat-bottomed layer
+      const e: P = [px + Math.cos(ang) * fl * 1.3, py + Math.sin(ang) * fl * (Math.sin(ang) > 0 ? 0.5 : 0.75)];
+      const lt = (y: number) => Math.min(1, Math.max(0, (y - (py - pr * 0.75)) / (pr * 1.25)));
       const fc = twig(hub, e, 1, far);
       const n = Math.max(1, Math.round((fl / 7) * v));
       for (let j = 0; j < n; j++) {
         const [x, y] = q(hub, fc, e, (j + 0.3 + rand() * 0.4) / n);
-        spray(x, y, Math.round((rand() - 0.6) * 40), far, m);
+        spray(x, y, Math.round((rand() - 0.6) * 40), far, m, 1, front, lt(y));
       }
       // The outer half of the finger, seen over the blossom: split the curve at its middle
       const mid = q(hub, fc, e, 0.5), fc2: P = [(fc[0] + e[0]) / 2, (fc[1] + e[1]) / 2];
       if (!far && !overLimb(e[0], e[1])) over.push({ d: `M${r1(mid[0])},${r1(mid[1])} Q${r1(fc2[0])},${r1(fc2[1])} ${r1(e[0])},${r1(e[1])}`, w: 0.9, far });
       // The finger's end spray continues outward, a little smaller: a soft, loose edge
-      spray(e[0], e[1], outward(Math.cos(ang), Math.sin(ang), 1, rand), far, m, 0.8, far || overLimb(e[0], e[1]) ? front : ends);
+      spray(e[0], e[1], outward(Math.cos(ang), Math.sin(ang), 1, rand), far, m, 0.8, far || overLimb(e[0], e[1]) ? front : ends, lt(e[1]));
       // Now and then a fresh leaf from the same twig end, on the sides and underside of the clump only, drooping
       // outward: a touch of spring green around the blossom, never in the middle of it.
       const outer = massDepth(m, e[0], e[1]) > 0.35 && e[1] > m[1] - m[3] * 0.3;
-      if (outer && Math.sin(ang) > -0.35 && rand() < 0.5) {
+      if (outer && Math.sin(ang) > -0.35 && rand() < 0.18) {
         const deg = Math.round((Math.atan2(Math.sin(ang) + 0.6, Math.cos(ang)) * 180) / Math.PI + (rand() - 0.5) * 30);
         // Drawn over the sprays around it, so the leaf reaches out past the blossom rather than hiding in it
         front.push({ id: `jf${Math.floor(rand() * 2)}`, t: `translate(${r1(e[0])} ${r1(e[1])}) rotate(${deg}) scale(${r1(0.9 + rand() * 0.25)})`, y: e[1] + 40, far, behind: overLimb(e[0], e[1]) });
