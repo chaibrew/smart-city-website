@@ -137,7 +137,9 @@ const LIMBS: Limb[] = [
   // Soon after it enters, it forks: an upper bough rising to the flat top of the canopy …
   { p: [[612, 352], [566, 320], [524, 290], [486, 244]], w0: 46, w1: 36, d: 1, seed: 13 },
   // … and a lower branch reaching out to the left under it, carrying its own, lower clumps of blossom
-  { p: [[606, 362], [530, 378], [440, 356], [362, 320]], w0: 34, w1: 12, d: 1, seed: 14 },
+  { p: [[606, 362], [562, 378], [512, 384], [466, 372]], w0: 34, w1: 22, d: 1, seed: 14 },
+  // (sagging first, then kinking back up towards the light)
+  { p: [[470, 374], [440, 354], [400, 334], [362, 320]], w0: 22, w1: 12, d: 2, seed: 18 },
   // The upper bough forks unevenly: one long limb reaching far out to the left, almost level …
   { p: [[506, 266], [452, 248], [396, 244], [338, 256]], w0: 28, w1: 19, d: 2, seed: 2 },
   // (it dips, then changes its mind and heads up and out again, the way jacaranda limbs zig-zag)
@@ -154,8 +156,8 @@ const LIMBS: Limb[] = [
   { p: [[216, 226], [196, 248], [162, 266], [124, 276]], w0: 9, w1: 3, d: 4, seed: 8 },
   { p: [[166, 208], [128, 196], [92, 200], [54, 222]], w0: 11, w1: 3, d: 4, seed: 9 },
   // Off the lower branch: a twig hanging down, and one lifting into the clump at its end
-  { p: [[484, 366], [470, 384], [452, 392], [430, 392]], w0: 9, w1: 3, d: 2, seed: 15 },
-  { p: [[420, 346], [404, 326], [382, 308], [352, 296]], w0: 9, w1: 3, d: 2, seed: 16 },
+  { p: [[468, 380], [458, 392], [442, 398], [426, 396]], w0: 9, w1: 3, d: 2, seed: 15 },
+  { p: [[420, 346], [404, 326], [382, 308], [352, 296]], w0: 9, w1: 3, d: 3, seed: 16 },
   // Twigs
   { p: [[358, 80], [340, 62], [318, 50], [290, 46]], w0: 6, w1: 2, d: 4, seed: 10 },
   { p: [[596, 202], [572, 170], [556, 130], [548, 92]], w0: 8, w1: 3, d: 3, seed: 11 },
@@ -320,8 +322,8 @@ function canopy() {
       const s = r1(scale[0] + rand() * (scale[1] - scale[0]));
       return { id, t: `translate(${x} ${y}) rotate(${rot}) scale(${s})` };
     });
-  const back = place(scatter(rand, 22, 0.97, 1.05), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.4, [1, 1.25]);
-  const front = place(scatter(rand, 21, 0.88, 0.92), (tone) => [0, 1, 2, 3].map((i) => `jc${tone}${i}`), ["jf0", "jf1"], 0.24, [0.9, 1.15]);
+  const back = place(scatter(rand, 22, 0.97, 1.05), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.18, [1, 1.25]);
+  const front = place(scatter(rand, 21, 0.88, 0.92), (tone) => [0, 1, 2, 3].map((i) => `jc${tone}${i}`), ["jf0", "jf1"], 0.09, [0.9, 1.15]);
   // Light falls from the upper left: draw the front layer from the top down so lower sprays overlap.
   front.sort((a, b) => Number(a.t.split(" ")[1].replace(")", "")) - Number(b.t.split(" ")[1].replace(")", "")));
   return { back, front };
