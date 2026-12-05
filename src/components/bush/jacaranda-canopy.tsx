@@ -232,6 +232,39 @@ function Branches() {
 
 // --- Foliage and flowers ----------------------------------------------------------------------
 
+/** A bipinnate, fern-like jacaranda frond along +x: a rachis with pinnae of tiny leaflets. */
+function frondPaths(len: number, seed: number) {
+  const rand = seeded(seed);
+  const leaflets: string[] = [];
+  const stalks: string[] = [`M0,0 Q${r1(len / 2)},${r1(-len * 0.06)} ${len},0`];
+  const pairs = 7;
+  for (let i = 0; i < pairs; i++) {
+    const t = (i + 0.8) / (pairs + 0.6);
+    const bx = r1(t * len), by = r1(-Math.sin(t * Math.PI) * len * 0.05);
+    const pl = len * 0.42 * (1 - t * 0.6);
+    for (const side of [-1, 1]) {
+      const a = (side * (48 + rand() * 10) * Math.PI) / 180;
+      const ex = r1(bx + Math.cos(a) * pl), ey = r1(by + Math.sin(a) * pl);
+      stalks.push(`M${bx},${by} L${ex},${ey}`);
+      // Leaflets in pairs along each pinna
+      const n = 8;
+      for (let j = 1; j <= n; j++) {
+        const s = j / (n + 0.4);
+        const lx = bx + Math.cos(a) * pl * s, ly = by + Math.sin(a) * pl * s;
+        for (const ls of [-1, 1]) {
+          const la = a + (ls * 65 * Math.PI) / 180;
+          const ll = 3.2 * (1 - s * 0.35);
+          const tx = r1(lx + Math.cos(la) * ll), ty = r1(ly + Math.sin(la) * ll);
+          const mx = (lx + tx) / 2, my = (ly + ty) / 2;
+          const ox = -Math.sin(la) * 1.1, oy = Math.cos(la) * 1.1;
+          leaflets.push(`M${r1(lx)},${r1(ly)} Q${r1(mx + ox)},${r1(my + oy)} ${tx},${ty} Q${r1(mx - ox)},${r1(my - oy)} ${r1(lx)},${r1(ly)}Z`);
+        }
+      }
+    }
+  }
+  return { leaflets: leaflets.join(" "), stalks: stalks.join(" ") };
+}
+
 /**
  * A panicle: a short stem hanging from (0,0) with flowers on little stalks all along it, alternating sides — widest
  * near the top and narrowing to a few small flowers at the tip, like a loose cone. Returns the flowers and stalks.
@@ -265,6 +298,7 @@ function panicle(seed: number, n: number) {
 /** Reusable pieces in <defs>, so hundreds of flowers cost a short <use> each. */
 function Defs() {
   const clusters = [panicle(11, 15), panicle(12, 13), panicle(13, 17), panicle(14, 12)];
+  const fronds = [frondPaths(42, 3), frondPaths(34, 5)];
   return (
     <defs>
       {(Object.keys(TONES) as Tone[]).map((tone) =>
@@ -295,6 +329,14 @@ function Defs() {
           <g id={`jk${i}`}>
             {c.bells.map((b, j) => <use key={j} href={`#jd${b.k % 3}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(${b.sc})`} />)}
           </g>
+        </g>
+      ))}
+      {/* New spring leaves: fresh, light green, with a dark green outline in both modes */}
+      {fronds.map((f, i) => (
+        <g key={i} id={`jf${i}`}>
+          <path d={f.stalks} stroke="#5f8a3c" strokeWidth="0.7" fill="none" />
+          <path d={f.leaflets} fill={i ? "#8fc25f" : "#9ccb68"} transform="translate(0.6 0.5)" />
+          <path d={f.leaflets} fill="none" stroke="#3f6128" strokeWidth="0.35" />
         </g>
       ))}
     </defs>
@@ -403,6 +445,14 @@ function canopy() {
       }
       // The finger's end spray continues outward, a little smaller: a soft, loose edge
       spray(e[0], e[1], outward(Math.cos(ang), Math.sin(ang), 1, rand), far, m, 0.8);
+      // Now and then a fresh leaf from the same twig end, on the sides and underside of the clump only, drooping
+      // outward: a touch of spring green around the blossom, never in the middle of it.
+      const outer = massDepth(m, e[0], e[1]) > 0.35 && e[1] > m[1] - m[3] * 0.3;
+      if (outer && Math.sin(ang) > -0.35 && rand() < 0.5) {
+        const deg = Math.round((Math.atan2(Math.sin(ang) + 0.6, Math.cos(ang)) * 180) / Math.PI + (rand() - 0.5) * 30);
+        // Drawn over the sprays around it, so the leaf reaches out past the blossom rather than hiding in it
+        front.push({ id: `jf${Math.floor(rand() * 2)}`, t: `translate(${r1(e[0])} ${r1(e[1])}) rotate(${deg}) scale(${r1(0.9 + rand() * 0.25)})`, y: e[1] + 40, far, behind: overLimb(e[0], e[1]) });
+      }
     }
   });
   // Every twig ends in blossom: a few sprays drawn over each limb's tip, so no branch stops short in the open,
