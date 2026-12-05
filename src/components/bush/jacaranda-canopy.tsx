@@ -21,6 +21,9 @@ const MASSES: [number, number, number, number][] = [
   [540, 64, 86, 56],
   [622, 166, 62, 64],
   [122, 288, 44, 34],
+  // The lower tier, on the branch that forks off low down
+  [352, 314, 70, 42],
+  [436, 384, 44, 28],
 ];
 
 const massDepth = ([cx, cy, rx, ry]: (typeof MASSES)[number], x: number, y: number) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
@@ -38,7 +41,7 @@ function clumpOf(x: number, y: number) {
 /** Points scattered on a jittered grid through the canopy, with a ragged edge. */
 function scatter(rand: () => number, step: number, keep: number, edge: number) {
   const out: P[] = [];
-  for (let y = -20; y < 340; y += step * 0.85) {
+  for (let y = -20; y < 420; y += step * 0.85) {
     for (let x = -20; x < 700; x += step) {
       const px = x + (rand() - 0.5) * step * 0.9;
       const py = y + (rand() - 0.5) * step * 0.9;
@@ -117,34 +120,41 @@ function fissures(l: Limb) {
 }
 
 const LIMBS: Limb[] = [
-  // The main limb: a thick bough arching in from a tree that stands just off the right edge of the page
-  { p: [[720, 392], [620, 362], [540, 312], [486, 244]], w0: 64, w1: 36, d: 0, seed: 1 },
-  // It forks unevenly: one long limb reaching far out to the left, almost level …
-  { p: [[506, 272], [410, 240], [290, 256], [160, 206]], w0: 30, w1: 11, d: 1, seed: 2 },
+  // The main limb: a thick bough coming in from a tree that stands just off the right edge of the page
+  { p: [[722, 404], [680, 390], [636, 370], [602, 342]], w0: 68, w1: 54, d: 0, seed: 1 },
+  // Soon after it enters, it forks: an upper bough rising to the flat top of the canopy …
+  { p: [[612, 352], [566, 320], [524, 290], [486, 244]], w0: 46, w1: 36, d: 1, seed: 13 },
+  // … and a lower branch reaching out to the left under it, carrying its own, lower clumps of blossom
+  { p: [[606, 362], [530, 378], [440, 356], [362, 320]], w0: 34, w1: 12, d: 1, seed: 14 },
+  // The upper bough forks unevenly: one long limb reaching far out to the left, almost level …
+  { p: [[506, 266], [410, 240], [290, 256], [160, 206]], w0: 28, w1: 11, d: 2, seed: 2 },
   // … the bough carrying on upward, bending back to the left …
-  { p: [[488, 252], [474, 196], [446, 152], [424, 104]], w0: 36, w1: 15, d: 1, seed: 3 },
-  // … and a steeper limb lower down, rising to the right
-  { p: [[566, 326], [574, 276], [588, 226], [606, 170]], w0: 22, w1: 7, d: 1, seed: 4 },
+  { p: [[488, 252], [474, 196], [446, 152], [424, 104]], w0: 34, w1: 15, d: 2, seed: 3 },
+  // … and a steeper limb rising to the right
+  { p: [[566, 322], [574, 276], [588, 226], [606, 170]], w0: 20, w1: 7, d: 2, seed: 4 },
   // The upright bough splits again, left and right, under the flat top of the canopy
-  { p: [[428, 114], [400, 90], [352, 78], [300, 62]], w0: 13, w1: 5, d: 2, seed: 5 },
-  { p: [[430, 116], [446, 84], [476, 58], [514, 42]], w0: 13, w1: 5, d: 2, seed: 6 },
+  { p: [[428, 114], [400, 90], [352, 78], [300, 62]], w0: 13, w1: 5, d: 3, seed: 5 },
+  { p: [[430, 116], [446, 84], [476, 58], [514, 42]], w0: 13, w1: 5, d: 3, seed: 6 },
   // Off the long limb: one rising, one drooping, and its tip sagging under the weight of the flowers
-  { p: [[340, 246], [326, 210], [302, 170], [262, 140]], w0: 13, w1: 4, d: 2, seed: 7 },
-  { p: [[216, 226], [196, 248], [162, 266], [124, 276]], w0: 9, w1: 3, d: 2, seed: 8 },
-  { p: [[166, 208], [128, 196], [92, 200], [54, 222]], w0: 11, w1: 3, d: 2, seed: 9 },
+  { p: [[340, 246], [326, 210], [302, 170], [262, 140]], w0: 13, w1: 4, d: 3, seed: 7 },
+  { p: [[216, 226], [196, 248], [162, 266], [124, 276]], w0: 9, w1: 3, d: 3, seed: 8 },
+  { p: [[166, 208], [128, 196], [92, 200], [54, 222]], w0: 11, w1: 3, d: 3, seed: 9 },
+  // Off the lower branch: a twig hanging down, and one lifting into the clump at its end
+  { p: [[484, 366], [470, 384], [452, 392], [430, 392]], w0: 9, w1: 3, d: 2, seed: 15 },
+  { p: [[420, 346], [404, 326], [382, 308], [352, 296]], w0: 9, w1: 3, d: 2, seed: 16 },
   // Twigs
-  { p: [[358, 80], [340, 62], [318, 50], [290, 46]], w0: 6, w1: 2, d: 3, seed: 10 },
-  { p: [[596, 202], [572, 170], [556, 130], [548, 92]], w0: 8, w1: 3, d: 2, seed: 11 },
-  { p: [[452, 162], [420, 156], [384, 146], [350, 126]], w0: 8, w1: 3, d: 2, seed: 12 },
+  { p: [[358, 80], [340, 62], [318, 50], [290, 46]], w0: 6, w1: 2, d: 4, seed: 10 },
+  { p: [[596, 202], [572, 170], [556, 130], [548, 92]], w0: 8, w1: 3, d: 3, seed: 11 },
+  { p: [[452, 162], [420, 156], [384, 146], [350, 126]], w0: 8, w1: 3, d: 3, seed: 12 },
 ];
 
 // Fill the outermost limbs first, so each limb covers the bases of those growing out of it and they blend in.
 const FILL_ORDER = LIMBS.map((_, i) => i).sort((a, b) => LIMBS[b].d - LIMBS[a].d);
 
-/** A burl on the bough, and a healed knot where it forks. */
+/** A burl on the bough, and a healed knot on the upper bough. */
 const KNOTS: [number, number, number, number, number][] = [
-  [622, 352, 7, 11, 108],
-  [512, 290, 4.5, 7, 140],
+  [666, 384, 7, 11, 108],
+  [512, 286, 4.5, 7, 140],
 ];
 
 function Branches() {
@@ -160,10 +170,10 @@ function Branches() {
       </g>
       {/* Shadow down the right side, light catching the left */}
       <g fill="#3f2d23" opacity="0.55">
-        {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, l.d ? 0.14 : 0.02, i === 0 ? 0.9 : 0.96)} />)}
+        {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, l.d ? 0.14 : 0.02, i < 2 ? 0.9 : 0.96)} />)}
       </g>
       <g fill="#a68a70" opacity="0.5">
-        {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, l.d ? 0.16 : 0.04, i === 0 ? 0.88 : 0.9)} />)}
+        {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, l.d ? 0.16 : 0.04, i < 2 ? 0.88 : 0.9)} />)}
       </g>
       <path d={LIMBS.map(fissures).join(" ")} stroke={INK} strokeWidth="0.7" fill="none" strokeLinecap="round" opacity="0.5" />
       {KNOTS.map(([x, y, rx, ry, rot], i) => (
