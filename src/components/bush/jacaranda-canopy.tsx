@@ -11,6 +11,8 @@ const TONES = {
   l: ["#b6a9ea", "#c3b8f0", "#a99be3", "#bcb0ee"],
   m: SHADES,
   s: ["#7a6bc0", "#6f60b5", "#8473c7", "#7464ba"],
+  // Clumps further back: softer and a little bluer, as if seen through more air
+  f: ["#9592cf", "#a19ed8", "#8a87c4", "#aaa7dd"],
 } as const;
 type Tone = keyof typeof TONES;
 const shade = (t: number) => SHADES[Math.min(SHADES.length - 1, Math.floor(t * SHADES.length))];
@@ -37,6 +39,9 @@ const MASSES: [number, number, number, number][] = [
   [352, 314, 70, 42],
   [436, 384, 44, 28],
 ];
+
+// The middle dome and the clump off the right edge sit further back, behind the limbs.
+const FAR = new Set([3, 8]);
 
 const massDepth = ([cx, cy, rx, ry]: (typeof MASSES)[number], x: number, y: number) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
 
@@ -304,12 +309,15 @@ function Defs() {
 /** Lay out the canopy: a deep back layer behind the limbs and a bright front layer over them. */
 function canopy() {
   const rand = seeded(42);
-  const place = (pts: P[], kinds: (tone: Tone) => string[], fronds: string[], frondShare: number, scale: [number, number]) =>
+  type Placed = { id: string; t: string; y: number; far: boolean };
+  const place = (pts: P[], kinds: (tone: Tone) => string[], fronds: string[], frondShare: number, scale: [number, number]): Placed[] =>
     pts.map(([x, y]) => {
-      const [cx, cy, rx, ry] = clumpOf(x, y);
+      const m = clumpOf(x, y);
+      const [cx, cy, rx, ry] = m;
+      const far = FAR.has(MASSES.indexOf(m));
       // How far down its clump a point is: 0 at the top, 1 at the bottom.
       const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
-      const tone: Tone = t < 0.4 ? "l" : t > 0.72 ? "s" : "m";
+      const tone: Tone = far ? "f" : t < 0.4 ? "l" : t > 0.72 ? "s" : "m";
       // Few leaves on top, so the crown is blossom; more tucked in underneath and between the clumps.
       const isFrond = rand() < frondShare * (t < 0.3 ? 0.25 : t > 0.6 ? 1.5 : 1);
       const options = isFrond ? fronds : kinds(tone);
@@ -320,25 +328,39 @@ function canopy() {
       const droop = (Math.atan2(oy / ol + 1.1, ox / ol) * 180) / Math.PI;
       const rot = isFrond ? Math.round(droop + (rand() - 0.5) * 50) : Math.round((rand() - 0.6) * 40);
       const s = r1(scale[0] + rand() * (scale[1] - scale[0]));
-      return { id, t: `translate(${x} ${y}) rotate(${rot}) scale(${s})` };
+      return { id, t: `translate(${x} ${y}) rotate(${rot}) scale(${s})`, y, far };
     });
   const back = place(scatter(rand, 22, 0.97, 1.05), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.18, [1, 1.25]);
   const front = place(scatter(rand, 21, 0.88, 0.92), (tone) => [0, 1, 2, 3].map((i) => `jc${tone}${i}`), ["jf0", "jf1"], 0.09, [0.9, 1.15]);
-  // Light falls from the upper left: draw the front layer from the top down so lower sprays overlap.
-  front.sort((a, b) => Number(a.t.split(" ")[1].replace(")", "")) - Number(b.t.split(" ")[1].replace(")", "")));
-  return { back, front };
+  // Single sprays hanging off the underside and outer edges of each clump, so their outlines break up
+  // instead of reading as smooth balls.
+  MASSES.forEach(([cx, cy, rx, ry], i) => {
+    if (rx < 40) return;
+    const far = FAR.has(i);
+    for (let k = Math.round(rx / 13); k > 0; k--) {
+      const a = ((12 + rand() * 156) * Math.PI) / 180;
+      const x = r1(cx + Math.cos(a) * rx * 0.94), y = r1(cy + Math.sin(a) * ry * 0.94);
+      const id = `jc${far ? "f" : "s"}${Math.floor(rand() * 4)}`;
+      front.push({ id, t: `translate(${x} ${y}) rotate(${Math.round((rand() - 0.5) * 24)}) scale(${r1(0.75 + rand() * 0.3)})`, y, far });
+    }
+  });
+  // Light falls from above: draw from the top down so lower sprays overlap.
+  front.sort((a, b) => a.y - b.y);
+  return { back, far: front.filter((u) => u.far), near: front.filter((u) => !u.far) };
 }
 
 /** A bough arching in from off the right edge, forking into limbs under wide, separate clumps of blossom. */
 function JacarandaTree() {
-  const { back, front } = canopy();
+  const { back, far, near } = canopy();
   return (
     <svg viewBox="0 -10 640 440" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
       <Defs />
       <g className="branch-sway" style={{ transformOrigin: "700px 400px" }}>
         <g>{back.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
+        {/* Clumps further back sit behind the limbs, a little faded */}
+        <g opacity="0.85">{far.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
         <Branches />
-        <g>{front.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
+        <g>{near.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
       </g>
     </svg>
   );
