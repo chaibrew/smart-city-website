@@ -39,11 +39,36 @@ const MASSES: [number, number, number, number][] = [
 // The middle dome and the clump off the right edge sit further back, behind the limbs.
 const FAR = new Set([3, 5]);
 
+// How heavily each clump flowers: the main crown is thick with blossom; the outer tip, the drooping clump and the
+// lower tier are younger growth, smaller and looser.
+const VIGOR = [0.7, 0.9, 1, 1, 1, 0.85, 0.6, 0.75, 0.65];
+
 const massDepth = ([cx, cy, rx, ry]: (typeof MASSES)[number], x: number, y: number) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
 
-/** How far inside the canopy a point is: below 1 is inside. */
+/**
+ * Each clump is really a few smaller puffs of blossom (x, y, r, clump index) at different twig ends, mostly around its
+ * top and outer shell, so its outline is lumpy and there is thinner blossom and a little sky between the puffs.
+ */
+const PUFFS: [number, number, number, number][] = (() => {
+  const rand = seeded(77);
+  const out: [number, number, number, number][] = [];
+  MASSES.forEach(([cx, cy, rx, ry], i) => {
+    const v = VIGOR[i];
+    const n = Math.max(2, Math.round(((rx + ry) / 28) * v)) + 1;
+    for (let k = 0; k < n; k++) {
+      // Spread around the clump, favouring the top and sides; the first one fills the middle a little
+      const a = k === 0 ? Math.PI / 2 : -Math.PI / 2 + ((k - 0.5) / (n - 1) - 0.5) * 3.4 + (rand() - 0.5) * 0.5;
+      const f = k === 0 ? 0.15 : 0.5 + rand() * 0.25;
+      const r = ((rx + ry) / 2) * (0.3 + rand() * 0.14) * (0.75 + v * 0.25);
+      out.push([r1(cx + Math.cos(a) * rx * f), r1(cy + Math.sin(a) * ry * f), r1(r), i]);
+    }
+  });
+  return out;
+})();
+
+/** How far inside the blossom a point is: below 1 is inside a puff. */
 function depth(x: number, y: number) {
-  return Math.min(...MASSES.map((m) => massDepth(m, x, y)));
+  return Math.min(...PUFFS.map(([px, py, r]) => ((x - px) ** 2 + (y - py) ** 2) / r ** 2));
 }
 
 /** The clump a point belongs to. */
@@ -343,66 +368,70 @@ function canopy() {
       const s = r1(scale[0] + rand() * (scale[1] - scale[0]));
       return { id, t: `translate(${x} ${y}) rotate(${rot}) scale(${s})`, y, far };
     });
-  const back = place(scatter(rand, 22, 0.97, 1.05), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.07, [1, 1.25]);
-  // In front of the limbs, every spray hangs from a thin twig. Each clump gets a fan of twigs growing out from the
-  // tips of the limbs inside it; sprays hang all along each twig, and the twig's end carries one pointing onward,
-  // so nothing floats and the clump stays as full as before.
+  const back = place(scatter(rand, 22, 0.9, 1.15), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.07, [1, 1.25]);
+  // In front of the limbs, every spray hangs from a thin twig. A twig runs from a limb tip inside each clump out to
+  // each of its puffs, then splits into a few short fingers; sprays hang along the fingers and their ends point
+  // onward. So the blossom is thickest at the twig ends, thinner between the puffs, and nothing floats.
   const front: Placed[] = [];
   const twigs: { d: string; w: number; far: boolean }[] = [];
   const q = (a: P, c: P, e: P, t: number): P => [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * e[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * e[1]];
-  const spray = (x: number, y: number, rot: number, far: boolean, m: (typeof MASSES)[number]) => {
+  const spray = (x: number, y: number, rot: number, far: boolean, m: (typeof MASSES)[number], size = 1) => {
     const [, cy, , ry] = m;
     const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
     const tone: Tone = far ? "f" : t < 0.4 ? "l" : t > 0.72 ? "s" : "m";
-    const frond = t > 0.3 && t < 0.8 && rand() < 0.08;
+    const frond = t > 0.3 && t < 0.8 && rand() < 0.05;
     const id = frond ? `jf${Math.floor(rand() * 2)}` : `jc${tone}${Math.floor(rand() * 4)}`;
     const r = frond ? rot + 20 : rot;
-    front.push({ id, t: `translate(${r1(x)} ${r1(y)}) rotate(${r}) scale(${r1(0.9 + rand() * 0.25)})`, y, far });
+    front.push({ id, t: `translate(${r1(x)} ${r1(y)}) rotate(${r}) scale(${r1((0.9 + rand() * 0.25) * size)})`, y, far });
   };
-  // One twig from `o` out along `ang` until `reach` of the way to the clump's edge, with sprays along it.
-  const twig = (o: P, ang: number, reach: number, w: number, far: boolean, m: (typeof MASSES)[number], forks: number) => {
-    const [cx, cy, rx, ry] = m;
-    const dx = Math.cos(ang), dy = Math.sin(ang);
-    // Distance from o to the clump's edge along (dx, dy)
-    const A = (dx / rx) ** 2 + (dy / ry) ** 2, B = 2 * (((o[0] - cx) * dx) / rx ** 2 + ((o[1] - cy) * dy) / ry ** 2), C = ((o[0] - cx) / rx) ** 2 + ((o[1] - cy) / ry) ** 2 - 1;
-    const edge = (-B + Math.sqrt(Math.max(0, B * B - 4 * A * C))) / (2 * A);
-    const len = Math.max(14, edge * reach);
-    const e: P = [o[0] + dx * len, o[1] + dy * len];
-    const bow = (rand() - 0.5) * 0.35 * len;
-    const c: P = [(o[0] + e[0]) / 2 - dy * bow, (o[1] + e[1]) / 2 + dx * bow + len * 0.08];
+  /** A slightly bowed twig from o to e; returns its control point. */
+  const twig = (o: P, e: P, w: number, far: boolean): P => {
+    const dx = e[0] - o[0], dy = e[1] - o[1], len = Math.hypot(dx, dy) || 1;
+    const bow = (rand() - 0.5) * 0.3 * len;
+    const c: P = [(o[0] + e[0]) / 2 - (dy / len) * bow, (o[1] + e[1]) / 2 + (dx / len) * bow + len * 0.06];
     twigs.push({ d: `M${r1(o[0])},${r1(o[1])} Q${r1(c[0])},${r1(c[1])} ${r1(e[0])},${r1(e[1])}`, w, far });
-    const n = Math.max(1, Math.round(len / 12));
-    for (let k = 1; k < n; k++) {
-      const [x, y] = q(o, c, e, (k + rand() * 0.4) / n);
-      spray(x + (rand() - 0.5) * 6, y + (rand() - 0.5) * 4, Math.round((rand() - 0.6) * 40), far, m);
-    }
-    // The end spray continues the twig outward, drooping a little
-    spray(e[0], e[1], outward(dx, dy, 1, rand), far, m);
-    // A side twig or two forking off partway
-    for (let f = 0; f < forks; f++) {
-      const at = q(o, c, e, 0.4 + rand() * 0.3);
-      twig(at, ang + (rand() < 0.5 ? -1 : 1) * (0.5 + rand() * 0.4), 0.85, w * 0.7, far, m, 0);
-    }
+    return c;
   };
-  MASSES.forEach((m, i) => {
-    const [cx, cy, rx, ry] = m;
+  PUFFS.forEach(([px, py, pr, i]) => {
+    const m = MASSES[i];
     const far = FAR.has(i);
-    // Where twigs can start: the tips of limbs ending inside this clump (or its middle, low down, if none do)
+    const v = VIGOR[i];
+    // Grow from the nearest limb tip inside this clump (or its middle, low down, if none ends there)
     const tips = LIMBS.filter((l) => l.d >= 1 && massDepth(m, l.p[3][0], l.p[3][1]) < 1.1).map((l) => l.p[3]);
-    const origins: P[] = tips.length ? tips : [[cx, cy + ry * 0.3]];
-    const count = Math.round((rx + ry) / 10);
-    for (let k = 0; k < count; k++) {
-      const o = origins[k % origins.length];
-      const ang = ((k + rand() * 0.8) / count) * Math.PI * 2;
-      twig(o, ang, 0.7 + rand() * 0.25, 1.4, far, m, rx > 50 ? 1 : 0);
+    const origins: P[] = tips.length ? tips : [[m[0], m[1] + m[3] * 0.3]];
+    const o = origins.reduce((b, p) => (Math.hypot(p[0] - px, p[1] - py) < Math.hypot(b[0] - px, b[1] - py) ? p : b));
+    const hub: P = [px, py];
+    const c = twig(o, hub, 1.5, far);
+    // A sparse spray or two along the way in, so the space between puffs isn't bare
+    const len = Math.hypot(px - o[0], py - o[1]);
+    for (let k = 1; k <= Math.floor(len / 26); k++) {
+      if (rand() < 0.55) {
+        const [x, y] = q(o, c, hub, 0.45 + (0.4 * k) / Math.max(1, Math.floor(len / 26)));
+        spray(x, y, Math.round((rand() - 0.6) * 40), far, m, 0.9);
+      }
+    }
+    // Fingers out from the hub, with sprays along them: dense in the puff, thinning towards its edge
+    const fingers = Math.round((3 + pr / 7) * (0.6 + v * 0.4));
+    for (let k = 0; k < fingers; k++) {
+      const ang = ((k + rand() * 0.7) / fingers) * Math.PI * 2;
+      const fl = pr * (0.45 + rand() * 0.6);
+      const e: P = [px + Math.cos(ang) * fl, py + Math.sin(ang) * fl];
+      const fc = twig(hub, e, 1, far);
+      const n = Math.max(1, Math.round((fl / 9) * v));
+      for (let j = 0; j < n; j++) {
+        const [x, y] = q(hub, fc, e, (j + 0.3 + rand() * 0.4) / n);
+        spray(x + (rand() - 0.5) * 5, y + (rand() - 0.5) * 4, Math.round((rand() - 0.6) * 40), far, m);
+      }
+      // The finger's end spray continues outward, a little smaller: a soft, loose edge
+      spray(e[0], e[1], outward(Math.cos(ang), Math.sin(ang), 1, rand), far, m, 0.8);
     }
   });
   // Every twig ends in blossom: a few sprays drawn over each limb's tip, so no branch stops short in the open,
   // even where its clump sits behind the limbs.
   LIMBS.forEach((l) => {
     const [ex, ey] = l.p[3];
-    // Only real tips inside the canopy (not a kink or fork part-way along a limb)
-    if (l.d < 2 || depth(ex, ey) > 1) return;
+    // Only real tips inside a clump (not a kink or fork part-way along a limb)
+    if (l.d < 2 || Math.min(...MASSES.map((m) => massDepth(m, ex, ey))) > 1) return;
     const far = FAR.has(MASSES.indexOf(clumpOf(ex, ey)));
     for (let k = 0; k < 3; k++) {
       const x = r1(ex + (rand() - 0.5) * 16), y = r1(ey + (rand() - 0.5) * 12);
