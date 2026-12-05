@@ -280,18 +280,12 @@ function OrchidBud({ x, y, rot, s = 1 }: { x: number; y: number; rot: number; s?
   );
 }
 
-/**
- * A long strap leaf from (x, y) along `angle`: it arches by `bend` (positive curls clockwise) and, near the tip,
- * twists so its paler underside shows.
- */
+/** A long strap leaf from (x, y) along `angle`, arching by `bend` (positive curls clockwise) to a pointed tip. */
 function StrapLeaf({ x, y, angle, len, w, bend }: { x: number; y: number; angle: number; len: number; w: number; bend: number }) {
   const n = 18;
   const mid = (t: number): P => [t * len, bend * t * t * len * 0.01];
-  const width = (t: number) => {
-    // Full width through the middle, pinching where it twists (t≈0.78), then a narrow flipped tip.
-    if (t < 0.78) return w * Math.min(1, t * 5) * (1 - 0.6 * Math.max(0, (t - 0.5) / 0.28) ** 1.4);
-    return w * 0.42 * Math.sin(((t - 0.78) / 0.22) * Math.PI) ** 0.8;
-  };
+  // Narrow at the base, full width through the middle, tapering smoothly to a point.
+  const width = (t: number) => w * Math.min(1, t * 5) * (1 - Math.max(0, (t - 0.45) / 0.55) ** 1.6);
   const side = (from: number, to: number, sign: number) =>
     Array.from({ length: n + 1 }, (_, i) => {
       const t = from + ((to - from) * i) / n;
@@ -302,18 +296,18 @@ function StrapLeaf({ x, y, angle, len, w, bend }: { x: number; y: number; angle:
     const top = side(from, to, -1), bot = side(from, to, 1).reverse();
     return `M${top.join(" L")} L${bot.join(" L")} Z`;
   };
-  const rib = Array.from({ length: n + 1 }, (_, i) => mid((0.04 + (0.74 * i) / n)).map(r1).join(",")).join(" L");
+  const rib = Array.from({ length: n + 1 }, (_, i) => mid((0.04 + (0.88 * i) / n)).map(r1).join(",")).join(" L");
   // Strap leaves have long parallel veins, not a herringbone.
   const veins = [-0.22, 0.22]
-    .map((o) => Array.from({ length: 10 }, (_, i) => { const t = 0.12 + (0.55 * i) / 9; const [mx, my] = mid(t); return `${r1(mx)},${r1(my + o * width(t))}`; }).join(" L"))
+    .map((o) => Array.from({ length: 10 }, (_, i) => { const t = 0.12 + (0.66 * i) / 9; const [mx, my] = mid(t); return `${r1(mx)},${r1(my + o * width(t))}`; }).join(" L"))
     .map((p) => `M${p}`)
     .join(" ");
   return (
     <g transform={`translate(${x} ${y}) rotate(${angle})`}>
-      <Inked d={blade(0, 0.79)} fill="#9db58c" />
-      <Inked d={blade(0.77, 1)} fill="#bccda9" width={0.8} />
-      <path d={`M${rib}`} stroke="#5e7a52" strokeWidth="0.8" fill="none" strokeLinecap="round" />
-      <path d={veins} stroke="#5e7a52" strokeWidth="0.5" fill="none" opacity="0.55" />
+      {/* The same olive green as the cane */}
+      <Inked d={blade(0, 1)} fill="#a7b36f" />
+      <path d={`M${rib}`} stroke="#6c7744" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+      <path d={veins} stroke="#6c7744" strokeWidth="0.5" fill="none" opacity="0.55" />
     </g>
   );
 }
