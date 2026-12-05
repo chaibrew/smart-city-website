@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { INK, r1, seeded } from "./shared";
+import { r1, seeded } from "./shared";
 
 // A small trumpet-shaped jacaranda flower, pointing down from (0,0). Also used for the drifting petals.
 const BELL = "M-1.4,0 C-1.6,6 -2.4,11 -3.4,14 C-6,16 -9,19 -8.5,22 C-6,21.5 -4.5,23.5 -2,22.6 C-0.5,24 1.5,24 2.6,22.6 C4.8,23.5 6.5,21.5 8.8,22 C9,19 6,16 3.4,14 C2.4,11 1.6,6 1.4,0 Z";
@@ -22,6 +22,9 @@ const shade = (t: number) => SHADES[Math.min(SHADES.length - 1, Math.floor(t * S
 
 // Dark grey-brown, nearly a silhouette against the blossom, as jacaranda wood reads in full flower
 const BARK = "#3d3430";
+// Outline of the wood: the page ink in light mode, but a dark brown in dark mode, where the pale ink would rim every
+// limb and twig in white
+const BARK_INK = "var(--bark-ink)";
 type P = [number, number];
 
 // The canopy is separate clumps of blossom (cx, cy, rx, ry) at the ends of the limbs, with sky between them:
@@ -251,7 +254,7 @@ function Branches() {
   return (
     <g>
       {/* Ink outlines first, so each limb's fill covers the seams where it meets another */}
-      <g fill="none" stroke={INK} strokeWidth="2.4" strokeLinejoin="round">
+      <g fill="none" stroke={BARK_INK} strokeWidth="2.4" strokeLinejoin="round">
         {LIMBS.map((l, i) => <path key={i} d={band(l)} />)}
       </g>
       {/* The fork limbs go under the trunk, so the trunk covers their bases and they grow out of it */}
@@ -265,11 +268,11 @@ function Branches() {
       <g fill="#6a5e57" opacity="0.45">
         {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, l.d ? 0.16 : 0.04, i < 2 ? 0.88 : 0.9)} />)}
       </g>
-      <path d={LIMBS.map(fissures).join(" ")} stroke={INK} strokeWidth="0.6" fill="none" strokeLinecap="round" opacity="0.35" />
+      <path d={LIMBS.map(fissures).join(" ")} stroke={BARK_INK} strokeWidth="0.6" fill="none" strokeLinecap="round" opacity="0.35" />
       {KNOTS.map(([x, y, rx, ry, rot], i) => (
         <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}>
-          <ellipse rx={rx} ry={ry} fill="#2c2420" stroke={INK} strokeWidth="0.8" />
-          <ellipse rx={rx * 0.45} ry={ry * 0.5} fill="none" stroke={INK} strokeWidth="0.6" opacity="0.7" />
+          <ellipse rx={rx} ry={ry} fill="#2c2420" stroke={BARK_INK} strokeWidth="0.8" />
+          <ellipse rx={rx * 0.45} ry={ry * 0.5} fill="none" stroke={BARK_INK} strokeWidth="0.6" opacity="0.7" />
         </g>
       ))}
     </g>
@@ -596,7 +599,7 @@ function canopy() {
 function Twigs({ list }: { list: { d: string; w: number }[] }) {
   return (
     <g fill="none" strokeLinecap="round">
-      {list.map((t, i) => <path key={i} d={t.d} stroke={INK} strokeWidth={t.w + 1.3} />)}
+      {list.map((t, i) => <path key={i} d={t.d} stroke={BARK_INK} strokeWidth={t.w + 1.3} />)}
       {list.map((t, i) => <path key={i} d={t.d} stroke={BARK} strokeWidth={t.w} />)}
     </g>
   );

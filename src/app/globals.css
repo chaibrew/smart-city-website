@@ -282,6 +282,8 @@ body {
    The ink is dark on cream paper and a soft cream on the dark theme, so the linework always reads. */
 :root { --plate-ink: #2f2a2c; }
 .dark { --plate-ink: #d8ccb4; }
+:root { --bark-ink: #2f2a2c; }
+.dark { --bark-ink: #1a1310; }
 /* Origins are set per element in viewBox pixels (style transform-origin), so rotations pivot at a stem. */
 .flora-sway { animation: flora-sway 9s ease-in-out infinite; }
 @keyframes flora-sway {
