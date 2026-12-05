@@ -4,10 +4,11 @@ import { cn } from "@/lib/utils";
 import { Eyebrow } from "./section-heading";
 
 // Ground plants are drawn left of centre in their box and the wattle a little right; nudge them so every
-// flower's visible centre lands where the flowering gum's does.
+// flower's visible centre lands where the flowering gum's does. The waratah and orchid (no tuft) sit a little
+// higher, so the stem they fork from stays clear of the content that starts right under them.
 const NUDGE: Partial<Record<FloraKind, string>> = {
-  waratah: "translate-x-[30px]",
-  orchid: "translate-x-[33px]",
+  waratah: "translate-x-[30px] -translate-y-4",
+  orchid: "translate-x-[33px] -translate-y-4",
   hibiscus: "translate-x-[35px]",
   wattle: "-translate-x-[17px]",
 };

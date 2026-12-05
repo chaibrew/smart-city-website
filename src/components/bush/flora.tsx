@@ -25,8 +25,14 @@ export function Flora({ kind, className }: { kind: FloraKind; className?: string
       <div className="relative ml-auto w-[78%]">
         <Sprig />
       </div>
-      {/* Ground plants get a grassy tuft where the stems meet, so the pair reads as one plant.
-          Branch flora (wattle, gum, jacaranda) simply fork from the shared base. */}
+      {/* Where the two sprigs meet, one short stem they grow from, so the base forks instead of meeting at a point.
+          None of the flowers stand on the ground: each is a cut sprig floating beside the heading. */}
+      {FORKS[kind] && (
+        <div className="absolute bottom-0 right-0 w-[78%]">
+          <SprigFork {...FORKS[kind]} />
+        </div>
+      )}
+      {/* The hibiscus keeps a grassy tuft where its stems meet, so the pair reads as one plant */}
       {GROUND.has(kind) && (
         <div className="absolute -bottom-1 w-[26%]" style={{ right: `${(1 - base) * 78 - 13}%` }}>
           <GrassTuft />
@@ -37,6 +43,51 @@ export function Flora({ kind, className }: { kind: FloraKind; className?: string
 }
 
 type SprigProps = { seed?: number; delay?: number };
+
+/**
+ * Where the two sprigs meet, in the main sprig's 280x310 drawing. Both stems end at `base`: the main one arriving
+ * along `up` (pointing up the stem), the one behind turned 34° anticlockwise. Each curves into one short stem that
+ * carries on downward, thickening a little, so the pair reads as a single cut branch instead of meeting at a point.
+ */
+const FORKS: Partial<Record<FloraKind, { base: P; up: P; w: number; color: string }>> = {
+  gum: { base: [260, 300], up: [-0.371, -0.928], w: 3, color: "#8a6c52" },
+  waratah: { base: [140.5, 303], up: [0, -1], w: 9, color: "#8fa77e" },
+  orchid: { base: [150.5, 300], up: [0, -1], w: 8, color: "#a7b36f" },
+};
+
+function SprigFork({ base: B, up: u1, w, color }: { base: P; up: P; w: number; color: string }) {
+  const at = (u: P, d: number): P => [r1(B[0] + u[0] * d), r1(B[1] + u[1] * d)];
+  const unit = ([x, y]: P): P => { const l = Math.hypot(x, y); return [x / l, y / l]; };
+  // The sprig behind is rotated 34° anticlockwise about the shared base
+  const c = Math.cos((-34 * Math.PI) / 180), s = Math.sin((-34 * Math.PI) / 180);
+  const u2: P = [u1[0] * c - u1[1] * s, u1[0] * s + u1[1] * c];
+  const mid = unit([u1[0] + u2[0], u1[1] + u2[1]]);
+  const down: P = [-mid[0], -mid[1]];
+  const reach = 16 + w * 0.7;
+  const end = at(down, reach);
+  const paths: [string, number][] = [
+    [`M${at(u1, reach)} Q${B} ${end}`, w],
+    [`M${at(u2, reach)} Q${B} ${end}`, w],
+    [`M${at(mid, 6)} L${end}`, w * 1.3],
+  ];
+  // Each stem's inner edge partway up, joined by a curve dipping towards the base: a rounded crotch, not a V.
+  const dot = u1[0] * u2[0] + u1[1] * u2[1];
+  const n1 = unit([u2[0] - dot * u1[0], u2[1] - dot * u1[1]]), n2 = unit([u1[0] - dot * u2[0], u1[1] - dot * u2[1]]);
+  const edge = (u: P, n: P): P => { const [x, y] = at(u, reach * 0.72); return [r1(x + (n[0] * w) / 2), r1(y + (n[1] * w) / 2)]; };
+  const crotch = [edge(u1, n1), at(mid, w * 0.6 + 3), edge(u2, n2)];
+  return (
+    <svg viewBox="0 0 280 310" className="h-auto w-full" style={{ overflow: "visible" }}>
+      {/* All the ink first, then the colour, so no outline shows where the stems merge */}
+      <g fill="none" strokeLinecap="round">
+        {paths.map(([d, pw], i) => <path key={i} d={d} stroke={INK} strokeWidth={pw + 1.8} />)}
+        {paths.map(([d, pw], i) => <path key={i} d={d} stroke={color} strokeWidth={pw} />)}
+      </g>
+      <path d={`M${crotch[0]} Q${crotch[1]} ${crotch[2]} L${B} Z`} fill={color} />
+      <path d={`M${crotch[0]} Q${crotch[1]} ${crotch[2]}`} fill="none" stroke={INK} strokeWidth="0.9" strokeLinecap="round" />
+    </svg>
+  );
+}
+type P = [number, number];
 
 /** A tuft of grass blades fanning up from (60,100), in the same ink-and-wash style. */
 function GrassTuft() {
@@ -335,5 +386,5 @@ const SPRIGS: Record<FloraKind, (p: SprigProps) => React.JSX.Element> = {
   jacaranda: Jacaranda,
   hibiscus: Hibiscus,
 };
-const GROUND = new Set<FloraKind>(["waratah", "orchid", "hibiscus"]);
+const GROUND = new Set<FloraKind>(["hibiscus"]);
 const BASE_X: Record<FloraKind, number> = { wattle: 250, waratah: 140, gum: 260, orchid: 150, jacaranda: 230, hibiscus: 150 };
