@@ -73,8 +73,6 @@ export function Hero() {
   const farY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 50]);
   const midY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 110]);
   const nearY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 190]);
-  // How far the parade (near layer) has pulled away from the lake (mid layer), so the mid layer can fill the gap.
-  const paradeGap = useTransform(() => nearY.get() - midY.get());
   const skyY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 30]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -80]);
   const textO = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
@@ -135,7 +133,7 @@ export function Hero() {
             <FarLayer play={lit} reduce={reduce} />
           </motion.div>
           <motion.div className="absolute inset-0 [transform:translateZ(-30px)]" style={{ y: midY }}>
-            <MidLayer reduce={fast} linesProgress={lines} gap={paradeGap} />
+            <MidLayer reduce={fast} linesProgress={lines} />
           </motion.div>
           <motion.div className="absolute inset-0" style={{ y: nearY }}>
             <NearLayer reduce={fast} />
