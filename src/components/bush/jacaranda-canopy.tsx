@@ -4,20 +4,22 @@ import { INK, r1, seeded } from "./shared";
 // A small trumpet-shaped jacaranda flower, pointing down from (0,0). Also used for the drifting petals.
 const BELL = "M-1.4,0 C-1.6,6 -2.4,11 -3.4,14 C-6,16 -9,19 -8.5,22 C-6,21.5 -4.5,23.5 -2,22.6 C-0.5,24 1.5,24 2.6,22.6 C4.8,23.5 6.5,21.5 8.8,22 C9,19 6,16 3.4,14 C2.4,11 1.6,6 1.4,0 Z";
 const BELL_BOX = "-10 -1 20 26";
+const BELL_INK = "#3a2f63";
 const SHADES = ["#8f7fd0", "#9d8cdb", "#8473c7", "#a99be3"];
 const DEEP = ["#6f5fb3", "#7868bd", "#6656a6"];
 // Light falls from above: pale lilac on top of each clump, the usual purples through the middle, deep violet underneath.
 const TONES = {
-  l: ["#b6a9ea", "#c3b8f0", "#a99be3", "#bcb0ee"],
+  l: ["#a091dd", "#a99ae2", "#9686d6", "#ad9fe5"],
   m: SHADES,
   s: ["#7a6bc0", "#6f60b5", "#8473c7", "#7464ba"],
   // Clumps further back: softer and a little bluer, as if seen through more air
-  f: ["#9592cf", "#a19ed8", "#8a87c4", "#aaa7dd"],
+  f: ["#8782c6", "#918dcf", "#7d78bc", "#9893d3"],
 } as const;
 type Tone = keyof typeof TONES;
 const shade = (t: number) => SHADES[Math.min(SHADES.length - 1, Math.floor(t * SHADES.length))];
 
-const BARK = "#6b5040";
+// Grey-brown, like jacaranda bark, so the blossom leads rather than the wood
+const BARK = "#5f524b";
 type P = [number, number];
 
 // The canopy is separate clumps of blossom (cx, cy, rx, ry) at the ends of the limbs, with sky between them:
@@ -211,16 +213,16 @@ function Branches() {
         {FILL_ORDER.map((i) => <path key={i} d={band(LIMBS[i])} />)}
       </g>
       {/* Shadow down the right side, light catching the left */}
-      <g fill="#3f2d23" opacity="0.55">
+      <g fill="#3a302c" opacity="0.55">
         {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, l.d ? 0.14 : 0.02, i < 2 ? 0.9 : 0.96)} />)}
       </g>
-      <g fill="#a68a70" opacity="0.5">
+      <g fill="#8e837b" opacity="0.5">
         {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, l.d ? 0.16 : 0.04, i < 2 ? 0.88 : 0.9)} />)}
       </g>
       <path d={LIMBS.map(fissures).join(" ")} stroke={INK} strokeWidth="0.7" fill="none" strokeLinecap="round" opacity="0.5" />
       {KNOTS.map(([x, y, rx, ry, rot], i) => (
         <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}>
-          <ellipse rx={rx} ry={ry} fill="#4a362b" stroke={INK} strokeWidth="0.8" />
+          <ellipse rx={rx} ry={ry} fill="#463b35" stroke={INK} strokeWidth="0.8" />
           <ellipse rx={rx * 0.45} ry={ry * 0.5} fill="none" stroke={INK} strokeWidth="0.6" opacity="0.7" />
         </g>
       ))}
@@ -230,55 +232,38 @@ function Branches() {
 
 // --- Foliage and flowers ----------------------------------------------------------------------
 
-/** A bipinnate, fern-like jacaranda frond along +x: a rachis with pinnae of tiny leaflets. */
-function frondPaths(len: number, seed: number) {
-  const rand = seeded(seed);
-  const leaflets: string[] = [];
-  const stalks: string[] = [`M0,0 Q${r1(len / 2)},${r1(-len * 0.06)} ${len},0`];
-  const pairs = 7;
-  for (let i = 0; i < pairs; i++) {
-    const t = (i + 0.8) / (pairs + 0.6);
-    const bx = r1(t * len), by = r1(-Math.sin(t * Math.PI) * len * 0.05);
-    const pl = len * 0.3 * (1 - t * 0.55);
-    for (const side of [-1, 1]) {
-      const a = (side * (48 + rand() * 10) * Math.PI) / 180;
-      const ex = r1(bx + Math.cos(a) * pl), ey = r1(by + Math.sin(a) * pl);
-      stalks.push(`M${bx},${by} L${ex},${ey}`);
-      // Leaflets in pairs along each pinna
-      const n = 6;
-      for (let j = 1; j <= n; j++) {
-        const s = j / (n + 0.4);
-        const lx = bx + Math.cos(a) * pl * s, ly = by + Math.sin(a) * pl * s;
-        for (const ls of [-1, 1]) {
-          const la = a + (ls * 65 * Math.PI) / 180;
-          const ll = 3.4 * (1 - s * 0.35);
-          const tx = r1(lx + Math.cos(la) * ll), ty = r1(ly + Math.sin(la) * ll);
-          const mx = (lx + tx) / 2, my = (ly + ty) / 2;
-          const ox = -Math.sin(la) * 1.1, oy = Math.cos(la) * 1.1;
-          leaflets.push(`M${r1(lx)},${r1(ly)} Q${r1(mx + ox)},${r1(my + oy)} ${tx},${ty} Q${r1(mx - ox)},${r1(my - oy)} ${r1(lx)},${r1(ly)}Z`);
-        }
-      }
-    }
-  }
-  return { leaflets: leaflets.join(" "), stalks: stalks.join(" ") };
-}
-
-/** A drooping panicle of bells hanging from (0,0); returns bell placements and a few stalks. */
+/**
+ * A panicle: a short stem hanging from (0,0) with flowers on little stalks all along it, alternating sides — widest
+ * near the top and narrowing to a few small flowers at the tip, like a loose cone. Returns the flowers and stalks.
+ */
 function panicle(seed: number, n: number) {
   const rand = seeded(seed);
-  const bells = Array.from({ length: n }, () => {
-    const a = (rand() - 0.5) * 2.3;
-    const r = 3 + Math.sqrt(rand()) * 17;
-    return { x: r1(Math.sin(a) * r), y: r1(Math.cos(a) * r * 1.15 - 2), rot: Math.round((-a * 180) / Math.PI + (rand() - 0.5) * 30), k: Math.floor(rand() * 4) };
-  }).sort((p, q) => p.y - q.y);
-  // Every flower on its own stalk from the panicle's stem, so none float loose
-  const stalks = bells.map((b) => `M0,-2 Q${r1(b.x * 0.3)},${r1(b.y * 0.5)} ${b.x},${b.y}`).join(" ");
+  const len = 15 + rand() * 5;
+  const lean = (rand() - 0.5) * 5;
+  const at = (s: number): P => [lean * s * s, s * len];
+  const bells = Array.from({ length: n }, (_, i) => {
+    const s = 0.08 + (0.92 * i) / (n - 1);
+    const side = i % 2 ? 1 : -1;
+    const [sx, sy] = at(s);
+    const reach = (1 - s) * 6 + 1.5 + rand() * 1.5;
+    return {
+      x: r1(sx + side * reach),
+      y: r1(sy + rand() * 2),
+      // Flowers hang down and out to their side, the lower ones more nearly straight down
+      rot: Math.round(-side * (25 + (1 - s) * 35 + (rand() - 0.5) * 16)),
+      sc: r1(0.5 - s * 0.14),
+      sx: r1(sx),
+      sy: r1(sy),
+      k: Math.floor(rand() * 4),
+    };
+  });
+  const [ex, ey] = at(1);
+  const stalks = `M0,-2 Q${r1(lean * 0.3)},${r1(len / 2)} ${r1(ex)},${r1(ey)} ` + bells.map((b) => `M${b.sx},${b.sy} L${b.x},${b.y}`).join(" ");
   return { bells, stalks };
 }
 
 /** Reusable pieces in <defs>, so hundreds of flowers cost a short <use> each. */
 function Defs() {
-  const fronds = [frondPaths(46, 3), frondPaths(38, 5)];
   const clusters = [panicle(11, 15), panicle(12, 13), panicle(13, 17), panicle(14, 12)];
   return (
     <defs>
@@ -286,41 +271,29 @@ function Defs() {
         TONES[tone].map((c, i) => (
           <g key={tone + i} id={`jb${tone}${i}`}>
             <path d={BELL} fill={c} transform="translate(1.3 1)" />
-            <path d={BELL} fill="none" stroke={INK} strokeWidth="0.9" strokeLinejoin="round" />
-            <path d="M-5.6,19.6 C-2.6,18 2.6,18 5.6,19.6" stroke={tone === "s" ? "#a99be3" : "#d6ccf7"} strokeWidth="1.4" fill="none" strokeLinecap="round" opacity={tone === "s" ? 0.5 : 0.8} />
+            {/* Outlined in deep violet, not the page ink: in dark mode the pale ink rims every small flower and
+                washes the whole tree out */}
+            <path d={BELL} fill="none" stroke={BELL_INK} strokeWidth="0.9" strokeLinejoin="round" />
+            <path d="M-5.6,19.6 C-2.6,18 2.6,18 5.6,19.6" stroke={tone === "s" ? "#a99be3" : "#c9bdf3"} strokeWidth="1.4" fill="none" strokeLinecap="round" opacity={tone === "s" ? 0.4 : 0.55} />
           </g>
         )),
       )}
       {DEEP.map((c, i) => (
         <g key={i} id={`jd${i}`}>
           <path d={BELL} fill={c} transform="translate(1.3 1)" />
-          <path d={BELL} fill="none" stroke={INK} strokeWidth="0.9" strokeLinejoin="round" opacity="0.8" />
+          <path d={BELL} fill="none" stroke={BELL_INK} strokeWidth="0.9" strokeLinejoin="round" opacity="0.8" />
         </g>
       ))}
       {clusters.map((c, i) => (
         <g key={i}>
           {(Object.keys(TONES) as Tone[]).map((tone) => (
             <g key={tone} id={`jc${tone}${i}`}>
-              <path d={c.stalks} stroke="#7a6f95" strokeWidth="0.6" fill="none" />
-              {c.bells.map((b, j) => <use key={j} href={`#jb${tone}${b.k}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(0.48)`} />)}
+              <path d={c.stalks} stroke="#6a5a7e" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+              {c.bells.map((b, j) => <use key={j} href={`#jb${tone}${b.k}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(${b.sc})`} />)}
             </g>
           ))}
           <g id={`jk${i}`}>
-            {c.bells.map((b, j) => <use key={j} href={`#jd${b.k % 3}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(0.48)`} />)}
-          </g>
-        </g>
-      ))}
-      {fronds.map((f, i) => (
-        <g key={i}>
-          <g id={`jf${i}`}>
-            <path d={f.stalks} stroke={INK} strokeWidth="0.6" fill="none" />
-            <path d={f.leaflets} fill={i ? "#6a9e57" : "#78ab62"} transform="translate(0.8 0.6)" />
-            <path d={f.leaflets} fill="none" stroke={INK} strokeWidth="0.35" />
-          </g>
-          <g id={`jg${i}`}>
-            <path d={f.stalks} stroke="#3b5232" strokeWidth="0.6" fill="none" />
-            <path d={f.leaflets} fill="#4d7a44" />
-            <path d={f.leaflets} fill="none" stroke={INK} strokeWidth="0.3" opacity="0.6" />
+            {c.bells.map((b, j) => <use key={j} href={`#jd${b.k % 3}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(${b.sc})`} />)}
           </g>
         </g>
       ))}
@@ -328,7 +301,6 @@ function Defs() {
   );
 }
 
-/** Lay out the canopy: a deep back layer behind the limbs and a bright front layer over them. */
 /**
  * Turn for a panicle (which hangs straight down at 0°). Deep inside a clump it just hangs; towards the edge it turns
  * to point outward along (ox, oy), drooping slightly, so its stem end stays inside the clump. `edge` runs 0 (centre)
@@ -342,33 +314,41 @@ function outward(ox: number, oy: number, edge: number, rand: () => number) {
   return Math.round(deg - 90 + (rand() - 0.5) * 36);
 }
 
+/** Whether (x, y) lies on or just beside one of the thick limbs, where a spray would look stuck on the bark. */
+function overLimb(x: number, y: number) {
+  return LIMBS.some((l) => {
+    if (l.w1 < 10) return false;
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16;
+      const [bx, by] = bez(l.p, t);
+      if (Math.hypot(x - bx, y - by) < halfWidth(l, t, 0) + 8) return true;
+    }
+    return false;
+  });
+}
+
+/** Lay out the canopy: a deep back layer, then sprays on twigs in front of the limbs. */
 function canopy() {
   const rand = seeded(42);
-  type Placed = { id: string; t: string; y: number; far: boolean };
-  const place = (pts: P[], kinds: (tone: Tone) => string[], fronds: string[], frondShare: number, scale: [number, number]): Placed[] =>
+  type Placed = { id: string; t: string; y: number; far: boolean; behind?: boolean };
+  const place = (pts: P[], kinds: (tone: Tone) => string[], scale: [number, number]): Placed[] =>
     pts.map(([x, y]) => {
       const m = clumpOf(x, y);
       const [cx, cy, rx, ry] = m;
       const far = FAR.has(MASSES.indexOf(m));
       // How far down its clump a point is: 0 at the top, 1 at the bottom.
       const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
-      const tone: Tone = far ? "f" : t < 0.4 ? "l" : t > 0.72 ? "s" : "m";
-      // Few leaves on top, so the crown is blossom; more tucked in underneath and between the clumps.
-      // None at the very bottom edge, where they would dangle below the clump on nothing.
-      const isFrond = t < 0.8 && rand() < frondShare * (t < 0.3 ? 0.25 : t > 0.6 ? 1.5 : 1);
-      const options = isFrond ? fronds : kinds(tone);
+      const tone: Tone = far ? "f" : t < 0.28 ? "l" : t > 0.66 ? "s" : "m";
+      const options = kinds(tone);
       const id = options[Math.floor(rand() * options.length)];
-      // Fronds are soft and feathery: they lean outward from their clump but hang down. Panicles hang, leaning a
-      // little with the wind.
       const ox = (x - cx) / rx, oy = (y - cy) / ry, ol = Math.hypot(ox, oy) || 1;
-      const droop = (Math.atan2(oy / ol + 1.1, ox / ol) * 180) / Math.PI;
-      // Panicles grow out from inside their clump: the stem end points in towards the limbs, the flowers outward
-      // (drooping a little), so no stalk starts in open sky.
-      const rot = isFrond ? Math.round(droop + (rand() - 0.5) * 50) : outward(ox / ol, oy / ol, ol, rand);
+      const rot = outward(ox / ol, oy / ol, ol, rand);
       const s = r1(scale[0] + rand() * (scale[1] - scale[0]));
       return { id, t: `translate(${x} ${y}) rotate(${rot}) scale(${s})`, y, far };
     });
-  const back = place(scatter(rand, 22, 0.9, 1.15), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.07, [1, 1.25]);
+  // The deep layer behind the limbs fills in between the front sprays. It stays well inside the front blossom,
+  // since its flowers have no stalks of their own.
+  const back = place(scatter(rand, 20, 0.9, 0.8), () => ["jk0", "jk1", "jk2", "jk3"], [1, 1.25]);
   // In front of the limbs, every spray hangs from a thin twig. A twig runs from a limb tip inside each clump out to
   // each of its puffs, then splits into a few short fingers; sprays hang along the fingers and their ends point
   // onward. So the blossom is thickest at the twig ends, thinner between the puffs, and nothing floats.
@@ -378,11 +358,10 @@ function canopy() {
   const spray = (x: number, y: number, rot: number, far: boolean, m: (typeof MASSES)[number], size = 1) => {
     const [, cy, , ry] = m;
     const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
-    const tone: Tone = far ? "f" : t < 0.4 ? "l" : t > 0.72 ? "s" : "m";
-    const frond = t > 0.3 && t < 0.8 && rand() < 0.05;
-    const id = frond ? `jf${Math.floor(rand() * 2)}` : `jc${tone}${Math.floor(rand() * 4)}`;
-    const r = frond ? rot + 20 : rot;
-    front.push({ id, t: `translate(${r1(x)} ${r1(y)}) rotate(${r}) scale(${r1((0.9 + rand() * 0.25) * size)})`, y, far });
+    const tone: Tone = far ? "f" : t < 0.28 ? "l" : t > 0.66 ? "s" : "m";
+    const id = `jc${tone}${Math.floor(rand() * 4)}`;
+    // A spray over a thick limb goes behind it rather than sitting on the bark with no twig
+    front.push({ id, t: `translate(${r1(x)} ${r1(y)}) rotate(${rot}) scale(${r1((1.05 + rand() * 0.25) * size)})`, y, far, behind: overLimb(x, y) });
   };
   /** A slightly bowed twig from o to e; returns its control point. */
   const twig = (o: P, e: P, w: number, far: boolean): P => {
@@ -417,7 +396,7 @@ function canopy() {
       const fl = pr * (0.45 + rand() * 0.6);
       const e: P = [px + Math.cos(ang) * fl, py + Math.sin(ang) * fl];
       const fc = twig(hub, e, 1, far);
-      const n = Math.max(1, Math.round((fl / 9) * v));
+      const n = Math.max(1, Math.round((fl / 7) * v));
       for (let j = 0; j < n; j++) {
         const [x, y] = q(hub, fc, e, (j + 0.3 + rand() * 0.4) / n);
         spray(x + (rand() - 0.5) * 5, y + (rand() - 0.5) * 4, Math.round((rand() - 0.6) * 40), far, m);
@@ -441,7 +420,7 @@ function canopy() {
   });
   // Light falls from above: draw from the top down so lower sprays overlap.
   front.sort((a, b) => a.y - b.y);
-  return { back, twigs, far: front.filter((u) => u.far), near: front.filter((u) => !u.far) };
+  return { back, twigs, far: front.filter((u) => u.far), behind: front.filter((u) => !u.far && u.behind), near: front.filter((u) => !u.far && !u.behind) };
 }
 
 /** Thin twigs through the clumps: all the ink first, then the bark, so they join without seams. */
@@ -456,7 +435,7 @@ function Twigs({ list }: { list: { d: string; w: number }[] }) {
 
 /** A bough arching in from off the right edge, forking into limbs under wide, separate clumps of blossom. */
 function JacarandaTree() {
-  const { back, twigs, far, near } = canopy();
+  const { back, twigs, far, behind, near } = canopy();
   return (
     <svg viewBox="0 -10 640 440" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
       <Defs />
@@ -467,6 +446,7 @@ function JacarandaTree() {
           <Twigs list={twigs.filter((t) => t.far)} />
           {far.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}
         </g>
+        <g>{behind.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
         <Branches />
         <Twigs list={twigs.filter((t) => !t.far)} />
         <g>{near.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
@@ -479,7 +459,7 @@ function JacarandaTree() {
 function Petal({ fill, className, style }: { fill: string; className?: string; style?: CSSProperties }) {
   return (
     <svg viewBox={BELL_BOX} className={className} style={style}>
-      <path d={BELL} fill={fill} stroke={INK} strokeWidth="0.8" />
+      <path d={BELL} fill={fill} stroke={BELL_INK} strokeWidth="0.8" />
     </svg>
   );
 }
