@@ -290,13 +290,13 @@ body {
 }
 
 /* Jacaranda branch: a slow, slight sway from where it enters the page. */
-.branch-sway { animation: branch-sway 11s ease-in-out infinite; }
+.branch-sway { animation: branch-sway 11s ease-in-out infinite; will-change: transform; }
 @keyframes branch-sway {
   0%, 100% { transform: rotate(-0.7deg); }
   50% { transform: rotate(0.7deg); }
 }
 /* Jacaranda flowers carried off by the wind: drift down and left across the header, fluttering, then fade. */
-.petal-blow { opacity: 0; animation: petal-blow 16s linear infinite; }
+.petal-blow { opacity: 0; animation: petal-blow 16s linear infinite; will-change: transform, opacity; }
 @keyframes petal-blow {
   0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
   10% { opacity: 0.9; }

@@ -390,20 +390,24 @@ function canopy() {
     });
   // The deep layer behind the limbs fills in between the front sprays. It stays well inside the front blossom,
   // since its flowers have no stalks of their own.
-  const back = place(scatter(rand, 20, 0.9, 0.8), () => ["jk0", "jk1", "jk2", "jk3"], [1, 1.25]);
+  const back = place(scatter(rand, 20, 0.75, 0.8), () => ["jk0", "jk1", "jk2", "jk3"], [1, 1.25]);
   // In front of the limbs, every spray hangs from a thin twig. A twig runs from a limb tip inside each clump out to
   // each of its puffs, then splits into a few short fingers; sprays hang along the fingers and their ends point
   // onward. So the blossom is thickest at the twig ends, thinner between the puffs, and nothing floats.
   const front: Placed[] = [];
   const twigs: { d: string; w: number; far: boolean }[] = [];
+  // The outer half of each finger is drawn again over the blossom, and the end sprays over that, so the edge sprays
+  // are seen hanging from a twig instead of sitting loose past the end of one buried in flowers.
+  const over: { d: string; w: number; far: boolean }[] = [];
+  const ends: Placed[] = [];
   const q = (a: P, c: P, e: P, t: number): P => [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * e[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * e[1]];
-  const spray = (x: number, y: number, rot: number, far: boolean, m: (typeof MASSES)[number], size = 1) => {
+  const spray = (x: number, y: number, rot: number, far: boolean, m: (typeof MASSES)[number], size = 1, into = front) => {
     const [, cy, , ry] = m;
     const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
     const tone: Tone = far ? "f" : t < 0.28 ? "l" : t > 0.66 ? "s" : "m";
     const id = `jc${tone}${Math.floor(rand() * 4)}`;
     // A spray over a thick limb goes behind it rather than sitting on the bark with no twig
-    front.push({ id, t: `translate(${r1(x)} ${r1(y)}) rotate(${rot}) scale(${r1((1.05 + rand() * 0.25) * size)})`, y, far, behind: overLimb(x, y) });
+    into.push({ id, t: `translate(${r1(x)} ${r1(y)}) rotate(${rot}) scale(${r1((1.05 + rand() * 0.25) * size)})`, y, far, behind: overLimb(x, y) });
   };
   /** A slightly bowed twig from o to e; returns its control point. */
   const twig = (o: P, e: P, w: number, far: boolean): P => {
@@ -435,16 +439,19 @@ function canopy() {
     const fingers = Math.round((3 + pr / 7) * (0.6 + v * 0.4));
     for (let k = 0; k < fingers; k++) {
       const ang = ((k + rand() * 0.7) / fingers) * Math.PI * 2;
-      const fl = pr * (0.45 + rand() * 0.6);
+      const fl = pr * (0.65 + rand() * 0.5);
       const e: P = [px + Math.cos(ang) * fl, py + Math.sin(ang) * fl];
       const fc = twig(hub, e, 1, far);
       const n = Math.max(1, Math.round((fl / 7) * v));
       for (let j = 0; j < n; j++) {
         const [x, y] = q(hub, fc, e, (j + 0.3 + rand() * 0.4) / n);
-        spray(x + (rand() - 0.5) * 5, y + (rand() - 0.5) * 4, Math.round((rand() - 0.6) * 40), far, m);
+        spray(x, y, Math.round((rand() - 0.6) * 40), far, m);
       }
+      // The outer half of the finger, seen over the blossom: split the curve at its middle
+      const mid = q(hub, fc, e, 0.5), fc2: P = [(fc[0] + e[0]) / 2, (fc[1] + e[1]) / 2];
+      if (!far && !overLimb(e[0], e[1])) over.push({ d: `M${r1(mid[0])},${r1(mid[1])} Q${r1(fc2[0])},${r1(fc2[1])} ${r1(e[0])},${r1(e[1])}`, w: 0.9, far });
       // The finger's end spray continues outward, a little smaller: a soft, loose edge
-      spray(e[0], e[1], outward(Math.cos(ang), Math.sin(ang), 1, rand), far, m, 0.8);
+      spray(e[0], e[1], outward(Math.cos(ang), Math.sin(ang), 1, rand), far, m, 0.8, far || overLimb(e[0], e[1]) ? front : ends);
       // Now and then a fresh leaf from the same twig end, on the sides and underside of the clump only, drooping
       // outward: a touch of spring green around the blossom, never in the middle of it.
       const outer = massDepth(m, e[0], e[1]) > 0.35 && e[1] > m[1] - m[3] * 0.3;
@@ -470,7 +477,8 @@ function canopy() {
   });
   // Light falls from above: draw from the top down so lower sprays overlap.
   front.sort((a, b) => a.y - b.y);
-  return { back, twigs, far: front.filter((u) => u.far), behind: front.filter((u) => !u.far && u.behind), near: front.filter((u) => !u.far && !u.behind) };
+  ends.sort((a, b) => a.y - b.y);
+  return { back, twigs, over, ends, far: front.filter((u) => u.far), behind: front.filter((u) => !u.far && u.behind), near: front.filter((u) => !u.far && !u.behind) };
 }
 
 /** Thin twigs through the clumps: all the ink first, then the bark, so they join without seams. */
@@ -485,11 +493,15 @@ function Twigs({ list }: { list: { d: string; w: number }[] }) {
 
 /** A bough arching in from off the right edge, forking into limbs under wide, separate clumps of blossom. */
 function JacarandaTree() {
-  const { back, twigs, far, behind, near } = canopy();
+  const { back, twigs, over, ends, far, behind, near } = canopy();
   return (
-    <svg viewBox="0 -10 640 440" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
-      <Defs />
-      <g className="branch-sway" style={{ transformOrigin: "700px 400px" }}>
+    // The sway turns this wrapper, not a group inside the SVG: the browser then draws the thousands of flowers once
+    // and just rotates the picture, instead of redrawing every one each frame (which also made the petals stutter).
+    // The pivot is where the bough enters, just off the right edge.
+    <div className="branch-sway h-full" style={{ transformOrigin: "109% 93%" }}>
+      <svg viewBox="0 -10 640 440" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
+        <Defs />
+        <g>
         <g>{back.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
         {/* Clumps further back sit behind the limbs, a little faded */}
         <g opacity="0.85">
@@ -500,8 +512,11 @@ function JacarandaTree() {
         <Branches />
         <Twigs list={twigs.filter((t) => !t.far)} />
         <g>{near.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
-      </g>
-    </svg>
+        <Twigs list={over} />
+        <g>{ends.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
+        </g>
+      </svg>
+    </div>
   );
 }
 
