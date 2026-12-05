@@ -6,6 +6,13 @@ const BELL = "M-1.4,0 C-1.6,6 -2.4,11 -3.4,14 C-6,16 -9,19 -8.5,22 C-6,21.5 -4.5
 const BELL_BOX = "-10 -1 20 26";
 const SHADES = ["#8f7fd0", "#9d8cdb", "#8473c7", "#a99be3"];
 const DEEP = ["#6f5fb3", "#7868bd", "#6656a6"];
+// Light falls from above: pale lilac on top of each clump, the usual purples through the middle, deep violet underneath.
+const TONES = {
+  l: ["#b6a9ea", "#c3b8f0", "#a99be3", "#bcb0ee"],
+  m: SHADES,
+  s: ["#7a6bc0", "#6f60b5", "#8473c7", "#7464ba"],
+} as const;
+type Tone = keyof typeof TONES;
 const shade = (t: number) => SHADES[Math.min(SHADES.length - 1, Math.floor(t * SHADES.length))];
 
 const BARK = "#6b5040";
@@ -16,9 +23,14 @@ type P = [number, number];
 const MASSES: [number, number, number, number][] = [
   [70, 220, 64, 50],
   [172, 180, 80, 56],
-  [285, 96, 88, 66],
-  [410, 60, 92, 58],
-  [540, 64, 86, 56],
+  // Three gentle domes across the top, dipping between them
+  [284, 88, 86, 66],
+  [408, 86, 80, 52],
+  [538, 58, 88, 60],
+  // A few sprays poking out past the edge
+  [470, 30, 26, 20],
+  [342, 28, 22, 18],
+  [214, 132, 26, 20],
   [622, 166, 62, 64],
   [122, 288, 44, 34],
   // The lower tier, on the branch that forks off low down
@@ -127,7 +139,9 @@ const LIMBS: Limb[] = [
   // … and a lower branch reaching out to the left under it, carrying its own, lower clumps of blossom
   { p: [[606, 362], [530, 378], [440, 356], [362, 320]], w0: 34, w1: 12, d: 1, seed: 14 },
   // The upper bough forks unevenly: one long limb reaching far out to the left, almost level …
-  { p: [[506, 266], [410, 240], [290, 256], [160, 206]], w0: 28, w1: 11, d: 2, seed: 2 },
+  { p: [[506, 266], [452, 248], [396, 244], [338, 256]], w0: 28, w1: 19, d: 2, seed: 2 },
+  // (it dips, then changes its mind and heads up and out again, the way jacaranda limbs zig-zag)
+  { p: [[342, 256], [300, 244], [236, 234], [160, 206]], w0: 19, w1: 11, d: 3, seed: 17 },
   // … the bough carrying on upward, bending back to the left …
   { p: [[488, 252], [474, 196], [446, 152], [424, 104]], w0: 34, w1: 15, d: 2, seed: 3 },
   // … and a steeper limb rising to the right
@@ -136,9 +150,9 @@ const LIMBS: Limb[] = [
   { p: [[428, 114], [400, 90], [352, 78], [300, 62]], w0: 13, w1: 5, d: 3, seed: 5 },
   { p: [[430, 116], [446, 84], [476, 58], [514, 42]], w0: 13, w1: 5, d: 3, seed: 6 },
   // Off the long limb: one rising, one drooping, and its tip sagging under the weight of the flowers
-  { p: [[340, 246], [326, 210], [302, 170], [262, 140]], w0: 13, w1: 4, d: 3, seed: 7 },
-  { p: [[216, 226], [196, 248], [162, 266], [124, 276]], w0: 9, w1: 3, d: 3, seed: 8 },
-  { p: [[166, 208], [128, 196], [92, 200], [54, 222]], w0: 11, w1: 3, d: 3, seed: 9 },
+  { p: [[340, 252], [326, 214], [302, 172], [262, 140]], w0: 13, w1: 4, d: 3, seed: 7 },
+  { p: [[216, 226], [196, 248], [162, 266], [124, 276]], w0: 9, w1: 3, d: 4, seed: 8 },
+  { p: [[166, 208], [128, 196], [92, 200], [54, 222]], w0: 11, w1: 3, d: 4, seed: 9 },
   // Off the lower branch: a twig hanging down, and one lifting into the clump at its end
   { p: [[484, 366], [470, 384], [452, 392], [430, 392]], w0: 9, w1: 3, d: 2, seed: 15 },
   { p: [[420, 346], [404, 326], [382, 308], [352, 296]], w0: 9, w1: 3, d: 2, seed: 16 },
@@ -239,13 +253,15 @@ function Defs() {
   const clusters = [panicle(11, 15), panicle(12, 13), panicle(13, 17), panicle(14, 12)];
   return (
     <defs>
-      {SHADES.map((c, i) => (
-        <g key={i} id={`jb${i}`}>
-          <path d={BELL} fill={c} transform="translate(1.3 1)" />
-          <path d={BELL} fill="none" stroke={INK} strokeWidth="0.9" strokeLinejoin="round" />
-          <path d="M-5.6,19.6 C-2.6,18 2.6,18 5.6,19.6" stroke="#cfc4f4" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity="0.8" />
-        </g>
-      ))}
+      {(Object.keys(TONES) as Tone[]).map((tone) =>
+        TONES[tone].map((c, i) => (
+          <g key={tone + i} id={`jb${tone}${i}`}>
+            <path d={BELL} fill={c} transform="translate(1.3 1)" />
+            <path d={BELL} fill="none" stroke={INK} strokeWidth="0.9" strokeLinejoin="round" />
+            <path d="M-5.6,19.6 C-2.6,18 2.6,18 5.6,19.6" stroke={tone === "s" ? "#a99be3" : "#d6ccf7"} strokeWidth="1.4" fill="none" strokeLinecap="round" opacity={tone === "s" ? 0.5 : 0.8} />
+          </g>
+        )),
+      )}
       {DEEP.map((c, i) => (
         <g key={i} id={`jd${i}`}>
           <path d={BELL} fill={c} transform="translate(1.3 1)" />
@@ -254,10 +270,12 @@ function Defs() {
       ))}
       {clusters.map((c, i) => (
         <g key={i}>
-          <g id={`jc${i}`}>
-            <path d={c.stalks} stroke="#7f8a56" strokeWidth="0.9" fill="none" />
-            {c.bells.map((b, j) => <use key={j} href={`#jb${b.k}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(0.48)`} />)}
-          </g>
+          {(Object.keys(TONES) as Tone[]).map((tone) => (
+            <g key={tone} id={`jc${tone}${i}`}>
+              <path d={c.stalks} stroke="#7f8a56" strokeWidth="0.9" fill="none" />
+              {c.bells.map((b, j) => <use key={j} href={`#jb${tone}${b.k}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(0.48)`} />)}
+            </g>
+          ))}
           <g id={`jk${i}`}>
             {c.bells.map((b, j) => <use key={j} href={`#jd${b.k % 3}`} transform={`translate(${b.x} ${b.y}) rotate(${b.rot}) scale(0.48)`} />)}
           </g>
@@ -284,18 +302,26 @@ function Defs() {
 /** Lay out the canopy: a deep back layer behind the limbs and a bright front layer over them. */
 function canopy() {
   const rand = seeded(42);
-  const place = (pts: P[], kinds: string[], fronds: string[], frondShare: number, scale: [number, number]) =>
+  const place = (pts: P[], kinds: (tone: Tone) => string[], fronds: string[], frondShare: number, scale: [number, number]) =>
     pts.map(([x, y]) => {
-      const isFrond = rand() < frondShare;
-      const id = isFrond ? fronds[Math.floor(rand() * fronds.length)] : kinds[Math.floor(rand() * kinds.length)];
-      // Fronds splay outward from the middle of their clump; panicles hang, leaning a little with the wind.
-      const [cx, cy] = clumpOf(x, y);
-      const rot = isFrond ? Math.round((Math.atan2(y - cy - 12, x - cx) * 180) / Math.PI + (rand() - 0.5) * 70) : Math.round((rand() - 0.6) * 40);
+      const [cx, cy, rx, ry] = clumpOf(x, y);
+      // How far down its clump a point is: 0 at the top, 1 at the bottom.
+      const t = (y - (cy - ry)) / (2 * ry) + (rand() - 0.5) * 0.24;
+      const tone: Tone = t < 0.4 ? "l" : t > 0.72 ? "s" : "m";
+      // Few leaves on top, so the crown is blossom; more tucked in underneath and between the clumps.
+      const isFrond = rand() < frondShare * (t < 0.3 ? 0.25 : t > 0.6 ? 1.5 : 1);
+      const options = isFrond ? fronds : kinds(tone);
+      const id = options[Math.floor(rand() * options.length)];
+      // Fronds are soft and feathery: they lean outward from their clump but hang down. Panicles hang, leaning a
+      // little with the wind.
+      const ox = (x - cx) / rx, oy = (y - cy) / ry, ol = Math.hypot(ox, oy) || 1;
+      const droop = (Math.atan2(oy / ol + 1.1, ox / ol) * 180) / Math.PI;
+      const rot = isFrond ? Math.round(droop + (rand() - 0.5) * 50) : Math.round((rand() - 0.6) * 40);
       const s = r1(scale[0] + rand() * (scale[1] - scale[0]));
       return { id, t: `translate(${x} ${y}) rotate(${rot}) scale(${s})` };
     });
-  const back = place(scatter(rand, 22, 0.97, 1.05), ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.4, [1, 1.25]);
-  const front = place(scatter(rand, 21, 0.88, 0.92), ["jc0", "jc1", "jc2", "jc3"], ["jf0", "jf1"], 0.24, [0.9, 1.15]);
+  const back = place(scatter(rand, 22, 0.97, 1.05), () => ["jk0", "jk1", "jk2", "jk3"], ["jg0", "jg1"], 0.4, [1, 1.25]);
+  const front = place(scatter(rand, 21, 0.88, 0.92), (tone) => [0, 1, 2, 3].map((i) => `jc${tone}${i}`), ["jf0", "jf1"], 0.24, [0.9, 1.15]);
   // Light falls from the upper left: draw the front layer from the top down so lower sprays overlap.
   front.sort((a, b) => Number(a.t.split(" ")[1].replace(")", "")) - Number(b.t.split(" ")[1].replace(")", "")));
   return { back, front };
