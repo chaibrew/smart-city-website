@@ -17,7 +17,7 @@ export function Flora({ kind, className }: { kind: FloraKind; className?: string
       {/* A smaller sprig behind, sharing the main stem's base and fanned out to the left */}
       <div
         className="absolute bottom-0 w-[60%] opacity-95"
-        style={{ right: `${(1 - base) * 18}%`, transform: "rotate(-34deg)", transformOrigin: `${base * 100}% 97%` }}
+        style={{ right: `${(1 - base) * 18}%`, transform: `rotate(${BACK_TURN[kind] ?? -34}deg)`, transformOrigin: `${base * 100}% 97%` }}
       >
         <Sprig seed={13} delay={-3} />
       </div>
@@ -27,6 +27,12 @@ export function Flora({ kind, className }: { kind: FloraKind; className?: string
       </div>
       {/* Where the two sprigs meet, one short stem they grow from, so the base forks instead of meeting at a point.
           None of the flowers stand on the ground: each is a cut sprig floating beside the heading. */}
+      {/* The orchid's two canes rise side by side from one small rhizome, rather than forking */}
+      {kind === "orchid" && (
+        <div className="absolute bottom-0 right-0 w-[78%]">
+          <OrchidRoots />
+        </div>
+      )}
       {FORKS[kind] && (
         <div className="absolute bottom-0 right-0 w-[78%]">
           <SprigFork {...FORKS[kind]} />
@@ -52,7 +58,6 @@ type SprigProps = { seed?: number; delay?: number };
 const FORKS: Partial<Record<FloraKind, { base: P; up: P; w: number; color: string }>> = {
   gum: { base: [260, 300], up: [-0.371, -0.928], w: 3, color: "#8a6c52" },
   waratah: { base: [140.5, 303], up: [0, -1], w: 9, color: "#8fa77e" },
-  orchid: { base: [150.5, 300], up: [0, -1], w: 8, color: "#a7b36f" },
 };
 
 function SprigFork({ base: B, up: u1, w, color }: { base: P; up: P; w: number; color: string }) {
@@ -265,23 +270,96 @@ function OrchidFlower({ x, y, s = 1, rot = 0 }: { x: number; y: number; s?: numb
   );
 }
 
-/** Pink rock orchid: a cane with long strap leaves and an arching spray of small pink flowers. */
-function Orchid({ delay = -1 }: SprigProps) {
+/** A closed orchid bud at the end of the spray, pointing along `rot` (0 is up). */
+function OrchidBud({ x, y, rot, s = 1 }: { x: number; y: number; rot: number; s?: number }) {
   return (
-    <svg viewBox="0 0 280 310" className="h-auto w-full">
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <Inked d="M0,0 C-3.4,-3 -4,-8.5 0,-12 C4,-8.5 3.4,-3 0,0 Z" fill="#f0a9c8" width={0.7} />
+      <path d="M0,-2 L0,-9" stroke="#d66c9c" strokeWidth="0.9" strokeLinecap="round" opacity="0.6" />
+    </g>
+  );
+}
+
+/**
+ * A long strap leaf from (x, y) along `angle`: it arches by `bend` (positive curls clockwise) and, near the tip,
+ * twists so its paler underside shows.
+ */
+function StrapLeaf({ x, y, angle, len, w, bend }: { x: number; y: number; angle: number; len: number; w: number; bend: number }) {
+  const n = 18;
+  const mid = (t: number): P => [t * len, bend * t * t * len * 0.01];
+  const width = (t: number) => {
+    // Full width through the middle, pinching where it twists (t≈0.78), then a narrow flipped tip.
+    if (t < 0.78) return w * Math.min(1, t * 5) * (1 - 0.6 * Math.max(0, (t - 0.5) / 0.28) ** 1.4);
+    return w * 0.42 * Math.sin(((t - 0.78) / 0.22) * Math.PI) ** 0.8;
+  };
+  const side = (from: number, to: number, sign: number) =>
+    Array.from({ length: n + 1 }, (_, i) => {
+      const t = from + ((to - from) * i) / n;
+      const [mx, my] = mid(t);
+      return `${r1(mx)},${r1(my + sign * width(t) / 2)}`;
+    });
+  const blade = (from: number, to: number) => {
+    const top = side(from, to, -1), bot = side(from, to, 1).reverse();
+    return `M${top.join(" L")} L${bot.join(" L")} Z`;
+  };
+  const rib = Array.from({ length: n + 1 }, (_, i) => mid((0.04 + (0.74 * i) / n)).map(r1).join(",")).join(" L");
+  // Strap leaves have long parallel veins, not a herringbone.
+  const veins = [-0.22, 0.22]
+    .map((o) => Array.from({ length: 10 }, (_, i) => { const t = 0.12 + (0.55 * i) / 9; const [mx, my] = mid(t); return `${r1(mx)},${r1(my + o * width(t))}`; }).join(" L"))
+    .map((p) => `M${p}`)
+    .join(" ");
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <Inked d={blade(0, 0.79)} fill="#9db58c" />
+      <Inked d={blade(0.77, 1)} fill="#bccda9" width={0.8} />
+      <path d={`M${rib}`} stroke="#5e7a52" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+      <path d={veins} stroke="#5e7a52" strokeWidth="0.5" fill="none" opacity="0.55" />
+    </g>
+  );
+}
+
+/**
+ * Pink rock orchid: a pseudobulb cane — swollen at the base, ringed, tapering to a rounded tip — with arching strap
+ * leaves and a spray of flowers that bunch and shrink towards its end, finishing in closed buds.
+ */
+function Orchid({ seed, delay = -1 }: SprigProps) {
+  const behind = seed !== undefined;
+  // Flowers alternate either side of the spray, each on a short stalk from it: [stalk x, y, flower x, y, size, turn]
+  const flowers: [number, number, number, number, number, number][] = [
+    [150, 196, 166, 190, 1, 12],
+    [146, 178, 128, 173, 0.96, -16],
+    [139, 157, 156, 149, 0.9, 20],
+    [132, 140, 114, 136, 0.86, -10],
+    [124, 122, 139, 113, 0.78, 28],
+    [115, 107, 101, 103, 0.7, -24],
+  ];
+  return (
+    <svg viewBox="0 0 280 310" className="h-auto w-full" style={{ overflow: "visible" }}>
       <g className="flora-sway" style={sway(150, 302, delay)}>
-        <Inked d="M146,302 C146,276 147,254 149,232 L157,232 C157,254 156,276 155,302 Z" fill="#a7b36f" />
-        <path d="M147,282 L155,282 M148,258 L156,258" stroke={INK} strokeWidth="0.6" opacity="0.7" />
-        <BroadLeaf x={154} y={236} angle={-58} len={118} w={13} />
-        <BroadLeaf x={150} y={244} angle={206} len={104} w={12} />
-        <InkStem d="M152,232 C150,196 142,160 126,128 C118,112 112,100 104,90" w={1.6} color="#86a05e" />
-        <path d="M140,170 L156,176 M132,146 L116,150 M146,196 L162,200 M124,124 L140,118" stroke="#86a05e" strokeWidth="1.2" />
-        <OrchidFlower x={102} y={86} s={0.95} rot={-20} />
-        <OrchidFlower x={142} y={116} rot={10} />
-        <OrchidFlower x={112} y={150} rot={-14} />
-        <OrchidFlower x={160} y={176} s={0.95} rot={16} />
-        <OrchidFlower x={128} y={200} s={0.85} rot={-6} />
+        {/* Leaves from the top of the cane; the sprig behind keeps just one, so the two sprays don't tangle */}
+        <StrapLeaf x={153} y={238} angle={-62} len={126} w={17} bend={-9} />
+        {!behind && <StrapLeaf x={148} y={242} angle={198} len={112} w={16} bend={12} />}
+        {/* Pseudobulb */}
+        <Inked d="M144,303 C139,292 140,272 146.5,242 C148,235 149.5,232 151,232 C152.5,232 154,235 155.5,242 C162,272 163,292 158,303 Q151,307 144,303 Z" fill="#a7b36f" />
+        <path d="M143.5,287 Q151,290.5 158.5,287 M145,268 Q151,271 157.5,268 M146.8,251 Q151,253.4 155.4,251" stroke={INK} strokeWidth="0.6" fill="none" opacity="0.6" />
+        <path d="M145,296 C143,284 144.5,268 148.5,246" stroke="#cdd59a" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.7" />
+        {/* The spray, with each flower on a short stalk */}
+        <InkStem d="M151,234 C150,200 146,176 138,154 C130,132 118,110 96,80" w={1.6} color="#86a05e" />
+        <path d={flowers.map(([sx, sy, fx, fy]) => `M${sx},${sy} L${fx},${fy}`).join(" ")} stroke="#86a05e" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+        <OrchidBud x={104} y={92} rot={-62} s={0.95} />
+        <OrchidBud x={99} y={84} rot={10} s={0.8} />
+        <OrchidBud x={96} y={80} rot={-36} s={0.65} />
+        {flowers.map(([, , fx, fy, sz, rot], i) => <OrchidFlower key={i} x={fx} y={fy} s={sz} rot={rot} />)}
       </g>
+    </svg>
+  );
+}
+
+/** Where the orchid's two canes meet: a low mound of rhizome they both grow from. */
+function OrchidRoots() {
+  return (
+    <svg viewBox="0 0 280 310" className="h-auto w-full" style={{ overflow: "visible" }}>
+      <Inked d="M141,305 C143,300 159,300 161,305 C159,309 143,309 141,305 Z" fill="#94a061" />
     </svg>
   );
 }
@@ -387,4 +465,6 @@ const SPRIGS: Record<FloraKind, (p: SprigProps) => React.JSX.Element> = {
   hibiscus: Hibiscus,
 };
 const GROUND = new Set<FloraKind>(["hibiscus"]);
+// How far the sprig behind is turned anticlockwise from the main one. The orchid fans out wider so its spray clears.
+const BACK_TURN: Partial<Record<FloraKind, number>> = { orchid: -44 };
 const BASE_X: Record<FloraKind, number> = { wattle: 250, waratah: 140, gum: 260, orchid: 150, jacaranda: 230, hibiscus: 150 };
