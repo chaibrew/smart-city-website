@@ -11,6 +11,8 @@
   --ink-soft: #2b3254;
   --muted: #4f5677;
   --line: rgb(13 20 48 / 0.14);
+  --field: #f6f2ea;
+  --field-line: rgb(13 20 48 / 0.26);
   --accent: #b4521a;
   --s-scrim: #f6f2ea;
   --s-scrim-o: 78%;
@@ -61,6 +63,15 @@
   --s-balloon-o: 1;
   --s-tex-o: 0.28;
   --s-sunrise-o: 1;
+
+  /* Areas map: Canberra, NSW and Australia from above */
+  --m-sea: #c3d8ea;
+  --m-land: #e9e7cf;
+  --m-district: #d0d8ad;
+  --m-edge: #8fa467;
+  --m-border: #8d7f6b;
+  --m-wall: #fbf3e2;
+  --m-pin: #b4654a;
 }
 
 .dark {
@@ -71,6 +82,8 @@
   --ink-soft: #c3c8de;
   --muted: #8d95b5;
   --line: rgb(238 240 250 / 0.1);
+  --field: #192142; /* lighter than the card, so fields read as boxes to fill in */
+  --field-line: rgb(238 240 250 / 0.28);
   --accent: #ffb547;
   --s-scrim: #01030b;
   --s-scrim-o: 70%;
@@ -120,6 +133,14 @@
   --s-balloon-o: 0;
   --s-tex-o: 0;
   --s-sunrise-o: 0;
+
+  --m-sea: #070b20;
+  --m-land: #111a40;
+  --m-district: #1b2658;
+  --m-edge: #34427f;
+  --m-border: #66709d;
+  --m-wall: #46548f;
+  --m-pin: #ffe0ae;
 }
 
 @theme inline {
@@ -130,6 +151,8 @@
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
   --color-brand: var(--brand);
   --color-brand-2: var(--brand-2);
   --color-violet: var(--violet);

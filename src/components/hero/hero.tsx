@@ -185,7 +185,7 @@ export function Hero() {
             transition={{ delay: fast ? 0 : 0.55, duration: 0.8 }}
             className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl max-lg:mx-auto [text-shadow:0_1px_12px_var(--s-scrim)]"
           >
-            Local Canberra brokers who&apos;ve bought, invested and built a life here, just like you.
+            Local Canberra brokers who&apos;ve bought, invested and built a life here, just like you. <strong className="font-medium text-ink">Free for home loans, and no credit check to chat.</strong>
           </motion.p>
 
           <motion.div
@@ -195,8 +195,8 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center gap-3 max-lg:justify-center"
           >
             <Button asChild size="lg" variant="glow">
-              <Link href="/contact#enquire">
-                Start your enquiry <ArrowRight />
+              <Link href="/contact-us/#enquire">
+                Book a free chat <ArrowRight />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="bg-bg/90 backdrop-blur-md dark:bg-bg/40">
