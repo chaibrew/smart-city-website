@@ -31,7 +31,7 @@ const view = (centre: Pt, degrees: number) => {
   const [x, y] = project(centre);
   return { x, y, w: degrees * 100 };
 };
-export const views = [view([149.085, -35.2923], 0.368), view([149.88, -35.36], 3.1), view([135.6, -30.2], 48)];
+export const views = [view([149.1109, -35.2964], 0.39), view([149.88, -35.36], 3.1), view([135.6, -30.2], 48)];
 
 // How far the glow has travelled from the office (map units) at the end of each step: start, Canberra, NSW, Australia.
 export const reach = [0, 40, 250, 4600];
@@ -90,7 +90,7 @@ export const stateNames: { name: string; at: Pt }[] = [
 ];
 
 // dx and dy move the name away from its pin; "end" puts the name on the pin's left.
-export type Pin = { at: Pt; level: Level; dx: number; dy: number; end?: boolean };
+export type Pin = { at: Pt; level: Level; dx: number; dy: number; end?: boolean; wrap?: boolean };
 const pin = (lon: number, lat: number, level: Level, dx = 16, dy = 0, end = false): Pin => ({ at: project([lon, lat]), level, dx, dy, end });
 
 export const HOME_SUBURB = "wright-mortgage-brokers";
@@ -98,7 +98,7 @@ export const pins: Record<string, Pin> = {
   "gungahlin-2912-mortgage-broker": pin(149.133, -35.185, 0),
   "mortgage-brokers-belconnen": pin(149.066, -35.238, 0),
   "whitlam-act-mortgage-brokers": pin(149.045, -35.2825, 0, -16, 0, true),
-  "mortgage-brokers-denman-prospect": pin(149.0322, -35.3014, 0, -14, 0, true),
+  "mortgage-brokers-denman-prospect": { ...pin(149.0322, -35.3014, 0, -14, 0, true), wrap: true },
   "wright-mortgage-brokers": pin(149.0429, -35.3223, 0, -18, 4, true),
   "mortgage-broker-coombs-3": pin(149.0535, -35.3123, 0, 12, -20),
   "act-curtin-mortgage-broker": pin(149.081, -35.325, 0, 14, -4),

@@ -124,8 +124,9 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
                 <g clipPath="url(#areasSpread)">
                   {/* Only the outer half of these shows, which leaves one outline around all of Canberra */}
                   {districts.map((d) => <Outline key={d.key} d={d.d} />)}
-                  {districts.map((d) => <path key={d.key} d={d.d} fill={`var(--m-${d.key})`} stroke="var(--m-land)" strokeWidth="2" />)}
-                  <path d={lake} fill="var(--m-lake)" />
+                  {districts.map((d) => <path key={d.key} d={d.d} fill="var(--m-land)" />)}
+                  {districts.map((d) => <path key={d.key} d={d.d} fill="var(--glow)" fillOpacity="0.16" stroke="var(--glow)" strokeOpacity="0.35" strokeWidth="1.2" />)}
+                  <path d={lake} fill="var(--m-sea)" />
                 </g>
               </g>
 
@@ -152,7 +153,7 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
             </g>
 
             {places.map((p) => {
-              const { at, dx, dy, end, level } = pins[p.slug];
+              const { at, dx, dy, end, level, wrap } = pins[p.slug];
               const [x, y] = onScreen(at);
               const lit = place === p.slug;
               const on = view === level && (lit || reached(p.slug));
@@ -165,7 +166,9 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
                       {home && step === 0 && <circle r="16" fill="var(--glow)" className="opacity-50 motion-safe:animate-ping [animation-duration:2.2s]" />}
                       <circle r="30" fill="url(#areasLamp)" className={cn("transition-opacity", lit || (home && step === 0) ? "opacity-100" : "opacity-0")} />
                       {home ? <HomePin /> : <circle r={lit ? 8 : 6.5} fill={lit ? "var(--glow)" : "var(--m-pin)"} stroke="var(--m-wall)" strokeWidth="2.5" />}
-                      <text x={dx} y={dy + 6} textAnchor={dx === 0 ? "middle" : end ? "end" : "start"} className={cn(label, lit && "underline")}>{p.name}</text>
+                      <text x={dx} y={dy + 6} textAnchor={dx === 0 ? "middle" : end ? "end" : "start"} className={cn(label, lit && "underline")}>
+                        {wrap ? p.name.split(" ").map((word, i) => <tspan key={word} x={dx} dy={i ? "1em" : "-0.5em"}>{word}</tspan>) : p.name}
+                      </text>
                     </g>
                   </g>
                 </Link>
