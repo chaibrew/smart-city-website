@@ -2,59 +2,41 @@
 h1: Commercial Loans in Australia
 metaTitle: Commercial Property Loans
 metaDescription: Buying or refinancing commercial property? SmartCity Loan Advisory helps you compare finance options for business premises and investment properties.
-intro: Looking for a commercial loan in Australia? SmartCity Loan Advisory is a finance broker based in Wright, ACT. We help you compare lenders for commercial property purchases, refinancing and development, and explain the security, valuation and cash flow lenders look at. Call 1300 046 926. General information only.
+intro: Buying, refinancing or developing a commercial property? We compare lenders and explain what they'll want to know.
 related: /business-loans/ /property-investment-loans/ /asset-finance/
 ---
 
-## Commercial Lending Built for Property Investors
+## Commercial Property Loans for Owners and Investors
 
-SmartCity Loan Advisory helps property investors, developers and business owners compare commercial loans in Australia. We explain the security, valuation and cash flow lenders assess, so you can structure finance with clarity. Credit is subject to lender approval.
+We help business owners, investors and developers compare loans for offices, warehouses, shops and mixed-use buildings. Commercial lenders often lend a smaller share of the property's value than home lenders do, so you may need a larger deposit.
 
-**Our Lending Strategy Includes**
+## What Commercial Lenders Look At
 
-- Comparing multiple commercial loans in Australia to find options that fit
-- Structuring commercial loan solutions with future growth in mind
-- Explaining risks, costs and security before you commit
-- Ongoing support from an experienced commercial loan broker in Australia
+| What they check | Why |
+|---|---|
+| The property | Type, location and value |
+| The lease | Who the tenant is and how long they're staying |
+| Your cash flow | Whether you can afford the repayments |
+| Your experience | Trading history, or a track record if you're developing |
+| Security | What backs the loan, sometimes including a personal guarantee |
 
-## When Should You Consider a Commercial Loan?
+## Construction Loans in Canberra
 
-You might consider a commercial loan if you want to:
+With a construction loan, the money is paid in stages as the building goes up, so you pay interest on what's been used so far. Lenders assess your plans, builder and costs. We compare options for homes, commercial buildings and mixed-use projects.
 
-- Buy new commercial property to expand your business operations.
-- Renovate your existing workplace to boost efficiency, improve safety, or add extra space.
-- Purchase or upgrade equipment essential for your business.
-- Access extra capital to manage bills, invoices, or payroll smoothly.
+## Buying Through a Self-Managed Super Fund
 
-## Complete Commercial Loan Coverage
+Some super funds (SMSFs) can borrow to buy commercial property. The rules are strict and not every lender offers it. We can compare loans and work with your accountant, but we don't give advice on whether an SMSF or property in super suits you. Speak to your accountant or a licensed financial adviser first.
 
-At SmartCity Loan Advisory, we help you compare commercial loan options for the space you need, whether a warehouse, office, retail shop or mixed-use building. Our brokers compare major banks and specialist lenders on our panel.
+## Franchises and Growing Businesses
 
-## Developers and Builders
-
-At SmartCity Loan Advisory, we help developers and builders compare construction loan options to fund a project from the ground up, including office blocks, retail centres and mixed-use developments. Lenders assess your plans, builder and costs, and approval is at their discretion.
-
-## Construction loans in Canberra
-
-A construction loan usually draws down in stages as the build progresses, so you pay interest on what has been drawn rather than the full amount. We help you compare construction loan options for residential, commercial and mixed-use projects, and explain the progress payments and reporting each lender asks for. Lender conditions apply.
-
-## SMSF property lending
-
-Some self-managed super funds borrow to buy commercial property through a limited recourse borrowing arrangement. The rules are strict and not every lender offers it. We can compare SMSF loan options and work alongside your accountant and adviser. We do not give advice on whether an SMSF or property in super suits you, so speak to your accountant or a licensed financial adviser first.
-
-## Commercial Financing for Franchise Owners
-
-Franchise owners often need commercial finance to buy or lease new locations. At SmartCity Loan Advisory, we help compare commercial loan options for franchise operations and explain what lenders look for, including trading history and security.
-
-## Small and Medium Businesses
-
-If your small or medium business needs commercial space, SmartCity Loan Advisory can help you compare options to buy, lease or refinance a property. We explain the lender requirements, deposit and security involved. Approval is at the lender’s discretion.
+Opening another location or buying your premises? We explain the deposit, security and trading history lenders look for. For equipment or day-to-day cash, see [business loans](/business-loans/).
 
 ## FAQ
 
 ### What types of commercial properties can I finance with a commercial loan?
 
-Commonly financed properties include offices, warehouses, retail shops, mixed-use buildings and medical or professional premises. Lender appetite varies by property type and location.
+Commonly financed properties include offices, warehouses, retail shops, mixed-use buildings and medical or professional premises. What lenders will accept varies by property type and location.
 
 ### Can a startup business get a commercial loan?
 
@@ -74,4 +56,4 @@ Yes. We help developers and builders compare construction loan options that draw
 
 ### Why use a commercial loan broker in Canberra?
 
-A broker compares lenders for you and helps prepare the application. SmartCity Loan Advisory is based in Wright, ACT with access to major banks and specialist lenders on our panel. Call 1300 046 926. General information only; credit is subject to approval.
+A broker compares lenders for you and helps prepare the application. We work with major banks and specialist lenders. Call 1300 046 926.

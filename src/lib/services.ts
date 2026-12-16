@@ -22,13 +22,13 @@ export const services: Service[] = [
     icon: "House",
     forYouIf: [
       "You're buying your next home and want more than one bank's opinion",
-      "You want an offset, redraw or split loan set up properly from day one",
+      "You want a loan set up around how you save and spend",
       "You'd rather someone else chased the paperwork",
     ],
     howWeHelp: [
-      { title: "Compare", body: "We look across banks, credit unions and specialist lenders and explain the trade-offs in plain English." },
-      { title: "Structure", body: "Fixed, variable or split; offset or redraw. We set the loan up for how you actually live." },
-      { title: "Settle", body: "We manage the application, valuation and settlement so you can focus on the move." },
+      { title: "Compare", body: "We look across banks, credit unions and specialist lenders, and explain the differences." },
+      { title: "Set up", body: "We set up your rate, repayments and features to suit how you actually live." },
+      { title: "Settle", body: "We look after the paperwork through to settlement, the day the home becomes yours." },
     ],
   },
   {
@@ -45,7 +45,7 @@ export const services: Service[] = [
     ],
     howWeHelp: [
       { title: "Plan", body: "We work out a realistic budget, deposit target and timeline together." },
-      { title: "Check schemes", body: "We check eligibility for government deposit schemes and ACT Home Buyer Concession Scheme." },
+      { title: "Check schemes", body: "We check if you can use the 5% Deposit Scheme and the ACT stamp duty concession." },
       { title: "Pre-approval", body: "We help you apply for pre-approval, so you know your likely limit before you make an offer." },
     ],
   },
@@ -59,12 +59,12 @@ export const services: Service[] = [
     forYouIf: [
       "You haven't reviewed your loan in over a year",
       "Your fixed rate is ending soon",
-      "You want to release equity or roll debts into one repayment",
+      "You want to borrow against your home's value, or roll debts into one repayment",
     ],
     howWeHelp: [
       { title: "Review", body: "We compare your current loan with what's available today, including switching costs." },
       { title: "Negotiate", body: "Sometimes the best move is a better deal with your existing lender. We'll tell you if so." },
-      { title: "Switch", body: "If moving makes sense, we handle the discharge, new application and settlement." },
+      { title: "Switch", body: "If moving makes sense, we help close the old loan and set up the new one." },
     ],
   },
   {
@@ -81,7 +81,7 @@ export const services: Service[] = [
     ],
     howWeHelp: [
       { title: "Understand", body: "We look at your business the way a lender's credit team will." },
-      { title: "Match", body: "We go to lenders whose policies fit your documents, including low-doc options." },
+      { title: "Match", body: "We look for lenders that suit the documents you have." },
       { title: "Present", body: "We help you put together a complete application with the right supporting evidence." },
     ],
   },
@@ -94,12 +94,12 @@ export const services: Service[] = [
     icon: "TrendingUp",
     forYouIf: [
       "You're buying your first investment property",
-      "You want to use equity in your home to grow a portfolio",
-      "You want your loans set up for tax-time clarity",
+      "You want to use the value in your home to buy another property",
+      "You want your loans kept separate and easy to follow at tax time",
     ],
     howWeHelp: [
-      { title: "Equity", body: "We work out how much usable equity you have and how to access it." },
-      { title: "Structure", body: "Separate splits, interest-only or principal and interest, and avoiding cross-securing where possible." },
+      { title: "Equity", body: "We work out how much of your home's value you could put towards the next one." },
+      { title: "Structure", body: "We keep loans separate where possible, so one property isn't tied to another." },
       { title: "Plan ahead", body: "We think about your next purchase, not just this one." },
     ],
   },
@@ -113,11 +113,11 @@ export const services: Service[] = [
     forYouIf: [
       "You have a steady income but a smaller deposit",
       "Family is willing to help as guarantor",
-      "You want to compare paying LMI with waiting to save more",
+      "You want to compare buying now with waiting to save more",
     ],
     howWeHelp: [
       { title: "Options", body: "We compare 5% deposit loans, guarantor loans and government schemes side by side." },
-      { title: "LMI", body: "We show the real cost of LMI, and when it might be worth it." },
+      { title: "LMI", body: "We show the real cost of lenders mortgage insurance, and when it might be worth it." },
       { title: "Approval", body: "Low-deposit loans are assessed closely. We prepare your application carefully." },
     ],
   },
@@ -130,13 +130,13 @@ export const services: Service[] = [
     icon: "Landmark",
     forYouIf: [
       "You're a first home buyer, or haven't owned property in the last 10 years",
-      "You're a single parent or guardian looking at the Family Home Guarantee",
-      "You want to avoid LMI on a small deposit",
+      "You're a single parent or guardian, who may need only a 2% deposit",
+      "You want to avoid lenders mortgage insurance on a small deposit",
     ],
     howWeHelp: [
       { title: "Eligibility", body: "We check your eligibility and the current price cap for your area." },
-      { title: "Participating lenders", body: "Only some lenders take part. We explain which ones and how their policies differ." },
-      { title: "Reserve and apply", body: "We help you reserve a place and complete the application properly." },
+      { title: "Participating lenders", body: "Only some lenders take part. We explain which ones and how they differ." },
+      { title: "Apply", body: "We help you put together a complete application." },
     ],
   },
   {
@@ -152,7 +152,7 @@ export const services: Service[] = [
       "You want to know how each lender treats shift work",
     ],
     howWeHelp: [
-      { title: "Lender policies", body: "We compare how lenders on our panel treat healthcare workers, including any LMI concessions you may be eligible for." },
+      { title: "Compare", body: "We show you how each lender treats healthcare workers, including any discounts you may be eligible for." },
       { title: "Shift income", body: "We present overtime and allowances the way lenders accept them." },
       { title: "Fits your roster", body: "Calls and meetings when your shifts allow, including evenings." },
     ],
@@ -166,12 +166,12 @@ export const services: Service[] = [
     icon: "HeartPulse",
     forYouIf: [
       "You're a nurse or healthcare worker with a smaller deposit",
-      "You want to know whether an LMI concession may apply to you",
-      "You'd like to compare lender policies with the 5% Deposit Scheme",
+      "You want to know if you could pay less lenders mortgage insurance",
+      "You'd like to compare lenders' offers with the 5% Deposit Scheme",
     ],
     howWeHelp: [
       { title: "Deposit", body: "We work out what deposit you may need, including purchase costs." },
-      { title: "LMI", body: "We check current lender policies for concessions. Eligibility conditions apply." },
+      { title: "Discounts", body: "We check which lenders offer concessions now. Eligibility conditions apply." },
       { title: "Compare", body: "We show you the total cost of each option, not just the headline rate." },
     ],
   },
@@ -188,9 +188,9 @@ export const services: Service[] = [
       "You want to avoid moving twice",
     ],
     howWeHelp: [
-      { title: "Peak debt", body: "We work out the peak debt and repayments during the bridging period." },
-      { title: "Exit plan", body: "We plan the sale timing and what happens if it takes longer." },
-      { title: "Lender fit", body: "Bridging policies vary widely. We find the right one for your situation." },
+      { title: "The numbers", body: "We work out the most you'd owe, and the repayments, while you have both homes." },
+      { title: "The plan", body: "We plan the sale timing and what happens if it takes longer." },
+      { title: "Lender fit", body: "Bridging rules vary widely. We look for a lender that suits your situation." },
     ],
   },
   {
@@ -206,9 +206,9 @@ export const services: Service[] = [
       "You want to see how the options fit together before you decide",
     ],
     howWeHelp: [
-      { title: "Explain", body: "How owner-occupier and investment loans differ, in plain English." },
-      { title: "Compare", body: "Rates, fees and features from major banks and specialist lenders on our panel." },
-      { title: "Structure", body: "Fixed, variable or split, and how your loans are secured across properties." },
+      { title: "Explain", body: "How loans for your own home and for investing differ." },
+      { title: "Compare", body: "Rates, fees and features across our lenders." },
+      { title: "Structure", body: "What to fix, what to leave flexible, and how your properties back each loan." },
     ],
   },
   {
@@ -225,7 +225,7 @@ export const services: Service[] = [
     ],
     howWeHelp: [
       { title: "Compare", body: "Fixed and variable, secured and unsecured, with total cost shown." },
-      { title: "Alternatives", body: "We'll tell you if a top-up or redraw would be cheaper." },
+      { title: "Alternatives", body: "We'll tell you if topping up your home loan would be cheaper." },
       { title: "Application", body: "We help you prepare the paperwork. Approval and timing depend on the lender." },
     ],
   },
@@ -238,13 +238,13 @@ export const services: Service[] = [
     icon: "Store",
     forYouIf: [
       "You're buying a business or expanding",
-      "You need working capital or an overdraft",
-      "You want invoice or cash flow finance",
+      "You need money for day-to-day costs",
+      "You want help with gaps between invoices",
     ],
     howWeHelp: [
       { title: "Understand", body: "We learn how your business earns, spends and grows." },
       { title: "Match", body: "Banks and specialist business lenders, compared." },
-      { title: "Present", body: "A strong credit submission that tells your business's story clearly." },
+      { title: "Present", body: "We prepare an application that tells your business's story clearly." },
     ],
   },
   {
@@ -257,10 +257,10 @@ export const services: Service[] = [
     forYouIf: [
       "You're buying an office, warehouse, shop or mixed-use property",
       "You want your business to own its premises",
-      "You're considering property in your SMSF",
+      "You're considering property in your self-managed super fund",
     ],
     howWeHelp: [
-      { title: "Assess", body: "We review lease, valuation and serviceability the way lenders will." },
+      { title: "Assess", body: "We look at the lease, the value and your cash flow the way lenders will." },
       { title: "Compare", body: "Major banks and specialist commercial lenders side by side." },
       { title: "Coordinate", body: "We work with your accountant and solicitor to settle on time." },
     ],
@@ -275,7 +275,7 @@ export const services: Service[] = [
     forYouIf: [
       "You're buying a car for the family",
       "You need vehicles or equipment for your business",
-      "You want to compare chattel mortgage, lease and hire purchase",
+      "You want to compare the ways to pay for it",
     ],
     howWeHelp: [
       { title: "Compare", body: "Rates, balloon payments and terms across lenders." },
@@ -296,7 +296,7 @@ export const services: Service[] = [
       "You want to understand the types of cover available",
     ],
     howWeHelp: [
-      { title: "Explain", body: "Life, TPD, trauma and income protection cover, explained in plain English." },
+      { title: "Explain", body: "What life, disability (TPD), trauma and income protection cover each do." },
       { title: "Consider", body: "What to think about when choosing a level of cover." },
       { title: "Read the PDS", body: "We point you to the Product Disclosure Statement for any product you consider." },
     ],

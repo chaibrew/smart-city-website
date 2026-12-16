@@ -2,55 +2,33 @@
 h1: Australian Government 5% Deposit Scheme in Canberra
 metaTitle: Australian Government 5% Deposit Scheme | SmartCity
 metaDescription: Explore the Australian Government 5% Deposit Scheme for eligible home buyers. Check deposit, property and lender requirements with SmartCity Loan Advisory.
-intro: The Australian Government 5% Deposit Scheme may let eligible buyers purchase a home in Canberra with a deposit as low as 5%, without paying lenders mortgage insurance. SmartCity Loan Advisory, a mortgage broker in Wright, ACT, checks your eligibility and compares participating lenders. Call 1300 046 926.
+intro: Eligible buyers can purchase a home with a 5% deposit and pay no lenders mortgage insurance. We check if you qualify and compare the lenders that take part.
 related: /services/first-home-buyers/ /low-deposit-home-loans/ /low-deposit-home-loans-for-nurses/
 ---
 
-## Buying in Canberra with the Australian Government 5% Deposit Scheme
+## How the Australian Government 5% Deposit Scheme Works
 
-The Australian Government 5% Deposit Scheme (previously called the Home Guarantee Scheme) helps eligible buyers purchase with a smaller deposit. It requires a minimum 5% deposit for eligible first home buyers and returning buyers, or 2% for eligible single parents and single legal guardians. SmartCity Loan Advisory helps you check eligibility, understand the property price caps and apply through a participating lender.
+The scheme used to be called the Home Guarantee Scheme. The government guarantees part of your loan to the lender, so you don't pay lenders mortgage insurance (LMI), which is usually charged when your deposit is under 20%. The guarantee protects the lender, not you. You're still responsible for the full loan and repayments.
 
-## How the Australian Government 5% Deposit Scheme works
+| | First home and returning buyers | Single parents and guardians |
+|---|---|---|
+| Minimum deposit | 5% | 2% |
+| LMI | None | None |
+| Who it's for | You're buying your first home, or haven't owned a home or land in Australia in the past 10 years | You're a single parent or single legal guardian with a dependent |
 
-Eligible buyers can purchase an owner-occupied home with a smaller deposit and without paying lenders mortgage insurance (LMI). The Australian Government guarantees part of the loan to the participating lender, not the borrower. You remain responsible for the full loan and repayments.
+## 5% Deposit Scheme Eligibility
 
-## First-home and returning buyers
+- You must be an Australian citizen or permanent resident.
+- You must live in the home.
+- The price must be under the cap for the area.
+- Your loan must be with a lender that takes part in the scheme.
+- There are no income limits or waitlists, but the lender still checks you can afford the repayments.
 
-The Australian Government 5% Deposit Scheme is open to eligible first-home buyers and eligible buyers who have not owned a home or land in Australia in the past 10 years. There are no scheme income caps or waitlists. Property price caps and participating lender requirements apply.
+Rules can change. [Check the official scheme rules](https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme) before you choose a property.
 
-SmartCity Loan Advisory can help you check the criteria and compare participating lenders. [Read the official scheme rules](https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme).
+## What to Weigh Up
 
-## Buy Smarter with No LMI Home Loans
-
-Lenders Mortgage Insurance (LMI) is usually charged when your deposit is under 20%, and the cost depends on the loan size and lender. Under the Australian Government 5% Deposit Scheme, eligible loans do not require LMI. SmartCity Loan Advisory compares participating lenders and explains the costs involved, so you can see whether no LMI home loans suit your situation.
-
-## Australian Government 5% Deposit Scheme eligibility
-
-These are the eligibility criteria for the home guarantee scheme in Canberra:
-
-- Must be an Australian citizen or permanent resident to qualify.
-- The scheme supports eligible first-home buyers, buyers who have not owned a home or land in Australia in the past 10 years, and eligible single parents or single legal guardians.
-- Property price caps apply based on location within Canberra.
-- Minimum deposit: 5% for eligible first-home and returning buyers, or 2% for eligible single parents or single legal guardians.
-- There are no scheme income caps or waitlists. Participating lenders still assess your eligibility and ability to repay.
-
-## The 2% pathway for eligible single parents and guardians
-
-Eligible single parents and single legal guardians with a dependent can apply under the Australian Government 5% Deposit Scheme with a minimum 2% deposit and no LMI. You still need to budget for purchase costs and meet Scheme and participating lender requirements.
-
-[Check the current Scheme rules](https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme) before choosing a property or applying with a participating lender.
-
-## Is a no-deposit loan available under the Scheme?
-
-The Australian Government 5% Deposit Scheme does not offer zero-deposit loans. Outside the Scheme, a family guarantor arrangement may be an option with some lenders. The guarantor takes on financial risk, and lender criteria and purchase costs still apply.
-
-## How we help with the Scheme
-
-- Clear eligibility assessments with no guesswork
-- Step-by-step guidance from pre-approval to settlement
-- Ongoing support as your financial needs evolve
-
-Whether you are exploring the first home buyer guarantee scheme or comparing no LMI home loans, we explain the options in plain language and show how repayments may look before you commit.
+A small deposit means a bigger loan, so repayments and total interest are higher. You'll also need to budget for purchase costs such as legal fees. We show you how the repayments may look before you commit.
 
 ## FAQ
 
@@ -76,4 +54,4 @@ No. The Scheme does not offer zero-deposit loans. Outside the Scheme, a family g
 
 ### How can SmartCity Loan Advisory help with home guarantee scheme loans in Canberra?
 
-We check your eligibility, explain the deposit and property price cap requirements, and compare participating lenders from major banks and specialist lenders on our panel. Our team is based in Wright, ACT and you can call 1300 046 926 for a no-obligation chat. This is general information, not personal financial advice.
+We check your eligibility, explain the deposit and property price cap requirements, and compare the lenders that take part. Our team is based in Wright, ACT and you can call 1300 046 926 for a no-obligation chat.

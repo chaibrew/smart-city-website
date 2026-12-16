@@ -13,7 +13,6 @@ export type Location = {
   metaTitle: string;
   metaDescription: string;
   timing?: boolean; // extra "How long does approval take?" section
-  why?: boolean; // extra "Why SmartCity?" section
   faqs?: { q: string; a: string }[];
 };
 
@@ -43,7 +42,7 @@ export const locations: Location[] = [
     metaDescription: "Planning a house and land package or refinance in Whitlam? Compare home loans with SmartCity Loan Advisory, your Molonglo Valley mortgage broker.",
   },
   {
-    slug: "mortgage-broker-2611-weston", name: "Weston", state: "ACT", district: "woden", why: true,
+    slug: "mortgage-broker-2611-weston", name: "Weston", state: "ACT", district: "woden",
     local: "Weston is part of the Weston Creek district of Canberra, alongside suburbs such as Duffy, Holder, Rivett and Stirling. If you are buying, upgrading or refinancing in Weston Creek, we compare lenders and explain how each loan could suit your plans.",
     metaTitle: "Mortgage Broker Weston ACT",
     metaDescription: "Mortgage broker for Weston and Weston Creek. SmartCity Loan Advisory helps you compare first home, upgrade and refinance loans. Based in nearby Wright.",
@@ -57,19 +56,19 @@ export const locations: Location[] = [
   },
   {
     slug: "act-curtin-mortgage-broker", name: "Curtin", state: "ACT", district: "woden",
-    local: "Curtin is an established suburb in the Woden Valley district of Canberra. If you are buying an established home, renovating or upgrading, we compare loan options including refinancing and equity access, subject to lender policy.",
+    local: "Curtin is an established suburb in the Woden Valley district of Canberra. If you are buying an established home, renovating or upgrading, we compare your options, including refinancing or borrowing against your home's value.",
     metaTitle: "Mortgage Broker Curtin ACT",
     metaDescription: "Buying, renovating or refinancing in Curtin? SmartCity Loan Advisory compares home loan options and explains the costs. Based in nearby Wright, ACT.",
   },
   {
     slug: "2605-garran-mortgage-broker", name: "Garran", state: "ACT", district: "woden",
-    local: "Garran is an established suburb in the Woden Valley district of Canberra. Buyers here often upgrade, renovate or refinance, so we compare options that suit your equity, repayments and plans.",
+    local: "Garran is an established suburb in the Woden Valley district of Canberra. Buyers here often upgrade, renovate or refinance, so we compare options that suit your repayments and plans.",
     metaTitle: "Mortgage Broker Garran ACT",
     metaDescription: "Upgrading, renovating or refinancing in Garran? Compare home loans with SmartCity Loan Advisory and understand your equity, repayments and options.",
   },
   {
     slug: "mortgage-broker-act-phillip", name: "Phillip", state: "ACT", district: "woden",
-    local: "Phillip sits in the Woden Valley district next to the Woden Town Centre, with a mix of apartments and townhouses. If you are buying an apartment, lenders may apply extra checks to the building and loan-to-value ratio, and we explain these before you apply.",
+    local: "Phillip sits in the Woden Valley district next to the Woden Town Centre, with a mix of apartments and townhouses. If you are buying an apartment, lenders may check the building more closely or ask for a bigger deposit. We explain this before you apply.",
     metaTitle: "Mortgage Broker Phillip ACT",
     metaDescription: "Buying an apartment or townhouse in Phillip? SmartCity Loan Advisory explains the extra lender checks and compares home loan options for you.",
   },
@@ -80,7 +79,7 @@ export const locations: Location[] = [
     metaDescription: "Mortgage broker for Woden Valley, including Curtin, Garran, Phillip and Hughes. Compare home, investment and refinance loans with SmartCity.",
   },
   {
-    slug: "mortgage-brokers-belconnen", name: "Belconnen", state: "ACT", district: "canberra", why: true,
+    slug: "mortgage-brokers-belconnen", name: "Belconnen", state: "ACT", district: "canberra",
     local: "Belconnen is a large district in Canberra’s north-west, centred on the Belconnen Town Centre and Lake Ginninderra. It has a mix of established houses, townhouses and apartments, so we compare loans for each property type and explain the costs involved.",
     metaTitle: "Mortgage Broker Belconnen ACT",
     metaDescription: "Buying a house, townhouse or apartment in Belconnen? SmartCity Loan Advisory compares home loans for each property type and explains the costs.",
@@ -93,7 +92,7 @@ export const locations: Location[] = [
   },
   {
     slug: "mortgage-broker-tuggeranong", name: "Tuggeranong", state: "ACT", district: "canberra",
-    local: "Tuggeranong is a district in Canberra’s south, with suburbs such as Kambah, Wanniassa and Gordon, and Lake Tuggeranong at its centre. Buyers here often compare established family homes with newer townhouses, so we look at your deposit, the property type and the lender policy that applies before you start inspecting.",
+    local: "Tuggeranong is a district in Canberra’s south, with suburbs such as Kambah, Wanniassa and Gordon, and Lake Tuggeranong at its centre. Buyers here often compare established family homes with newer townhouses, so we look at your deposit and the type of home before you start inspecting.",
     metaTitle: "Mortgage Broker Tuggeranong ACT",
     metaDescription: "Mortgage broker for Tuggeranong, including Kambah, Wanniassa and Gordon. Compare home loans and refinance options with SmartCity Loan Advisory.",
   },
@@ -123,25 +122,25 @@ export const locations: Location[] = [
   },
   {
     slug: "mortgage-brokers-nsw-cooma", name: "Cooma", state: "NSW", district: "nsw",
-    local: "Cooma is a regional town in the Snowy Monaro region of NSW. Lenders can treat regional and rural properties differently, so we compare options and explain valuation, deposit and security requirements.",
+    local: "Cooma is a regional town in the Snowy Monaro region of NSW. Lenders can treat regional and rural properties differently, so we explain how that affects the valuation and the deposit you need.",
     metaTitle: "Mortgage Broker Cooma NSW",
     metaDescription: "Home loan support for Cooma buyers and homeowners. SmartCity Loan Advisory helps you compare purchase and refinance options and prepare your application.",
   },
   {
     slug: "wollongong-mortgage-brokers", name: "Wollongong", state: "NSW", district: "nsw",
-    local: "We are based in Wright, ACT and help clients across Australia, including Wollongong in NSW. NSW duty and concession rules differ from the ACT, so we explain what applies to your purchase and compare lenders.",
+    local: "NSW duty and concession rules differ from the ACT, so we explain what applies to your purchase and compare lenders.",
     metaTitle: "Mortgage Broker Wollongong NSW",
     metaDescription: "Buying or refinancing in Wollongong? SmartCity Loan Advisory compares home loan options by phone and video, and explains the NSW rules that apply.",
   },
   {
-    slug: "mortgage-alice-springs", name: "Alice Springs", state: "NT", district: "further", why: true,
-    local: "We are based in Wright, ACT and help clients across Australia, including Alice Springs in the Northern Territory. Stamp duty, concessions and grants differ by state and territory, so we explain what applies to your purchase and compare lenders.",
+    slug: "mortgage-alice-springs", name: "Alice Springs", state: "NT", district: "further",
+    local: "Stamp duty, concessions and grants differ by state and territory, so we explain what applies to your purchase and compare lenders.",
     metaTitle: "Mortgage Broker Alice Springs NT",
     metaDescription: "Buying or refinancing in Alice Springs? SmartCity Loan Advisory compares home loan options by phone and video, and explains the NT rules that apply.",
   },
   {
     slug: "mortgage-broker-cairns-qld", name: "Cairns", state: "QLD", district: "further",
-    local: "We are based in Wright, ACT and help clients across Australia, including Cairns in Queensland. Stamp duty, concessions and grants differ by state, so we explain what applies to your purchase and compare lenders.",
+    local: "Stamp duty, concessions and grants differ by state, so we explain what applies to your purchase and compare lenders.",
     metaTitle: "Mortgage Broker Cairns QLD",
     metaDescription: "Buying or refinancing in Cairns? SmartCity Loan Advisory compares home loan options by phone and video, and explains the Queensland rules that apply.",
   },

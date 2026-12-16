@@ -11,6 +11,7 @@ import { getServiceByPath, type Service } from "@/lib/services";
 import { site } from "@/lib/site";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 const kind = { home: "Home loans", business: "Finance", protect: "Protection" } as const;
@@ -85,15 +86,18 @@ export function ServicePage({ service: s }: { service: Service }) {
           </section>
         )}
 
-        <div className="space-y-4 rounded-2xl border border-line p-6 text-sm leading-relaxed text-muted">
+        <div className="flex gap-5 rounded-2xl border border-line p-6 text-sm leading-relaxed text-muted max-sm:flex-col">
+          <Image src="/images/prasanth-bhaskar.jpg" alt="" width={1180} height={1475} sizes="80px" className="size-20 shrink-0 rounded-full object-cover object-[50%_22%]" />
+          <div className="space-y-3">
           <p>
-            Reviewed by <Link className="text-ink underline underline-offset-4" href="/about-us/">Prasanth Bhaskar</Link>, Director and Mortgage Broker. FBAA accredited, Diploma of Finance and Mortgage Broking Management, MBA (UTS). {site.compliance.credit}
+            Reviewed by <Link className="text-ink underline underline-offset-4" href="/about-us/">Prasanth Bhaskar</Link>, Director and Mortgage Broker, MBA (UTS), FBAA accredited. {site.compliance.credit}
           </p>
           {s.category === "protect" ? (
             <p>{site.compliance.insurance} {site.compliance.generalAdvice}</p>
           ) : (
             <p>This page is general information only. It does not consider your objectives, financial situation or needs. Credit is subject to the lender&apos;s assessment and approval, and fees, charges and conditions apply.</p>
           )}
+          </div>
         </div>
 
         {related.length > 0 && (

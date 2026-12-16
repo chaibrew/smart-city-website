@@ -45,14 +45,14 @@ function Block({ b }: { b: string }) {
     const [head, ...rest] = rows;
     return (
       <div className="overflow-x-auto rounded-2xl border border-line">
-        <table className="w-full min-w-[30rem] text-left text-base">
+        <table className={`w-full text-left text-base ${head.length > 2 ? "max-sm:text-sm sm:min-w-[34rem]" : ""}`}>
           <thead className="bg-ink/5 text-ink">
-            <tr>{head.map((c, i) => <th key={i} scope="col" className="px-4 py-3 font-medium">{c}</th>)}</tr>
+            <tr>{head.map((c, i) => (c ? <th key={i} scope="col" className="px-3 py-3 sm:px-4 font-medium">{c}</th> : <td key={i} />))}</tr>
           </thead>
           <tbody>
             {rest.map((r, i) => (
               <tr key={i} className="border-t border-line align-top">
-                {r.map((c, j) => (j === 0 ? <th key={j} scope="row" className="px-4 py-3 font-medium text-ink">{c}</th> : <td key={j} className="px-4 py-3">{c}</td>))}
+                {r.map((c, j) => (j === 0 ? <th key={j} scope="row" className="px-3 py-3 sm:px-4 font-medium text-ink"><Inline text={c} /></th> : <td key={j} className="px-3 py-3 sm:px-4"><Inline text={c} /></td>))}
               </tr>
             ))}
           </tbody>
@@ -89,7 +89,7 @@ export function MarkdownRows({ text }: { text: string }) {
         return (
           <section key={title} className="grid gap-5 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12">
             <h2 className="text-balance font-display text-3xl leading-tight text-ink sm:text-4xl lg:col-span-5">{title}</h2>
-            <div className="lg:col-span-7"><Markdown text={p.slice(i)} /></div>
+            <div className="min-w-0 lg:col-span-7"><Markdown text={p.slice(i)} /></div>
           </section>
         );
       })}

@@ -2,72 +2,39 @@
 h1: Car, Truck and Asset Finance in Australia
 metaTitle: Asset Finance Broker
 metaDescription: Need finance for a car, truck or business equipment? SmartCity Loan Advisory helps you compare asset finance options, repayments and lender requirements.
-intro: Need finance for a work vehicle, equipment or machinery? SmartCity Loan Advisory is a finance broker in Wright, ACT with access to major banks and specialist lenders on our panel. We compare asset finance options, explain how repayments, balloon payments and security work, and help you choose a structure that suits your cash flow. Call 1300 046 926. Credit is subject to lender approval.
+intro: Need a car, truck or equipment? We compare finance options and explain the repayments, so you can choose what suits your budget.
 related: /business-loans/ /commercial-loans/ /personal-loans/
 ---
 
-## How asset finance works
-
-Asset finance lets a business buy vehicles, plant and machinery by spreading the cost over time instead of paying a large sum upfront. The right structure depends on the asset, how you will use it and your tax position, so speak with your accountant too. We explain the options, such as chattel mortgage, finance lease and hire purchase, and compare lenders so you know the costs before you commit. General information only.
-
 ## What Can You Finance?
 
-Under asset finance in Australia, we help you compare ways to acquire or upgrade vehicles and machinery. Terms and rates vary by lender. Our team explains the options so you can choose a loan that fits your budget.
+- **Cars:** new or used, from a dealer or a private seller
+- **Trucks, utes and vans:** for trades, deliveries and services
+- **Machinery:** excavators, bobcats, forklifts and farm equipment
+- **Technology:** computers, payment systems and medical equipment
+- **Tools:** power tools, trailers and mobile setups
 
-### Cars
+## Ways to Finance a Vehicle or Equipment
 
-New and used, from dealers or private sellers
+| Option | Who owns it |
+|---|---|
+| Chattel mortgage | You do, from the start. The lender holds it as security. |
+| Finance lease | The lender, while you pay to use it. |
+| Hire purchase | The lender, until you've made the last payment. |
 
-### Trucks
+Tax treatment differs, so check with your accountant. Our guide compares a [chattel mortgage with a car loan](/chattel-mortgage-vs-car-loan/).
 
-For logistics, trades, and construction
+## Balloon Payments
 
-### Utes and Vans
+Some loans leave a lump sum to pay at the end, called a balloon payment. It makes the regular repayments smaller, but you'll need a plan to pay or refinance it. We show you the cost with and without one.
 
-Ideal for tradies and service businesses
+## What Lenders Look At
 
-### Machinery
+- For a personal car loan: your income and the value of the car
+- For a business: your cash flow and how you'll use the vehicle or equipment
+- For farming: seasonal income and experience
 
-Excavators, bobcats, forklifts
-
-### Technology
-
-Computers, POS systems, medical equipment
-
-### Tools and Equipment
-
-Power tools, trailers, mobile setups
-
-## Loan Type Considerations
-
-While lender requirements vary, the following main elements come up in most applications.
-
-- Car loan eligibility is based on income stability and vehicle value.
-- Agricultural finance considers seasonal cash flow and farming experience.
-- Asset finance in Australia for businesses considers cash flow and how the asset will be used.
-
-SmartCity Loan Advisory assesses your situation and compares lenders whose requirements may match your profile, so you can decide with confidence.
-
-## Car Loan Solutions
-
-If you are looking for a car loan, SmartCity Loan Advisory compares options from major banks and specialist lenders on our panel and explains each feature in clear terms. We can compare finance for:
-
-- New and used cars
-- Private sales and dealership purchases
-- Flexible repayment arrangements
-- Fixed or variable rate options
-
-## Agricultural Finance
-
-Agriculture is an important Australian industry. At SmartCity Loan Advisory, we help primary producers compare agricultural finance options for equipment and machinery. Rates, terms and eligibility vary by lender, and credit is subject to approval.
-
-## Companies with Growing Fleets
-
-Running a business with vehicle or equipment needs? SmartCity Loan Advisory works with small-to-medium enterprises to compare fleet finance, machinery loans and technology asset finance. We explain how repayments affect your cash flow before you commit.
-
-## Sole Traders & Small Business Owners
-
-Sole traders, contractors, and small business owners know that having the right tools and vehicles is key to running a successful operation. Whether you are a tradie needing a tough ute to haul gear around town, a landscaper investing in ride-on mowers and trailers, or a freelancer upgrading your laptop and camera gear, the right asset finance can help. From electricians needing vans to carry tools safely, to caterers requiring refrigerated vehicles to keep food fresh, we guide you through flexible loan choices. Choose from low-doc, full-doc, or ABN-only options, suiting your documentation availability.
+Sole traders and ABN holders may have options with fewer documents. We explain which ones.
 
 ## FAQ
 
@@ -93,4 +60,4 @@ Businesses may be able to claim deductions such as interest and depreciation dep
 
 ### Why use an asset finance broker in Canberra?
 
-A broker compares lenders and structures for you. SmartCity Loan Advisory is based in Wright, ACT with access to major banks and specialist lenders on our panel. Call 1300 046 926. General information only; credit is subject to approval.
+A broker compares lenders and structures for you. We work with major banks and specialist lenders. Call 1300 046 926.

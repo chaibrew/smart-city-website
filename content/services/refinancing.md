@@ -2,66 +2,37 @@
 h1: Refinance Home Loans in Canberra
 metaTitle: Refinance Home Loans Canberra
 metaDescription: Review your home loan with a Canberra mortgage broker. Compare rates, fees and features, and assess whether refinancing suits your goals.
-intro: Thinking about switching your home loan? SmartCity Loan Advisory is a mortgage broker in Wright, ACT. We review your current loan, compare options from major banks and specialist lenders on our panel and explain the switching costs so you can see whether refinancing is worth it. Call 1300 046 926 for a free home loan review.
+intro: Wondering if you could be on a better loan? We compare yours with what's available, add up the switching costs, and tell you if it's worth moving.
 related: /home-loans/ /self-employed-home-loans/ /property-investment-loans/
 ---
 
 ## Refinance Home Loan Broker in Canberra
 
-Refinancing means replacing your existing home loan with a new one, either with your current lender or a different one. People refinance to get a lower rate, change loan features, consolidate debts or access equity. It is not always cheaper: exit fees, application fees, valuation costs and possible lenders mortgage insurance all need to be weighed against the savings. As a refinance broker in Canberra, we run those numbers with you first. General information only.
+Refinancing means replacing your home loan with a new one, either with your current lender or a different one. It isn't always cheaper. As a refinance broker in Canberra, we run the numbers with you first.
 
-## Comparing Refinance Home Loan Options in Canberra
+## Is It Worth Switching?
 
-Finding the right refinance option means looking past the headline rate. We compare interest rates, ongoing fees, offset and redraw features and the lender’s policies against your current loan. Savings depend on your loan balance, rate difference and how long you stay with the new loan, so we show you the likely numbers and the costs, rather than promising a result.
+| You could gain | You might pay |
+|---|---|
+| A lower interest rate and smaller repayments | A fee to close your current loan (a discharge or exit fee) |
+| Features such as an offset account or redraw | Application and valuation fees with the new lender |
+| Money for renovations or investing, borrowed against the value you've built up (your equity) | Lenders mortgage insurance, if you own less than 20% of the home |
+| One repayment instead of several debts | More interest overall, if you stretch short-term debts over a longer time |
 
-## Why Use a Refinance Broker in Canberra?
+Your savings depend on your balance, the difference in rates and how long you keep the new loan. We show you the likely figures after costs, rather than promising a result.
 
-A refinance broker can compare lenders and explain costs before you commit. With SmartCity Loan Advisory you get:
+## How Refinancing Works
 
-- Access to major banks and specialist lenders on our panel and clear comparisons of refinance options
-- Explanations of switching costs and likely savings
-- Strategies built around your goals, such as lower repayments or debt consolidation
-- Help with the application
-- Support after settlement if you want to review again
+- **Review:** we look at your current loan and what you want to change.
+- **Compare:** we show you other options, including a better deal with your current lender.
+- **Apply:** we help with the forms and documents. The lender values your home.
+- **Switch:** the new loan pays out the old one, and your new repayments start.
 
-Our aim is to make refinancing clear so you can decide whether it improves your position.
+It commonly takes from a few days to several weeks, depending on the lender, the valuation and how quickly documents come in.
 
-## Possible Benefits of Switching Home Loans
+## Refinancing Through a Self-Managed Super Fund
 
-Refinancing your home loan in Canberra may help in these ways, depending on your situation and the new lender:
-
-- Loan features that suit you better, such as offset or redraw.
-- A loan with different fees. Fees vary, so compare the full cost.
-- Access to equity for renovations or investment, if the lender agrees.
-- The option to repay faster if the new loan allows extra repayments.
-- A lower interest rate, which may reduce repayments.
-
-## Refinancing Costs to Check Before You Switch
-
-Before switching, check the full cost: discharge or exit fees on your current loan, application and valuation fees with the new lender, and lenders mortgage insurance if your equity is below 20%. Some lenders run promotions at different times, but offers change and have conditions, so we confirm what is available and whether it outweighs the costs. We help you compare the real, after-cost position.
-
-## How Long Does Refinancing Take in Canberra?
-
-Refinancing a home loan in Canberra commonly takes from a few days to several weeks. The time depends on the lender, the property valuation and how quickly documents are provided. We help you prepare so the process runs as smoothly as possible.
-
-## Steps to Successfully Refinance Your Home Loan
-
-Our refinance brokers help you compare options and apply. Follow these steps to refinance your home loan in Canberra:
-
-- Assess your current loan
-- Determine your refinancing goal
-- Check your credit score
-- Compare lenders and loan offers
-- Calculate refinancing costs
-- Apply for pre-approval
-- Finalise the new loan agreement
-- Set up your repayments
-
-Talk to our refinance brokers in Canberra to see whether switching makes sense for you.
-
-## SMSF Loans and Refinancing
-
-If your investment property is held in a self-managed super fund, refinancing has extra rules and lender requirements. We can discuss options, but you should also get advice from your accountant or SMSF adviser.
+If your super fund (SMSF) owns the property, extra rules apply. We can discuss loan options, but please also get advice from your accountant or SMSF adviser.
 
 ## FAQ
 
@@ -83,8 +54,8 @@ A fixed rate gives predictable repayments for a set time. A variable rate can mo
 
 ### Can I refinance to access equity or consolidate debt?
 
-Often yes, subject to the lender's policy and your equity. Consolidating debt into a home loan can lower repayments but may cost more interest over a longer term, so we explain the effect on the total cost.
+Often yes, if the lender agrees and you own enough of your home (your equity). Consolidating debt into a home loan can lower repayments but may cost more interest over a longer term, so we explain the effect on the total cost.
 
 ### How long does refinancing take?
 
-It commonly takes from a few days to several weeks, depending on the lender, valuation and documents. Call 1300 046 926 for a free home loan review. This is general information and does not consider your personal circumstances.
+It commonly takes from a few days to several weeks, depending on the lender, valuation and documents. Call 1300 046 926 for a free home loan review.

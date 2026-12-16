@@ -2,73 +2,49 @@
 h1: Property Investment Loans in Canberra
 metaTitle: Investment Loans Canberra
 metaDescription: Buying an investment property? Discuss borrowing capacity, equity and loan structure with SmartCity Loan Advisory, your Canberra investment loan brokers.
-intro: Buying an investment property in Canberra? SmartCity Loan Advisory is a mortgage broker in Wright, ACT. We compare investment loan options from major banks and specialist lenders on our panel, explain how rental income, interest only periods and deductibility are treated, and structure your borrowing around your goals. Call 1300 046 926 for a free chat.
+intro: Buying an investment property in Canberra? We compare lenders, explain how they count rent, and help you set up your loans around your plans.
 related: /home-investment-loans/ /services/refinancing/ /commercial-loans/
 ---
 
 ## Investment Loan Brokers in Canberra
 
-An investment property loan is a home loan used to buy a property you will rent out rather than live in. Lenders assess it differently from an owner-occupied loan: they consider rental income, your existing debts and how much of your income is already committed. As property mortgage brokers in Canberra, we compare lenders, explain interest only and principal and interest repayments, and help you plan for costs beyond the loan. General information only. Speak with an accountant about tax treatment.
+An investment loan is for a property you'll rent out rather than live in. Lenders usually price it differently and look closely at the expected rent, your other debts and how much of your income is already spoken for. As investment loan brokers in Canberra, we show you how each lender would treat you.
 
 ## Choosing the Right Loan Structure for Investors
 
-The loan structure is one of the most important investment decisions, because it affects your cash flow and flexibility. We compare property investment loans in Canberra from major banks and specialist lenders on our panel and explain the trade-offs between interest only and principal and interest, offset accounts and fixed or variable rates.
+How the loan is set up affects your cash flow and how easily you can buy again.
 
-## How we compare investment loan rates
+| Your choice | What it means |
+|---|---|
+| Interest only | Lower repayments for a set time, but the loan doesn't shrink. Repayments rise afterwards. |
+| Principal and interest | Higher repayments, but you pay the loan off as you go. |
+| Fixed rate | Repayments stay the same for a set time, with less flexibility. |
+| Variable rate | Repayments can go up or down, often with extra repayments and an offset account. |
+| Split | Part fixed and part variable. |
 
-We compare current investment loan rates alongside the features that affect your costs over time, such as offset accounts, redraw and fees. Here is how we do it:
+Ask your accountant about tax before you decide.
 
-### Market and Rate Comparison
+## Deposit and Equity
 
-We compare current property investment loan rates from major banks and specialist lenders on our panel, including major banks and smaller lenders.
-
-### Rate Types and Lender Policy
-
-We explain fixed versus variable rates and how lender policies on rental income and existing debts affect what you can borrow.
-
-### Loan Structure Review
-
-We review products from offset accounts to interest only options so the structure fits your goals.
+Lenders often charge lenders mortgage insurance (LMI) if you borrow more than 80% of the property's value, and many prefer a 20% deposit. If you already own a home, you may be able to use some of its value (your equity) instead of cash.
 
 ## What Lenders Look at for Investment Loans in Canberra
 
-Lenders assess each investment loan on its own merits. These are common areas they review.
+- Your credit history
+- Proof of steady income
+- Your deposit or equity
+- Your existing debts
+- The property you plan to buy
 
-- Your credit history.
-- Proof of stable income.
-- Your deposit or usable equity.
-- Your existing debts.
-- The property you plan to buy.
-- The lender's own loan requirements.
+## Risks to Consider
 
-## Fixed vs variable investment loans
-
-### Fixed-Rate Investment Loan
-
-- Stable repayments with a locked-in interest rate but less flexibility.
-
-### Variable-Rate Investment Mortgage
-
-- Interest rate fluctuates with the market, offering more flexibility but potential cost changes.
-- Choosing between a fixed or variable rate depends on your risk tolerance, financial goals, and market conditions. Many investors choose split loans, combining both fixed and variable rates to balance stability.
-
-## Low-Deposit Investment Home Loans for Canberra Buyers
-
-Investment loans usually need a larger deposit than owner-occupied loans, and lenders often charge LMI if you borrow above 80% of the property value. We explain how lenders treat deposits and equity from an existing property so you understand your options.
-
-## Support Beyond the Loan
-
-Beyond choosing a loan, we can assist with refinancing reviews, equity planning and portfolio planning, explaining the borrowing implications of each step.
-
-## Risks to consider
-
-Property investment carries risks, including changes in rates, rents and values, and past performance is not a guide to the future. The right loan can help you manage cash flow. We compare options and explain costs, and rates and terms depend on the lender.
+Interest rates, rents and property values can all go up or down, and past performance isn't a guide to the future. Leave room in your budget for repairs, rising rates and time without a tenant.
 
 ## FAQ
 
 ### How do investment loans differ from owner-occupied home loans?
 
-Lenders treat investment loans as higher risk, so they often have different pricing, deposit and serviceability rules. They also consider expected rental income and your existing debts. We compare lenders so you see the differences.
+Lenders treat investment loans as higher risk, so they often have different pricing, deposit and repayment rules. They also consider expected rental income and your existing debts. We compare lenders so you see the differences.
 
 ### How much deposit do I need for an investment property in Canberra?
 
@@ -84,8 +60,8 @@ A fixed rate gives certainty for a set term, while a variable rate can change an
 
 ### What are current property investment loan rates in Canberra?
 
-Rates change often and vary by lender, loan type and your deposit. We compare current rates from major banks and specialist lenders on our panel when you contact us, rather than quote a rate that may be out of date.
+Rates change often and vary by lender, loan type and your deposit. We compare current rates from our lenders when you contact us, rather than quote a rate that may be out of date.
 
 ### Can a mortgage broker help me finance my first investment property?
 
-Yes. A broker compares lenders, explains how rental income and existing debts are assessed, and helps with the application. Call 1300 046 926 for a free chat. This is general information and does not consider your personal circumstances.
+Yes. A broker compares lenders, explains how rental income and existing debts are assessed, and helps with the application. Call 1300 046 926 for a free chat.

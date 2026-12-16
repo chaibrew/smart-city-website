@@ -2,78 +2,42 @@
 h1: Home Loans in Canberra
 metaTitle: Home Loans Canberra
 metaDescription: Buying or upgrading in Canberra? Compare home loan rates, fees and features with SmartCity Loan Advisory, with support from planning through settlement.
-intro: Buying or upgrading your home in Canberra? SmartCity Loan Advisory is a mortgage broker in Wright, ACT. We compare home loan rates, fees and features from major banks and specialist lenders on our panel and support you from planning through to settlement. Call 1300 046 926 for a free chat.
+intro: Buying or upgrading in Canberra? We compare rates, fees and features across our lenders, and stay with you until the home is yours.
 related: /services/first-home-buyers/ /services/refinancing/ /self-employed-home-loans/ /property-investment-loans/
 ---
 
 ## Home Loan Broker in Canberra for Owner-Occupiers
 
-An owner-occupied home loan finances a property you plan to live in. Lenders look at your deposit, income, expenses, savings and credit history, and each one weighs these differently. As a home loan broker in Canberra, we explain how lenders assess you, compare home loan options across our panel and help you choose a loan that fits your plans, not just the lowest advertised rate.
+A loan for a home you'll live in is called an owner-occupied loan. Every lender weighs up your deposit, income, expenses and credit history a little differently. As a home loan broker in Canberra, we show you how each one is likely to see you, and which loans fit your plans.
 
-## Why Use a Home Loan Broker in Canberra?
+## How We Compare Home Loans
 
-We compare home loan options from major banks and specialist lenders on our panel so you can see how each product fits your needs, not just the advertised rate.
+The lowest advertised rate isn't always the cheapest loan. We look at all of this, side by side:
 
-- Local knowledge of the Canberra property market and common buyer questions
-- Access to major banks and specialist lenders on our panel
-- Clear explanations of rates, fees and features before you decide
-
-Understanding the differences between lenders and loan types can be hard. We compare interest rates, fees and features side by side so you can choose the right loan for your circumstances.
-
-## What Our Home Loan Broker Service Includes
-
-Our home loan broker service covers:
-
-- Home loan comparisons across our lender panel
-- Pre-approval help and application management
-- Loan structuring advice for your goals
-- Support if you later want to refinance
-- Reviews as your circumstances change
-
-We keep up with changes in lender policies and products so you hear about options that may suit you. Not every product is available from every lender, and eligibility rules apply.
-
-## First Home Buyer Tips Before You Apply
-
-Buying your first home? These steps can help your application. For more detail, see our first home buyer loans page.
-
-### Check Your Credit Score
-
-Lenders check your credit file, so review it before you apply.
-
-### Build Your Deposit
-
-A larger deposit can reduce the amount you borrow and may avoid LMI.
-
-### Compare Multiple Lenders
-
-Policies and pricing differ, so compare before you commit.
-
-### Get Pre-Approved
-
-Pre-approval shows your likely borrowing capacity, but it is not a guarantee of final approval.
-
-## How We Compare Home Loans in Australia
-
-Choosing the right home loan involves understanding complex criteria like variable vs fixed rates, offset accounts, redraw facilities, and loan-to-value ratios. Our detailed home loan comparisons Australia are designed to simplify this process. We compare costs across lenders, evaluating interest rates alongside true comparison rates, fees, and charges so you can see the full cost of each loan.
+| What we compare | Why it matters |
+|---|---|
+| Interest rate | A fixed rate stays the same for a set time. A variable rate can go up or down. You can also split your loan between both. |
+| Fees | Upfront and ongoing fees can outweigh a slightly lower rate. |
+| Offset account | Savings you keep in it reduce the interest you pay. |
+| Redraw | Lets you take back extra repayments you've made. |
+| The lender's rules | These decide whether you qualify and how much you can borrow. |
 
 ## What Lenders Look at for a Home Loan in Canberra
 
-Lenders assess your eligibility before approving a home loan. Criteria vary by lender and change over time, but they usually look at the following.
+Rules vary by lender and change over time, but most look at:
 
-- You must be at least 18 years old to apply.
-- Your residency status. Many lenders require Australian citizenship or permanent residency, and some consider other visa holders.
-- Your employment history. Many lenders prefer to see some time in your current job or industry.
-- Your living expenses and existing debts. Lenders test whether you can afford the repayments, including at a higher interest rate.
+- Your age. You must be at least 18.
+- Your residency. Many lenders ask for Australian citizenship or permanent residency, and some consider other visa holders.
+- Your work history. Many prefer to see some time in your current job or industry.
+- Your living expenses and debts. They also check you could still afford the loan at a higher interest rate.
 
-## Self-Employed? See Our Dedicated Page
+## Before You Apply
 
-Self-employed borrowers are assessed on business income, so lenders usually ask for more documentation. Our self-employed home loans page explains what lenders ask for and how we can help.
+- Check your credit report, because lenders will.
+- Save what you can. A bigger deposit means a smaller loan, and may avoid lenders mortgage insurance (LMI).
+- Get pre-approval. It shows your likely limit, but it isn't a final yes.
 
-## Refinancing an Existing Loan? Compare Your Options
-
-If you already own, reviewing your loan can show whether a lower rate or better features are available. Refinancing has costs, so see our refinance home loans page for how we assess whether switching is worth it.
-
-Compare home loans for buying, upgrading or building. We look at interest rate, ongoing fees, offset and redraw features and the lender’s policies, because the lowest rate is not always the best loan overall.
+Work for yourself? See [self-employed home loans](/self-employed-home-loans/). Already have a loan? See whether [refinancing](/services/refinancing/) is worth it.
 
 ## FAQ
 
@@ -99,4 +63,4 @@ No. Pre-approval shows how much a lender may lend based on the information you g
 
 ### How can a mortgage broker help me buy a home?
 
-A broker compares lenders for you, explains policy differences, helps prepare your application and keeps you updated. SmartCity Loan Advisory works with major banks and specialist lenders on our panel. Call 1300 046 926. This is general information and does not consider your personal circumstances.
+A broker compares lenders for you, explains policy differences, helps prepare your application and keeps you updated. We work with major banks and specialist lenders. Call 1300 046 926.

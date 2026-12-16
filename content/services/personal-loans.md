@@ -2,72 +2,31 @@
 h1: Personal Loans in Canberra and Across Australia
 metaTitle: Personal Loan Broker Canberra
 metaDescription: Looking for a personal loan broker in Canberra? Compare loan options, rates, fees and repayments with SmartCity Loan Advisory. Check your eligibility.
-intro: Looking for a personal loan in Australia? SmartCity Loan Advisory is a finance broker in Wright, ACT. We compare options from major banks and specialist lenders on our panel and explain the rates, fees and repayments so you can choose a loan that suits your budget. Call 1300 046 926. Credit is subject to lender approval.
+intro: Planning a renovation, a wedding or a big purchase? We compare personal loans and show you the total cost, not just the repayment.
 related: /business-loans/ /asset-finance/ /home-loans/
 ---
 
-## Understanding Personal Loans in Australia
+## How Personal Loans Work in Australia
 
-Personal loans in Australia can fund many needs, from unexpected costs to planned purchases. They typically have fixed or variable interest rates and set repayment periods, and funds can be used for most legitimate purposes. Fees, rates and timing vary by lender.
+You borrow a set amount and repay it over an agreed time, at a fixed or variable rate. People use personal loans for renovations, weddings, travel, vehicles, medical bills or combining debts.
 
-Common uses of personal loans include:
+| | Secured | Unsecured |
+|---|---|---|
+| What it needs | Something you own as security, such as a car | No security |
+| Interest rate | May be lower | May be higher |
+| The risk | You could lose the item if you can't repay | Missed payments still affect your credit record |
 
-- Home renovations and improvements
-- Debt consolidation
-- Travel, medical expenses, or emergencies
-- Vehicle purchases
-- Life events like weddings or relocations
+## Combining Your Debts Into One Loan
 
-## Why Work with a Personal Loan Broker in Australia?
+One repayment can be easier to manage, and may cost less if the new rate is lower. But fees and a longer loan can mean you pay more overall. We show you the numbers first.
 
-Navigating loan options can be overwhelming without proper guidance. A personal loan broker plays a key role in simplifying the process by comparing lenders, negotiating terms, and checking that your loan aligns with your financial situation.
+## Renovation and Wedding Loans in Canberra
 
-Benefits of using a personal loan broker include:
+A personal loan can spread the cost of a renovation or wedding without changing your mortgage. If a top-up or redraw on your home loan would be cheaper, we'll tell you.
 
-- Access to a panel of banks and non-bank lenders
-- Explanation of interest rates, fees and eligibility criteria
-- Help comparing options when your circumstances are less typical, subject to lender approval
-- Less paperwork stress, with timing depending on the lender
-- Loan options that fit your goals and budget
+## Tradies, Contractors and Sole Traders
 
-## Debt consolidation
-
-Juggling multiple repayments? At SmartCity Loan Advisory, we help you compare debt consolidation options that combine debts into one personal loan with a single repayment. Whether it saves you money depends on the rate, fees and loan term, so we show you the numbers first. Potential benefits include:
-
-- Simpler repayments with one loan
-- May lower interest costs if the new rate is lower, but fees and a longer term can increase the total cost
-- Easier monthly budgeting
-- Clearer view of what you owe
-- Option to pay debts off sooner with extra repayments
-
-## Renovation Loans in Canberra: Upgrade Your Home with Ease
-
-A renovation loan can help fund home improvements without changing your mortgage. We compare personal loan options for renovations in Canberra and explain how rates, fees and repayments differ between lenders.
-
-**Benefits of renovation loans include**
-
-- Access to funds before or during construction
-- Flexible loan sizes to suit small or large projects
-- Structured repayments that fit your budget
-
-## Wedding Loan in Canberra: Finance Your Special Day
-
-Weddings can be one of life’s most memorable, and most expensive, events. A wedding loan in Canberra can help couples fund celebration costs. These loans are designed to cover venue deposits, catering, attire, travel, photography and more.
-
-**Why couples choose wedding loans**
-
-- Spread wedding costs over structured repayments
-- Fund deposits and bookings when they fall due
-- Borrow an amount that suits your wedding size and budget
-- Compare rates and fees before you commit
-
-## Tradespeople & Contractors
-
-Need new tools, a work vehicle or cash flow support between jobs? We assist sole traders, gig workers and ABN holders by explaining what documents lenders ask for and comparing suitable personal loan options. Borrowing for business purposes may suit a business loan instead, and we will tell you which is the better fit. Credit is subject to lender approval.
-
-## Medical Emergency Loan
-
-Facing an unexpected medical bill? Contact us to discuss your options. Timing and approval depend on the lender and your circumstances.
+Need tools, a vehicle or help with cash flow between jobs? We explain what documents lenders want. If the money is for your business, a [business loan](/business-loans/) or [vehicle finance](/asset-finance/) may suit you better.
 
 ## FAQ
 
@@ -93,4 +52,4 @@ Lender credit checks are recorded on your credit file, and multiple applications
 
 ### Why use a personal loan broker in Canberra?
 
-A broker compares lenders for you and explains rates, fees and repayments. SmartCity Loan Advisory is based in Wright, ACT with access to major banks and specialist lenders on our panel. Call 1300 046 926. General information only.
+A broker compares lenders for you and explains rates, fees and repayments. We work with major banks and specialist lenders. Call 1300 046 926.
