@@ -18,7 +18,7 @@ Next.js (App Router) + Tailwind CSS v4 + shadcn/ui patterns + Motion + Magic UI 
 - `src/lib/site.ts` – phone, WhatsApp, address, licence wording, lender claim, socials, "Why choose us?" video ID
 - `src/lib/services.ts` – service cards and addresses; `content/services/*.md` – page copy, FAQs, SEO titles
 - `content/articles/*.md` – blog articles; add a file here and it appears on /blogs/ and in the sitemap
-- `src/lib/locations.ts` – the 20 suburb and city pages, grouped by district; template in `src/components/pages/location-page.tsx`. A new place near Canberra also needs a spot on the map in `src/components/areas/map-data.ts`
+- `src/lib/locations.ts` – the 20 suburb and city pages, grouped by district; template in `src/components/pages/location-page.tsx`. A new place also needs a pin (longitude, latitude and zoom level) in `src/components/areas/map-data.ts`
 - `src/lib/lenders.ts` – lender panel; logos in `public/lenders`
 - `src/lib/reviews.ts` – real Google reviews (copied word for word)
 - `src/components/analytics.tsx` – Tag Manager, GA4 and the one-conversion-per-enquiry rule

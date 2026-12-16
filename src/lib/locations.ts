@@ -128,7 +128,7 @@ export const locations: Location[] = [
     metaDescription: "Home loan support for Cooma buyers and homeowners. SmartCity Loan Advisory helps you compare purchase and refinance options and prepare your application.",
   },
   {
-    slug: "wollongong-mortgage-brokers", name: "Wollongong", state: "NSW", district: "further",
+    slug: "wollongong-mortgage-brokers", name: "Wollongong", state: "NSW", district: "nsw",
     local: "We are based in Wright, ACT and help clients across Australia, including Wollongong in NSW. NSW duty and concession rules differ from the ACT, so we explain what applies to your purchase and compare lenders.",
     metaTitle: "Mortgage Broker Wollongong NSW",
     metaDescription: "Buying or refinancing in Wollongong? SmartCity Loan Advisory compares home loan options by phone and video, and explains the NSW rules that apply.",
@@ -151,7 +151,7 @@ const districts: { key: District; title: string; note: string }[] = [
   { key: "molonglo", title: "Molonglo Valley", note: "Our office is here, in Wright. Newer suburbs, with plenty of new builds and house and land packages." },
   { key: "woden", title: "Woden and Weston Creek", note: "Established homes, townhouses and apartments, a short drive from our office." },
   { key: "canberra", title: "North and south Canberra", note: "From Gungahlin and Belconnen down to Tuggeranong, for houses, townhouses and apartments." },
-  { key: "nsw", title: "Nearby NSW", note: "Across the border, where NSW duty and concession rules apply." },
+  { key: "nsw", title: "Around NSW", note: "From just over the border to the coast, where NSW duty and concession rules apply." },
   { key: "further", title: "Further away", note: "We help by phone and video, and explain the rules that apply in your state or territory." },
 ];
 
