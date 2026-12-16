@@ -1,5 +1,7 @@
-import { homeReviews, reviews, type Review } from "@/lib/reviews";
+import { Marquee } from "@/components/magicui/marquee";
+import { reviews, type Review } from "@/lib/reviews";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { Star } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 
@@ -16,7 +18,8 @@ function GoogleG() {
 
 function ReviewCard({ r }: { r: Review }) {
   return (
-    <figure className="flex h-full flex-col rounded-3xl border border-line bg-bg-elevated p-6 sm:p-8">
+    // Longer reviews get a wider card, so every review shows in full from tablet size up
+    <figure className={cn("flex w-[300px] shrink-0 flex-col rounded-3xl border border-line bg-bg-elevated p-6", r.text.length > 350 ? "sm:w-[580px]" : "sm:w-[400px]")}>
       <div className="flex items-center justify-between">
         <span className="flex text-accent" role="img" aria-label="5 out of 5 stars">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -25,7 +28,7 @@ function ReviewCard({ r }: { r: Review }) {
         </span>
         <GoogleG />
       </div>
-      <blockquote className="mt-4 flex-1 leading-relaxed text-ink-soft">“{r.text}”</blockquote>
+      <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft max-sm:line-clamp-6">“{r.text}”</blockquote>
       <figcaption className="mt-5 flex items-center gap-3">
         <span className="grid size-9 place-items-center rounded-full bg-ink/5 font-medium text-ink">{r.name[0]}</span>
         <span>
@@ -38,10 +41,10 @@ function ReviewCard({ r }: { r: Review }) {
 }
 
 export function Reviews() {
-  const shown = homeReviews.flatMap((name) => reviews.filter((r) => r.name === name));
+  const half = Math.ceil(reviews.length / 2);
   return (
-    <section className="mx-auto max-w-7xl px-5 sm:px-8">
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+    <section>
+      <div className="mx-auto mb-12 flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
         <SectionHeading eyebrow="Reviews" title={<>Canberra says it <em>better than we can.</em></>} />
         <a href={site.mapsUrl} target="_blank" rel="noopener" className="flex items-center gap-3 rounded-full border border-line px-5 py-3 text-ink hover:bg-ink/5">
           <GoogleG />
@@ -54,9 +57,16 @@ export function Reviews() {
           <span className="text-sm text-muted">Read all {site.googleRating.count} reviews</span>
         </a>
       </div>
-      <ul aria-label="Google reviews" tabIndex={0} className="grid gap-4 max-lg:-mx-5 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:scroll-px-5 max-lg:overflow-x-auto max-lg:px-5 max-lg:pb-3 lg:grid-cols-3">
-        {shown.map((r) => <li key={r.name} className="max-lg:w-[85%] max-lg:max-w-[420px] max-lg:shrink-0 max-lg:snap-start"><ReviewCard r={r} /></li>)}
-      </ul>
+      <div className="relative">
+        <Marquee repeat={3} pauseOnHover className="[--duration:90s] [--gap:1rem]">
+          {reviews.slice(0, half).map((r) => <ReviewCard key={r.name} r={r} />)}
+        </Marquee>
+        <Marquee repeat={3} pauseOnHover reverse className="mt-2 [--duration:95s] [--gap:1rem]">
+          {reviews.slice(half).map((r) => <ReviewCard key={r.name} r={r} />)}
+        </Marquee>
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-bg sm:w-1/6" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-bg sm:w-1/6" />
+      </div>
     </section>
   );
 }
