@@ -15,6 +15,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 const kind = { home: "Home loans", business: "Finance", protect: "Protection" } as const;
+// Pages where "find your way home" doesn't fit.
+const NOT_HOME = new Set(["personal-loans", "business-loans", "commercial-loans", "asset-finance", "life-insurance"]);
 const flora = { home: "wattle", business: "gum", protect: "hibiscus" } as const;
 
 export function serviceMetadata(s: Service): Metadata {
@@ -107,7 +109,7 @@ export function ServicePage({ service: s }: { service: Service }) {
           </section>
         )}
       </div>
-      <div className="pb-20 sm:pb-28"><CtaSection defaultNeed={s.title} /></div>
+      <div className="pb-20 sm:pb-28"><CtaSection defaultNeed={s.title} notHome={NOT_HOME.has(s.slug)} /></div>
     </>
   );
 }

@@ -24,7 +24,7 @@ export default function ContactPage() {
     <>
       <PageHeader flora="waratah" crumbs={[{ name: "Contact", path: "/contact-us/" }]} eyebrow="Contact" title={<>Let&apos;s have <em>a chat.</em></>} intro="Fill in the form and we'll call you back, usually the same business day. It's free, and there's no credit check. Prefer to talk now? Call us." />
       <section id="enquire" className="mx-auto grid max-w-7xl scroll-mt-28 grid-cols-1 gap-12 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-5">
-        <div className="min-w-0 lg:col-span-3"><EnquiryForm /></div>
+        <div className="min-w-0 lg:col-span-3"><EnquiryForm title="Book a free chat" note="Takes about a minute." /></div>
         <aside className="min-w-0 space-y-3 lg:col-span-2">
           {items.map(({ i, l, v, h }) => (
             <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noopener" className="flex items-start gap-4 rounded-2xl border border-line p-5 transition hover:bg-ink/5">

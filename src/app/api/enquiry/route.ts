@@ -22,8 +22,8 @@ export async function POST(req: Request) {
     `Phone: ${e.phone}`,
     `Email: ${e.email}`,
     `Looking for: ${e.need}`,
-    `Timeframe: ${e.timeframe || "-"}`,
-    `Suburb: ${e.suburb || "-"}`,
+    ...(e.timeframe ? [`Timeframe: ${e.timeframe}`] : []),
+    ...(e.suburb ? [`Suburb: ${e.suburb}`] : []), // only asked on the suburb pages
     "",
     e.message || "(no message)",
   ].join("\n");

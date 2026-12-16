@@ -11,6 +11,8 @@
   --ink-soft: #2b3254;
   --muted: #4f5677;
   --line: rgb(13 20 48 / 0.14);
+  --field: #f6f2ea;
+  --field-line: rgb(13 20 48 / 0.26);
   --accent: #b4521a;
   --s-scrim: #f6f2ea;
   --s-scrim-o: 78%;
@@ -80,6 +82,8 @@
   --ink-soft: #c3c8de;
   --muted: #8d95b5;
   --line: rgb(238 240 250 / 0.1);
+  --field: #192142; /* lighter than the card, so fields read as boxes to fill in */
+  --field-line: rgb(238 240 250 / 0.28);
   --accent: #ffb547;
   --s-scrim: #01030b;
   --s-scrim-o: 70%;
@@ -147,6 +151,8 @@
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
   --color-brand: var(--brand);
   --color-brand-2: var(--brand-2);
   --color-violet: var(--violet);

@@ -74,7 +74,7 @@ export function ArticlePage({ slug }: { slug: string }) {
           </article>
         </div>
       </div>
-      <div className="pb-20 sm:pb-28"><CtaSection /></div>
+      <div className="pb-20 sm:pb-28"><CtaSection notHome={slug.startsWith("chattel")} /></div>
     </>
   );
 }

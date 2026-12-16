@@ -76,7 +76,7 @@ export function LocationPage({ location: l }: { location: Location }) {
         crumbs={[{ name: "Areas we service", path: "/areas-we-service/" }, { name: l.name, path }]}
         eyebrow={`${l.name}, ${l.state}`}
         title={<>Trusted Mortgage Broker in <em>{l.name}</em></>}
-        aside={<div id="enquire" className="scroll-mt-28"><EnquiryForm compact title="Start with a free chat" suburb={l.name} /></div>}
+        aside={<div id="enquire" className="scroll-mt-28"><EnquiryForm compact title="Book a free chat" suburb={l.name} /></div>}
         intro={remote ? `We help ${l.name} home buyers and owners by phone and video, from our office in Canberra.` : home ? "Your local broker, with an office in the suburb. Meet us here, or talk by phone or video." : `We help ${l.name} home buyers and owners from our office in Wright. Meet us there, or talk by phone or video.`}
       >
         <p className="mt-4 text-lg font-medium text-ink">Free for home loans, and no credit check to chat.</p>
