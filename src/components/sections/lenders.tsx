@@ -10,7 +10,7 @@ const INNER = 7;
 const logos = (from: number, to?: number) =>
   lenders.slice(from, to).map((l) => (
     <span key={l.logo} className="block w-[84px] shrink-0 overflow-hidden rounded-xl border border-line bg-white shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)]">
-      <Image src={lenderLogo(l.logo)} alt="" width={500} height={250} sizes="168px" className="h-auto w-full" />
+      <Image src={lenderLogo(l.logo)} alt={l.name} width={500} height={250} sizes="168px" className="h-auto w-full" />
     </span>
   ));
 
@@ -23,18 +23,10 @@ export function Lenders() {
           title={<>Many lenders. <em>One conversation.</em></>}
           intro="Banks can only offer you their own loans. We compare home loans from major banks and specialist lenders on our panel, so the loan fits you rather than the other way round."
         />
-        <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] text-ink-soft sm:grid-cols-3">
-          {lenders.map((l) => (
-            <li key={l.logo} className="flex items-center gap-2">
-              <span className="size-1.5 shrink-0 rounded-full bg-glow" />
-              {l.name}
-            </li>
-          ))}
-        </ul>
         <p className="mt-6 text-xs text-muted">Lender panel as at December 2026. Not every lender suits every borrower. Lender names and logos are trademarks of their owners.</p>
       </div>
-      {/* Decorative: the list beside it names every lender */}
-      <div className="relative mx-auto flex aspect-square w-full max-w-[560px] items-center justify-center overflow-hidden" aria-hidden>
+      {/* The logos are the only place lenders are named, so each one carries its name as alt text */}
+      <div className="relative mx-auto flex aspect-square w-full max-w-[560px] items-center justify-center overflow-hidden">
         <div className="relative flex size-[560px] shrink-0 scale-[0.57] items-center justify-center min-[375px]:scale-[0.6] min-[400px]:scale-[0.65] sm:scale-100 lg:scale-[0.8] xl:scale-100">
           <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_25%,transparent),transparent_70%)] blur-2xl" />
           <div className="relative z-10 grid size-28 place-items-center rounded-full border border-line bg-bg-elevated shadow-[0_20px_60px_-20px_var(--brand)]">
