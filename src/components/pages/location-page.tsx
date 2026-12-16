@@ -53,7 +53,7 @@ const reasons = [
 
 export function LocationPage({ location: l }: { location: Location }) {
   const path = `/${l.slug}/`;
-  const nearby = locations.filter((o) => o.group === l.group && o.slug !== l.slug);
+  const nearby = locations.filter((o) => o.district === l.district && o.slug !== l.slug);
   const jsonld = [
     {
       "@context": "https://schema.org",

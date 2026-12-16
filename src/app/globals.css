@@ -61,6 +61,22 @@
   --s-balloon-o: 1;
   --s-tex-o: 0.28;
   --s-sunrise-o: 1;
+
+  /* Areas map: the same Canberra, seen from above */
+  --m-land: #e6e5c9;
+  --m-district: #bccb94;
+  --m-district-on: #f2b06d;
+  --m-edge: #8fa467;
+  --m-hill: #8aa164;
+  --m-hill-lit: #a9ba7d;
+  --m-tree: #66824a;
+  --m-water: #9fbfe0;
+  --m-border: #8d7f6b;
+  --m-wall: #fbf3e2;
+  --m-roof: #b4654a;
+  --m-window: #7d86a8;
+  --m-post: #8a6145;
+  --m-plank: #f7ecd6;
 }
 
 .dark {
@@ -120,6 +136,21 @@
   --s-balloon-o: 0;
   --s-tex-o: 0;
   --s-sunrise-o: 0;
+
+  --m-land: #0d1434;
+  --m-district: #1b2658;
+  --m-district-on: #54406b;
+  --m-edge: #34427f;
+  --m-hill: #111940;
+  --m-hill-lit: #1a2450;
+  --m-tree: #18224c;
+  --m-water: #2c4288;
+  --m-border: #66709d;
+  --m-wall: #46548f;
+  --m-roof: #8a6fb0;
+  --m-window: #ffcf86;
+  --m-post: #4a4060;
+  --m-plank: #2a3468;
 }
 
 @theme inline {
