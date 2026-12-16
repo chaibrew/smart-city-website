@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { OfficePhoto } from "./office-photo";
 import { Reveal } from "./reveal";
@@ -22,7 +23,14 @@ export function Story() {
           title={<>We&apos;ve sat on your side of the table.</>}
           intro="Prasanth Bhaskar, SmartCity's director and mortgage broker, has bought a family home, built an investment portfolio and started a business, all here in Canberra. He knows how it feels to stretch for a deposit, and to have a self-employed income a bank doesn't understand. That's the experience you get when you call us."
         />
-        <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <div className="mt-8 flex items-center gap-4">
+          <Image src="/images/prasanth-bhaskar-small.jpg" alt="Prasanth Bhaskar" width={320} height={320} sizes="80px" className="size-20 rounded-full border border-line object-cover" />
+          <p>
+            <span className="block font-display text-2xl leading-tight text-ink">Prasanth Bhaskar</span>
+            <span className="text-sm text-muted">Director and Mortgage Broker</span>
+          </p>
+        </div>
+        <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
           {prasanthFacts.map((f) => (
             <div key={f.k} className="bg-bg p-5">
               <dt className="font-medium text-ink">{f.k}</dt>

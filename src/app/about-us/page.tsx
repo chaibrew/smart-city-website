@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/sections/section-heading";
 import { prasanthFacts } from "@/components/sections/story";
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "About Us | Mortgage Broker in Canberra",
@@ -37,7 +38,15 @@ export default function AboutPage() {
       <PageHeader flora="wattle" crumbs={[{ name: "About us", path: "/about-us/" }]} eyebrow="About SmartCity" title={<>Canberra is home. <em>We&apos;d like it to be yours too.</em></>} intro="We're a small, local team in Wright. We've bought here, invested here and are raising our families here, and we bring that experience to every loan." />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-2 lg:gap-20">
-        <Reveal><OfficePhoto /></Reveal>
+        <Reveal>
+          <figure className="overflow-hidden rounded-3xl border border-line bg-bg-elevated">
+            <Image src="/images/prasanth-bhaskar.jpg" alt="Prasanth Bhaskar, Director and Mortgage Broker at SmartCity Loan Advisory" width={1180} height={1475} sizes="(min-width: 1024px) 600px, 100vw" className="h-auto w-full" />
+            <figcaption className="p-5">
+              <span className="block font-display text-2xl text-ink">Prasanth Bhaskar</span>
+              <span className="text-sm text-muted">Director and Mortgage Broker</span>
+            </figcaption>
+          </figure>
+        </Reveal>
         <div className="space-y-6 text-lg leading-relaxed text-ink-soft">
           <SectionHeading eyebrow="Our story" title="Helping Australians home since 2016." />
           <p>
@@ -60,14 +69,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-4 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-2">
-        <div className="rounded-3xl border border-line bg-bg-elevated p-7 sm:p-10">
-          <h2 className="font-display text-4xl text-ink">Our vision</h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink-soft">To be a finance partner Australians trust, helping individuals and businesses reach their goals through clear advice and lasting relationships.</p>
-        </div>
-        <div className="rounded-3xl border border-line bg-bg-elevated p-7 sm:p-10">
-          <h2 className="font-display text-4xl text-ink">Our mission</h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink-soft">To deliver smart, reliable finance solutions, from home loans to commercial lending, with a focus on trust and precision.</p>
+      <section className="mx-auto grid max-w-7xl items-center gap-4 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-2 lg:gap-20">
+        <Reveal><OfficePhoto /></Reveal>
+        <div className="space-y-4">
+          <div className="rounded-3xl border border-line bg-bg-elevated p-7 sm:p-10">
+            <h2 className="font-display text-4xl text-ink">Our vision</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink-soft">To be a finance partner Australians trust, helping individuals and businesses reach their goals through clear advice and lasting relationships.</p>
+          </div>
+          <div className="rounded-3xl border border-line bg-bg-elevated p-7 sm:p-10">
+            <h2 className="font-display text-4xl text-ink">Our mission</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink-soft">To deliver smart, reliable finance solutions, from home loans to commercial lending, with a focus on trust and precision.</p>
+          </div>
         </div>
       </section>
 
