@@ -30,6 +30,11 @@ export async function POST(req: Request) {
 
   const key = process.env.RESEND_API_KEY;
   if (!key) {
+    // Never tell a real visitor their enquiry was sent when it went nowhere.
+    if (process.env.NODE_ENV === "production") {
+      console.error("[enquiry] RESEND_API_KEY not set; enquiry NOT delivered");
+      return Response.json({ ok: false, error: `We couldn't send that just now. Please call us on ${site.phone}.` }, { status: 503 });
+    }
     console.info("[enquiry] RESEND_API_KEY not set; enquiry received:\n" + text);
     return Response.json({ ok: true, delivered: false });
   }

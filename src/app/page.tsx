@@ -1,5 +1,6 @@
 import { RepaymentCalculator } from "@/components/calculators/repayment";
 import { Hero } from "@/components/hero/hero";
+import { Areas } from "@/components/sections/areas";
 import { CtaSection } from "@/components/sections/cta";
 import { FaqList } from "@/components/sections/faq-list";
 import { Lenders } from "@/components/sections/lenders";
@@ -28,16 +29,17 @@ export default function Home() {
         <Process />
         <Lenders />
         <Reviews />
+        <Areas />
         <section className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Run the numbers" title={<>What would my <em>repayments</em> be?</>} />
-            <Button asChild variant="outline"><Link href="/calculators">Borrowing power calculator <ArrowRight /></Link></Button>
+            <Button asChild variant="outline"><Link href="/calculators/">Borrowing power calculator <ArrowRight /></Link></Button>
           </div>
           <RepaymentCalculator />
           <p className="mt-4 text-xs text-muted">Estimates only, not a quote or offer of credit.</p>
         </section>
         <section className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-3">
-          <SectionHeading eyebrow="FAQ" title={<>Good <em>questions.</em></>} intro={<>More in our <Link className="underline underline-offset-4" href="/faq">full FAQ</Link>.</>} />
+          <SectionHeading eyebrow="FAQ" title={<>Good <em>questions.</em></>} intro={<>More in our <Link className="underline underline-offset-4" href="/faq/">full FAQ</Link>.</>} />
           <div className="lg:col-span-2"><FaqList items={homeFaqs} /></div>
         </section>
         <CtaSection />

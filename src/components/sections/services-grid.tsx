@@ -19,7 +19,7 @@ export function ServicesGrid({ limit, heading = true }: { limit?: number; headin
             intro="Home loans first, and the rest of life's finance alongside. One local team that knows your story."
           />
           {limit && (
-            <Link href="/services" className="group inline-flex min-h-11 items-center gap-1.5 text-ink hover:text-brand">
+            <Link href="/services/" className="group inline-flex min-h-11 items-center gap-1.5 text-ink hover:text-brand">
               All {services.length} services <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           )}
@@ -28,7 +28,7 @@ export function ServicesGrid({ limit, heading = true }: { limit?: number; headin
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((s, i) => (
           <Reveal key={s.slug} delay={(i % 3) * 0.06} className={cn(limit && i === 0 && "sm:col-span-2 lg:col-span-1 lg:row-span-2")}>
-            <Link href={`/services/${s.slug}`} className="block h-full">
+            <Link href={s.path} className="block h-full">
               <SpotlightCard className={cn("flex h-full items-center gap-4 p-5 sm:flex-col sm:items-stretch sm:gap-0 sm:p-7", limit && i === 0 && "lg:justify-between lg:bg-[linear-gradient(160deg,color-mix(in_oklab,var(--brand)_14%,var(--bg-elevated)),var(--bg-elevated))]")}>
                 <div className="flex shrink-0 items-start justify-between">
                   <span className="grid size-12 place-items-center rounded-2xl bg-ink/5 text-brand">

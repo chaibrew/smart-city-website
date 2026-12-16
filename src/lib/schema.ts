@@ -1,3 +1,4 @@
+import { stripLinks } from "./content";
 import { services } from "./services";
 import { site } from "./site";
 
@@ -32,7 +33,6 @@ export function localBusinessJsonLd() {
       { "@type": "City", name: "Queanbeyan" },
       { "@type": "Country", name: "Australia" },
     ],
-    knowsLanguage: ["en", "ml"],
     sameAs: Object.values(site.socials),
     founder: { "@type": "Person", name: "Prasanth Bhaskar", jobTitle: "Director and Mortgage Broker" },
     hasOfferCatalog: {
@@ -40,7 +40,7 @@ export function localBusinessJsonLd() {
       name: "Lending and finance services",
       itemListElement: services.map((s) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.title, url: `${site.url}/services/${s.slug}` },
+        itemOffered: { "@type": "Service", name: s.title, url: `${site.url}${s.path}` },
       })),
     },
   };
@@ -58,6 +58,6 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: stripLinks(f.a) } })),
   };
 }

@@ -195,7 +195,7 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center gap-3 max-lg:justify-center"
           >
             <Button asChild size="lg" variant="glow">
-              <Link href="/contact#enquire">
+              <Link href="/contact-us/#enquire">
                 Start your enquiry <ArrowRight />
               </Link>
             </Button>

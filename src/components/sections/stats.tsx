@@ -1,10 +1,11 @@
 import { CountUp } from "@/components/reactbits/count-up";
+import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
 export function Stats() {
   const items = [
     { v: <CountUp to={site.googleRating.value} decimals={1} />, l: `Google rating from ${site.googleRating.count} reviews` },
-    { v: <CountUp to={site.lenderCount} />, l: "Lenders compared for you" },
+    { v: <CountUp to={services.length} />, l: "Services, from first home loans to business finance" },
     { v: <CountUp to={new Date().getFullYear() - site.founded} suffix="+" />, l: `Years helping Canberrans, since ${site.founded}` },
     { v: <CountUp to={0} prefix="$" />, l: "Broker fee for home loans. The lender pays us" },
   ];

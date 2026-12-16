@@ -3,7 +3,7 @@ import { SectionHeading } from "./section-heading";
 
 const steps = [
   { t: "Tell us your plans", b: "Fill in a short enquiry or give us a call. We'll talk through where you are and where you want to be. No cost, no obligation, no credit check." },
-  { t: "We do the comparing", b: "We assess your situation against 23 lenders' policies and show you the options side by side, in plain English." },
+  { t: "We do the comparing", b: "We compare home loans from major banks and specialist lenders on our panel, then show you the options side by side, in plain English." },
   { t: "We handle the paperwork", b: "Application, valuation, approval, conditions. We chase it all and keep you updated." },
   { t: "Keys, and beyond", b: "We're with you to settlement, then check in each year to make sure your loan still suits you." },
 ];
