@@ -2,6 +2,7 @@ import { BrandIcon } from "@/components/brand-icons";
 import { site } from "@/lib/site";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "./enquiry-form";
+import { NextSteps } from "./next-steps";
 import { SectionHeading } from "./section-heading";
 
 export function CtaSection({ defaultNeed }: { defaultNeed?: string }) {
@@ -13,9 +14,10 @@ export function CtaSection({ defaultNeed }: { defaultNeed?: string }) {
           <SectionHeading
             eyebrow="Start here"
             title={<>Let&apos;s find <em>your way home.</em></>}
-            intro="Tell us a little about your plans. Prasanth or one of the team will call you, usually the same day, for a no-pressure chat."
+            intro="Tell us a little about your plans. Here's what happens next."
           />
-          <ul className="mt-10 space-y-4 text-ink-soft">
+          <NextSteps className="mt-8" />
+          <ul className="mt-8 space-y-1 border-t border-line pt-6 text-ink-soft">
             <li className="flex items-center gap-3"><Phone className="size-5 shrink-0 text-accent" /><a className="inline-block min-w-0 py-2 [overflow-wrap:anywhere] hover:text-ink" href={site.phoneHref}>{site.phone}</a></li>
             <li className="flex items-center gap-3"><BrandIcon name="whatsapp" className="size-5 shrink-0 text-accent" /><a className="inline-block min-w-0 py-2 hover:text-ink" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp {site.whatsapp}</a></li>
             <li className="flex items-center gap-3"><Mail className="size-5 shrink-0 text-accent" /><a className="inline-block min-w-0 py-2 [overflow-wrap:anywhere] hover:text-ink" href={`mailto:${site.email}`}>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</a></li>

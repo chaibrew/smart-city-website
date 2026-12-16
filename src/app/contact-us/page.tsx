@@ -1,9 +1,10 @@
 import { BrandIcon } from "@/components/brand-icons";
 import { EnquiryForm } from "@/components/sections/enquiry-form";
+import { NextSteps } from "@/components/sections/next-steps";
 import { PageHeader } from "@/components/sections/page-header";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { site } from "@/lib/site";
-import { Mail, MapPin, Phone, Play } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function ContactPage() {
   ];
   return (
     <>
-      <PageHeader flora="waratah" crumbs={[{ name: "Contact", path: "/contact-us/" }]} eyebrow="Contact" title={<>Let&apos;s have <em>a chat.</em></>} intro="Fill in the form and we'll call you back, usually the same business day. Prefer to talk now? Call us." />
+      <PageHeader flora="waratah" crumbs={[{ name: "Contact", path: "/contact-us/" }]} eyebrow="Contact" title={<>Let&apos;s have <em>a chat.</em></>} intro="Fill in the form and we'll call you back, usually the same business day. It's free, and there's no credit check. Prefer to talk now? Call us." />
       <section id="enquire" className="mx-auto grid max-w-7xl scroll-mt-28 grid-cols-1 gap-12 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-5">
         <div className="min-w-0 lg:col-span-3"><EnquiryForm /></div>
         <aside className="min-w-0 space-y-3 lg:col-span-2">
@@ -38,19 +39,20 @@ export default function ContactPage() {
         </aside>
       </section>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-5">
-        <SectionHeading className="lg:col-span-2" eyebrow="Meet Prasanth" title={<>Why <em>choose us?</em></>} intro="A short hello from Prasanth on how we work and what to expect when you call." />
-        <div className="relative aspect-video overflow-hidden rounded-3xl border border-line bg-[linear-gradient(160deg,color-mix(in_oklab,var(--brand)_22%,var(--bg-elevated)),var(--bg-elevated))] lg:col-span-3">
-          {site.whyChooseUsVideoId ? (
-            <iframe className="absolute inset-0 size-full" src={`https://www.youtube-nocookie.com/embed/${site.whyChooseUsVideoId}`} title="Why choose SmartCity Loan Advisory?" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" />
-          ) : (
-            <div className="grid size-full place-content-center justify-items-center gap-4 p-6 text-center">
-              <span className="grid size-16 place-items-center rounded-full border border-line bg-bg/70 text-accent"><Play className="size-6 translate-x-0.5" aria-hidden /></span>
-              <p className="text-ink-soft">Video coming soon</p>
-            </div>
-          )}
-        </div>
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
+        <SectionHeading eyebrow="After you send it" title={<>What <em>happens next.</em></>} />
+        <NextSteps cards className="mt-10" />
       </section>
+
+      {/* Appears once a video ID is added in lib/site.ts */}
+      {site.whyChooseUsVideoId && (
+        <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-5">
+          <SectionHeading className="lg:col-span-2" eyebrow="Meet Prasanth" title={<>Why <em>choose us?</em></>} intro="A short hello from Prasanth on how we work and what to expect when you call." />
+          <div className="relative aspect-video overflow-hidden rounded-3xl border border-line lg:col-span-3">
+            <iframe className="absolute inset-0 size-full" src={`https://www.youtube-nocookie.com/embed/${site.whyChooseUsVideoId}`} title="Why choose SmartCity Loan Advisory?" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" />
+          </div>
+        </section>
+      )}
     </>
   );
 }

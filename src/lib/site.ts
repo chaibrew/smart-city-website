@@ -25,7 +25,7 @@ export const site = {
   googleRating: { value: 5.0, count: 96, checked: "December 2026" },
   // The only lender claim used on the site. Do not put a number on it.
   lenderClaim: "We compare home loans from major banks and specialist lenders on our panel",
-  // YouTube video ID for the "Why choose us?" video on the contact page. Leave empty to show the placeholder.
+  // YouTube video ID for the "Why choose us?" video on the contact page. The section stays hidden while this is empty.
   whyChooseUsVideoId: "",
   socials: {
     facebook: "https://www.facebook.com/homeloans.mortgagebroker/",

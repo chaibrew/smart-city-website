@@ -19,9 +19,9 @@ export function Lenders() {
     <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
       <div>
         <SectionHeading
-          eyebrow="Our lender panel"
+          eyebrow="Our lenders"
           title={<>Many lenders. <em>One conversation.</em></>}
-          intro="Banks can only offer you their own loans. We compare home loans from major banks and specialist lenders on our panel, so the loan fits you rather than the other way round."
+          intro="A bank can only offer you its own loans. We compare home loans from the major banks and specialist lenders we work with, so the loan fits you rather than the other way round."
         />
         <p className="mt-6 text-xs text-muted">Lender panel as at December 2026. Not every lender suits every borrower. Lender names and logos are trademarks of their owners.</p>
       </div>

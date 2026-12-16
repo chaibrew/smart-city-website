@@ -46,7 +46,7 @@ export function ServicePage({ service: s }: { service: Service }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld) }} />
       <PageHeader long crumbs={[{ name: "Services", path: "/services/" }, { name: s.title, path: s.path }]} flora={flora[s.category]} eyebrow={kind[s.category]} title={meta.h1} intro={<Inline text={meta.intro} />}>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button asChild size="lg" variant="glow"><Link href="#enquire">Talk to us about this <ArrowRight /></Link></Button>
+          <Button asChild size="lg" variant="glow"><Link href="#enquire">Book a free chat <ArrowRight /></Link></Button>
           <Button asChild size="lg" variant="outline"><a href={site.phoneHref}><Phone /> {site.phone}</a></Button>
         </div>
       </PageHeader>

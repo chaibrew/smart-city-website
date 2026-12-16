@@ -1,3 +1,4 @@
+import { NextSteps } from "@/components/sections/next-steps";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { CheckCircle2, Phone } from "lucide-react";
@@ -19,8 +20,9 @@ export default function ThankYouPage() {
       <CheckCircle2 className="size-14 text-accent" />
       <h1 className="mt-6 font-display text-6xl text-ink sm:text-7xl">Thank you</h1>
       <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-        Thank you for your enquiry! We have received your details and one of our team members will contact you shortly to discuss your requirements.
+        We have your details. Here&apos;s what happens next.
       </p>
+      <NextSteps className="mt-9 max-w-md text-left" />
       <div className="mt-9 flex flex-wrap justify-center gap-3">
         <Button asChild size="lg"><Link href="/">Back to the home page</Link></Button>
         <Button asChild size="lg" variant="outline"><a href={site.phoneHref}><Phone /> {site.phone}</a></Button>

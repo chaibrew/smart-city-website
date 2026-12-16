@@ -49,9 +49,9 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          <div>
+          <div className="max-sm:col-span-2">
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">Company</h2>
-            <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
+            <ul className="mt-3 space-y-0.5 max-sm:columns-2 max-sm:gap-8 sm:mt-4 sm:space-y-2.5">
               {[...nav, ...moreNav].map((n) => (
                 <li key={n.href}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={n.href}>{n.label}</Link></li>
               ))}

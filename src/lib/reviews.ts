@@ -3,6 +3,9 @@
 // Google reviews widget on the current website (last five, verified by Trustindex as Google).
 export type Review = { name: string; text: string; when?: string };
 
+// The three shown on the home page: short enough to read in full.
+export const homeReviews = ["M B", "Jayan Kurian", "Pol"];
+
 export const reviews: Review[] = [
   {
     name: "Angel Mathew",

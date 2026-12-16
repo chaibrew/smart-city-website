@@ -17,7 +17,7 @@ export const services: Service[] = [
     slug: "home-loans",
     path: "/home-loans/",
     title: "Home loans",
-    short: "Compare loans for your next Canberra home from major banks and specialist lenders.",
+    short: "Buying your next home or upgrading? Compare major banks and specialist lenders.",
     category: "home",
     icon: "House",
     forYouIf: [
@@ -107,7 +107,7 @@ export const services: Service[] = [
     slug: "low-deposit",
     path: "/low-deposit-home-loans/",
     title: "Low deposit loans",
-    short: "Deposits from 5% for eligible buyers, with LMI costs explained.",
+    short: "Deposits from 5% for eligible buyers, with every cost explained.",
     category: "home",
     icon: "PiggyBank",
     forYouIf: [
@@ -125,7 +125,7 @@ export const services: Service[] = [
     slug: "home-guarantee-scheme",
     path: "/home-guarantee-scheme-loans/",
     title: "5% Deposit Scheme",
-    short: "Australian Government scheme for eligible buyers: 5% deposit, no LMI.",
+    short: "Australian Government scheme: eligible buyers need a 5% deposit and pay no lenders mortgage insurance (LMI).",
     category: "home",
     icon: "Landmark",
     forYouIf: [
@@ -161,7 +161,7 @@ export const services: Service[] = [
     slug: "low-deposit-home-loans-for-nurses",
     path: "/low-deposit-home-loans-for-nurses/",
     title: "Low deposit loans for nurses",
-    short: "Deposit options and possible LMI concessions for nurses.",
+    short: "Deposit options for nurses, and possible discounts on lenders mortgage insurance.",
     category: "home",
     icon: "HeartPulse",
     forYouIf: [
@@ -197,7 +197,7 @@ export const services: Service[] = [
     slug: "home-investment-loans",
     path: "/home-investment-loans/",
     title: "Home & investment loans",
-    short: "An overview of owner-occupier, investment, refinance and SMSF lending.",
+    short: "Not sure which loan you need? See how they compare.",
     category: "home",
     icon: "Building2",
     forYouIf: [
@@ -233,7 +233,7 @@ export const services: Service[] = [
     slug: "business-loans",
     path: "/business-loans/",
     title: "Business loans",
-    short: "Working capital, expansion and cash flow finance.",
+    short: "Money for day-to-day costs, growth or a cash flow gap.",
     category: "business",
     icon: "Store",
     forYouIf: [
@@ -251,7 +251,7 @@ export const services: Service[] = [
     slug: "commercial-loans",
     path: "/commercial-loans/",
     title: "Commercial property loans",
-    short: "Offices, warehouses, shops and SMSF property.",
+    short: "Offices, warehouses and shops, including through a self-managed super fund.",
     category: "business",
     icon: "Building2",
     forYouIf: [

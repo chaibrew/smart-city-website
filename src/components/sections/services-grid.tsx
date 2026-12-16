@@ -15,7 +15,7 @@ export function ServicesGrid({ limit, heading = true }: { limit?: number; headin
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
             eyebrow="How we help"
-            title={<>Whatever you&apos;re buying, <em>we&apos;ve done it too.</em></>}
+            title={<>Whatever you&apos;re buying, <em>we&apos;ll help you work it out.</em></>}
             intro="Home loans first, and the rest of life's finance alongside. One local team that knows your story."
           />
           {limit && (
@@ -27,7 +27,7 @@ export function ServicesGrid({ limit, heading = true }: { limit?: number; headin
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((s, i) => (
-          <Reveal key={s.slug} delay={(i % 3) * 0.06} className={cn(limit && i === 0 && "sm:col-span-2 lg:col-span-1 lg:row-span-2")}>
+          <Reveal key={s.slug} delay={(i % 3) * 0.06} className={cn(limit && i === 0 && "sm:col-span-2 lg:col-span-1 lg:row-span-2", limit && i > 3 && "max-sm:hidden")}>
             <Link href={s.path} className="block h-full">
               <SpotlightCard className={cn("flex h-full items-center gap-4 p-5 sm:flex-col sm:items-stretch sm:gap-0 sm:p-7", limit && i === 0 && "lg:justify-between lg:bg-[linear-gradient(160deg,color-mix(in_oklab,var(--brand)_14%,var(--bg-elevated)),var(--bg-elevated))]")}>
                 <div className="flex shrink-0 items-start justify-between">

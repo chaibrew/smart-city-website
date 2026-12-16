@@ -159,8 +159,6 @@
   --font-display: var(--font-instrument);
   --font-logo: var(--font-poppins);
 
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
   --animate-meteor: meteor var(--meteor-duration, 1.4s) linear var(--meteor-delay, 0s) var(--meteor-iterations, 1) both;
   /* Repeating shooting star: crosses in the first 30% of each cycle (3.6 s of 12 s), then waits. */
@@ -169,14 +167,6 @@
   --animate-twinkle: twinkle var(--tw, 4s) ease-in-out infinite;
   --animate-balloon: balloon var(--bd, 40s) ease-in-out infinite alternate;
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(-100% - var(--gap))); }
-  }
-  @keyframes marquee-vertical {
-    from { transform: translateY(0); }
-    to { transform: translateY(calc(-100% - var(--gap))); }
-  }
   @keyframes orbit {
     0% { transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg)); }
     100% { transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg)); }

@@ -23,7 +23,7 @@ const groups = [
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader crumbs={[{ name: "Services", path: "/services/" }]} flora="gum" eyebrow="Services" title={<>Finance for <em>every chapter.</em></>} intro="From your first home to your first commercial premises, we compare loans from major banks and specialist lenders on our panel and look after the detail." />
+      <PageHeader crumbs={[{ name: "Services", path: "/services/" }]} flora="gum" eyebrow="Services" title={<>Finance for <em>every chapter.</em></>} intro="From your first home to your first commercial premises, we compare lenders for you and look after the paperwork." />
       <div className="mx-auto max-w-7xl space-y-16 sm:space-y-24 px-5 pb-20 sm:pb-28 sm:px-8">
         {groups.map((g) => (
           <section key={g.k}>

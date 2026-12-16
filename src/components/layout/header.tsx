@@ -38,7 +38,7 @@ export function Header() {
               key={n.href}
               href={n.href}
               className={cn(
-                "rounded-full px-4 py-2 text-[15px] text-ink-soft transition-colors hover:text-ink",
+                "rounded-full px-3 py-2 text-[15px] xl:px-4 text-ink-soft transition-colors hover:text-ink",
                 (n.href === "/" ? pathname === "/" : pathname.startsWith(n.href)) && "text-ink",
               )}
             >
@@ -55,7 +55,7 @@ export function Header() {
             <Link href="/apply-now/">Apply now</Link>
           </Button>
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/contact-us/#enquire">Enquire</Link>
+            <Link href="/contact-us/#enquire">Book a free chat</Link>
           </Button>
           <button
             type="button"
@@ -98,7 +98,7 @@ export function Header() {
                 </a>
               </Button>
               <Button asChild>
-                <Link href="/contact-us/#enquire">Enquire</Link>
+                <Link href="/contact-us/#enquire">Book a free chat</Link>
               </Button>
             </div>
           </motion.nav>

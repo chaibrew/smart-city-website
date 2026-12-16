@@ -17,7 +17,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
-  const homeFaqs = faqs.slice(0, 5);
+  const homeFaqs = faqs.slice(0, 6);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(homeFaqs)) }} />
@@ -25,10 +25,10 @@ export default function Home() {
       <div className="space-y-20 pb-20 pt-10 sm:space-y-36 sm:pb-28 sm:pt-12">
         <div className="px-5 sm:px-8"><Stats /></div>
         <ServicesGrid limit={8} />
+        <Reviews />
         <Story />
         <Process />
         <Lenders />
-        <Reviews />
         <Areas />
         <section className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">

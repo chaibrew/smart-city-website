@@ -3,7 +3,7 @@
 import type { AreaGroup } from "@/lib/locations";
 import { cn } from "@/lib/utils";
 import { animate, useReducedMotion } from "motion/react";
-import { ArrowRight, Maximize2, RotateCcw } from "lucide-react";
+import { ArrowRight, Maximize2, Plus, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { memo, type MouseEvent, useEffect, useRef, useState } from "react";
 import { act, canberra, districts, H, HOME_SUBURB, islands, lake, litAt, mainland, nswArea, office, pins, reach, stateBorders, stateNames, views, W } from "./map-data";
@@ -32,6 +32,7 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
   const enquireRef = useRef<HTMLAnchorElement>(null);
   const moveFocus = useRef(false);
   const still = useReducedMotion();
+  const [listOpen, setListOpen] = useState(false); // phones only; wider screens always show the list
 
   useEffect(() => () => running.current?.stop(), []);
 
@@ -66,7 +67,7 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
     });
   };
 
-  // "Next" gives way to "Enquire" at the end. Carry keyboard focus across so it is never lost.
+  // "Next" gives way to "Free chat" at the end. Carry keyboard focus across so it is never lost.
   const finished = step === 3 && !frame.moving;
   useEffect(() => {
     if (!moveFocus.current || (step === 3 && !finished)) return;
@@ -196,7 +197,7 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
                 <RotateCcw className="size-4" /> Start again
               </button>
               <Link ref={enquireRef} href="/contact-us/#enquire" className="flex items-center justify-center gap-2 bg-glow px-5 py-3.5 text-[#1a1206] max-sm:flex-1 sm:rounded-full sm:py-3 sm:shadow-lg">
-                Enquire <ArrowRight className="size-4" />
+                Free chat <ArrowRight className="size-4" />
               </Link>
             </div>
           </div>
@@ -206,7 +207,14 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
       </div>
 
       <div className={cn("lg:col-start-1 lg:self-start", children && "max-lg:order-2")}>
-        <AreaList groups={groups} notes={notes} lit={litGroups} setPlace={setPlace} />
+        {children && !listOpen && (
+          <button type="button" onClick={() => setListOpen(true)} aria-expanded={false} aria-controls="area-list" className="flex min-h-14 w-full cursor-pointer items-center justify-between border-y border-line text-left font-medium text-ink sm:hidden">
+            Show all {places.length} areas <Plus className="size-5 text-accent" />
+          </button>
+        )}
+        <div id="area-list" className={cn(children && !listOpen && "max-sm:hidden")}>
+          <AreaList groups={groups} notes={notes} lit={litGroups} setPlace={setPlace} />
+        </div>
         {footer}
       </div>
     </div>
