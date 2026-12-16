@@ -6,7 +6,7 @@ import { animate, useReducedMotion } from "motion/react";
 import { Maximize2, Minimize2 } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { act, canberra, H, HOME_SUBURB, islands, lake, landmarks, type Level, mainland, pins, rivers, roads, stateBorders, stateNames, towns, views, W } from "./map-data";
+import { act, canberra, districts, H, HOME_SUBURB, islands, lake, type Level, mainland, pins, stateBorders, stateNames, views, W } from "./map-data";
 
 const levels = ["Canberra", "NSW", "Australia"];
 const zoomLabel = ["Zoom out to NSW", "Zoom out to Australia", "Back to Canberra"];
@@ -49,8 +49,6 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
   const show = (on: boolean) => cn("transition-opacity duration-500", on ? "opacity-100" : "pointer-events-none opacity-0");
   const hoverPlace = (slug: string) => ({ onMouseEnter: () => setPlace(slug), onMouseLeave: () => setPlace(null) });
   const [cx, cy] = onScreen(canberra);
-  const [tx, ty] = onScreen(landmarks.tower);
-  const [px, py] = onScreen(landmarks.parliament);
 
   return (
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-x-16">
@@ -72,24 +70,10 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
               <g clipPath="url(#areasLand)" stroke="var(--m-border)" strokeWidth="1.5" strokeDasharray="2 6">
                 {stateBorders.map((d) => <path key={d} d={d} />)}
               </g>
-              <path d={act} fill="var(--m-district)" stroke="var(--m-border)" strokeWidth="2" strokeDasharray="3 7" />
+              <path d={act} className={show(level > 0)} fill="var(--m-district)" stroke="var(--m-border)" strokeWidth="2" strokeDasharray="3 7" />
               <g className={show(level === 0)}>
-                {towns.map((d) => <path key={d} d={d} fill="var(--m-town)" stroke="var(--m-edge)" strokeWidth="1" />)}
-                {roads.map((d) => <path key={d} d={d} stroke="var(--m-road)" strokeWidth="3" />)}
-                {rivers.map((d) => <path key={d} d={d} stroke="var(--m-water)" strokeWidth="5" />)}
-                <path d={lake} fill="var(--m-water)" stroke="var(--m-water)" strokeWidth="2" />
-              </g>
-            </g>
-
-            <g className={cn(show(level === 0), "pointer-events-none")}>
-              <g transform={`translate(${tx} ${ty})`}>
-                <path d="M-40,8 C-22,4 -14,-20 0,-21 C15,-20 22,4 40,8Z" fill="var(--m-hill)" />
-                <path d="M-3,-18 L-1,-50 H1 L3,-18Z M-9,-42 h18 v4 h-18Z M-6,-35 h12 v3 h-12Z M-0.8,-64 h1.6 v16 h-1.6Z" fill="var(--m-border)" />
-              </g>
-              <g transform={`translate(${px} ${py})`}>
-                <path d="M-20,6 h40 v5 h-40Z" fill="var(--m-wall)" stroke="var(--m-border)" />
-                <path d="M-10,6 L-1,-18 M10,6 L1,-18 M0,-18 V-30" fill="none" stroke="var(--m-border)" strokeWidth="1.8" />
-                <path d="M0,-30 h11 v6 h-11Z" fill="var(--m-roof)" />
+                {districts.map((d) => <path key={d.key} d={d.d} fill={`var(--m-${d.key})`} stroke="var(--m-land)" strokeWidth="3" />)}
+                <path d={lake} fill="var(--m-lake)" />
               </g>
             </g>
 
@@ -170,7 +154,7 @@ export function AreasMap({ groups, notes = false, children, footer }: { groups: 
   );
 }
 
-const label = "fill-ink stroke-[var(--m-land)] text-[23px] font-medium [paint-order:stroke] [stroke-linejoin:round] [stroke-width:5px] sm:text-[18px]";
+const label = "fill-ink stroke-[var(--m-land)] text-[23px] font-medium [paint-order:stroke] [stroke-linejoin:round] [stroke-width:4px] sm:text-[18px]";
 
 function HomePin({ x, y }: { x: number; y: number }) {
   return (
