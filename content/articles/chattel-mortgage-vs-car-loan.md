@@ -3,7 +3,7 @@ h1: Chattel Mortgage vs Car Loan: Which Suits Your Business?
 metaTitle: Chattel Mortgage vs Car Loan: Which Suits Your Business?
 metaDescription: Chattel mortgage vs car loan: compare GST, tax, balloon payments and ownership to pick the right finance for your work vehicle. Get free advice.
 date: 2026-11-16
-hero: /blog/chattel-mortgage-vs-car-loan-which-suits-your-business.jpg
+hero: /blog/chattel-mortgage-vs-car-loan-cover.jpg
 excerpt: Chattel mortgage vs car loan: compare GST, tax, balloon payments and ownership, and pick the right finance for your work vehicle.
 ---
 

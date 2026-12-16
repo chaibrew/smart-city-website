@@ -3,7 +3,7 @@ h1: Home Loan Checklist for Nurses: Payslips, Shift Work & Income Documents
 metaTitle: Nurse Shift Work Home Loan? Get Your Documents Ready
 metaDescription: A nurse shift work home loan needs the right payslips, YTD income and documents. See what lenders ask for, including casual and agency nurses. Start here.
 date: 2026-12-04
-hero: /blog/home-loan-checklist-for-nurses-payslips-shift-work-income-documents.jpg
+hero: /blog/nurse-shift-work-home-loan-checklist-cover.jpg
 excerpt: What payslips, year-to-date income and employment documents lenders ask nurses for, including casual and agency work.
 ---
 

@@ -3,7 +3,7 @@ h1: Low Doc vs Full Doc Home Loans: What Self-Employed Borrowers Need to Know
 metaTitle: Low Doc vs Full Doc Home Loans for Self-Employed Borrowers
 metaDescription: Low doc vs full doc home loan? See the documents lenders want, what happens with under 2 years of trading, and which path to test first.
 date: 2026-11-23
-hero: /blog/low-doc-vs-full-doc-home-loans-self-employed-borrowers.jpg
+hero: /blog/low-doc-vs-full-doc-home-loans-cover.jpg
 excerpt: See which documents lenders want, what changes with under two years of trading, and which path to test first.
 ---
 

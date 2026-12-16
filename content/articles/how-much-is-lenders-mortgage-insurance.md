@@ -3,7 +3,7 @@ h1: How Much Is LMI? Premium, Refunds and What Happens When You Refinance
 metaTitle: How Much Is Lenders Mortgage Insurance? Costs and Refunds
 metaDescription: How much is lenders mortgage insurance on your loan? See typical costs, whether LMI is refundable and why refinancing can mean paying it again.
 date: 2026-12-08
-hero: /blog/how-much-is-lenders-mortgage-insurance.jpg
+hero: /blog/how-much-is-lenders-mortgage-insurance-cover.jpg
 excerpt: What LMI costs, whether it is refundable, and what happens to it when you refinance.
 ---
 
