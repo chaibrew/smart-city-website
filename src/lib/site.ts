@@ -30,7 +30,6 @@ export const site = {
     instagram: "https://www.instagram.com/smartcity_loanadvisory/",
     linkedin: "https://www.linkedin.com/company/smartcityloanadvisory/",
     youtube: "https://www.youtube.com/@smartcityloanadvisory",
-    pinterest: "https://au.pinterest.com/smartcity_homeloans/",
   },
   compliance: {
     credit:
