@@ -605,31 +605,56 @@ function Twigs({ list }: { list: { d: string; w: number }[] }) {
   );
 }
 
-/** A bough arching in from off the right edge, forking into limbs under wide, separate clumps of blossom. */
-function JacarandaTree() {
+// The drawing reaches a little past its 640 x 440 frame (twig tips, the bough running off the right edge), so the
+// image file gets a wider frame, ART, and is placed so the 640 x 440 frame still lands where the tree was designed.
+const FRAME = { x: 0, y: -10, w: 640, h: 440 };
+const ART = { x: -20, y: -30, w: 760, h: 525 };
+
+/**
+ * The bough as a standalone SVG: a bough arching in from off the right edge, forking into limbs under wide clumps of
+ * blossom. It's served as an image file (see app/bush), not written into the page: it is thousands of shapes, and
+ * inline it made the calculators page five times the size of the others. `barkInk` is the outline of the wood.
+ */
+export function JacarandaArt({ barkInk }: { barkInk: string }) {
   const { back, twigs, over, ends, far, behind, near } = canopy();
   return (
-    // The sway turns this wrapper, not a group inside the SVG: the browser then draws the thousands of flowers once
-    // and just rotates the picture, instead of redrawing every one each frame (which also made the petals stutter).
-    // The pivot is where the bough enters, just off the right edge.
-    <div className="branch-sway h-full" style={{ transformOrigin: "109% 93%" }}>
-      <svg viewBox="0 -10 640 440" preserveAspectRatio="xMaxYMin meet" className="h-full w-auto" style={{ overflow: "visible" }}>
-        <Defs />
-        <g>
-        <g>{back.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
-        {/* Clumps further back sit behind the limbs, a little faded */}
-        <g opacity="0.85">
-          <Twigs list={twigs.filter((t) => t.far)} />
-          {far.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}
-        </g>
-        <g>{behind.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
-        <Branches />
-        <Twigs list={twigs.filter((t) => !t.far)} />
-        <g>{near.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
-        <Twigs list={over} />
-        <g>{ends.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
-        </g>
-      </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${ART.x} ${ART.y} ${ART.w} ${ART.h}`} width={ART.w} height={ART.h} data-bark-ink={barkInk}>
+      <Defs />
+      <g>{back.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
+      {/* Clumps further back sit behind the limbs, a little faded */}
+      <g opacity="0.85">
+        <Twigs list={twigs.filter((t) => t.far)} />
+        {far.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}
+      </g>
+      <g>{behind.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
+      <Branches />
+      <Twigs list={twigs.filter((t) => !t.far)} />
+      <g>{near.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
+      <Twigs list={over} />
+      <g>{ends.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
+    </svg>
+  );
+}
+
+const pct = (n: number) => `${r1((n * 100) * 1000) / 1000}%`;
+
+function JacarandaTree() {
+  // Where the wider ART frame sits, relative to the 640 x 440 design frame
+  const place: CSSProperties = {
+    left: pct((ART.x - FRAME.x) / FRAME.w),
+    top: pct((ART.y - FRAME.y) / FRAME.h),
+    width: pct(ART.w / FRAME.w),
+    height: pct(ART.h / FRAME.h),
+    maxWidth: "none",
+  };
+  return (
+    // The sway turns this wrapper, so the browser just rotates the finished picture. The pivot is where the bough
+    // enters, just off the right edge. The wrapper is the size of the design frame, so the pivot stays put.
+    <div className="branch-sway relative h-full" style={{ aspectRatio: `${FRAME.w} / ${FRAME.h}`, transformOrigin: "109% 93%" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a decorative SVG; next/image adds nothing here */}
+      <img src="/bush/jacaranda-light.svg" alt="" loading="lazy" decoding="async" className="absolute dark:hidden" style={place} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/bush/jacaranda-dark.svg" alt="" loading="lazy" decoding="async" className="absolute hidden dark:block" style={place} />
     </div>
   );
 }
