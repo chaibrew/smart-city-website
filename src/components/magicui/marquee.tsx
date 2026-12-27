@@ -22,7 +22,7 @@ export function Marquee({
     <div
       {...props}
       className={cn(
-        "group flex [gap:var(--gap)] overflow-hidden p-2 [--duration:60s] [--gap:1rem]",
+        "group flex [gap:var(--gap)] overflow-hidden p-2 motion-reduce:overflow-x-auto [--duration:60s] [--gap:1rem]",
         vertical ? "flex-col" : "flex-row",
         className,
       )}
@@ -36,6 +36,7 @@ export function Marquee({
             vertical ? "animate-marquee-vertical flex-col" : "animate-marquee flex-row",
             pauseOnHover && "group-hover:[animation-play-state:paused]",
             reverse && "[animation-direction:reverse]",
+            i > 0 && "motion-reduce:hidden", // still and scrollable, so no repeats
           )}
         >
           {children}

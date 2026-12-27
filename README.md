@@ -8,22 +8,28 @@ Next.js (App Router) + Tailwind CSS v4 + shadcn/ui patterns + Motion + Magic UI 
     npm run build && npm start
 
 ## Environment variables (Vercel > Project > Settings > Environment Variables)
-- `NEXT_PUBLIC_SITE_URL` – e.g. https://smartcityloanadvisory.com.au (used for canonical URLs, sitemap, structured data)
-- `RESEND_API_KEY` – enquiry form emails are sent through Resend. Without it, enquiries are only logged.
+- `RESEND_API_KEY` – **required in production.** Enquiry emails are sent through Resend. Without it the form shows an error asking people to call, so no enquiry is silently lost. (In `npm run dev` enquiries are logged to the terminal instead.)
 - `ENQUIRY_TO` – inbox for enquiries (defaults to info@smartcityloanadvisory.com.au)
 - `ENQUIRY_FROM` – verified sender, e.g. `SmartCity website <enquiries@smartcityloanadvisory.com.au>`
+- `NEXT_PUBLIC_SITE_URL` – e.g. https://smartcityloanadvisory.com.au (canonical URLs, sitemap, structured data, and the host that tracking runs on)
+- `NEXT_PUBLIC_ANALYTICS=on` – optional, turns tracking on away from the live domain for testing. It sends real data to the client's reports.
 
 ## Where things live
-- `src/lib/site.ts` – phone, address, licence numbers, Google rating, socials
-- `src/lib/services.ts` – all 14 service pages (copy, FAQs, SEO titles)
+- `src/lib/site.ts` – phone, WhatsApp, address, licence wording, lender claim, socials, "Why choose us?" video ID
+- `src/lib/services.ts` – service cards and addresses; `content/services/*.md` – page copy, FAQs, SEO titles
+- `content/articles/*.md` – blog articles; add a file here and it appears on /blogs/ and in the sitemap
+- `src/lib/locations.ts` – the 20 suburb and city pages, grouped by district; template in `src/components/pages/location-page.tsx`. A new place also needs a pin (longitude, latitude and zoom level) in `src/components/areas/map-data.ts`
+- `src/lib/lenders.ts` – lender panel; logos in `public/lenders`
 - `src/lib/reviews.ts` – real Google reviews (copied word for word)
-- `src/lib/lenders.ts` – the 23-lender panel
+- `src/components/analytics.tsx` – Tag Manager, GA4 and the one-conversion-per-enquiry rule
 - `src/components/hero/` – the Mount Ainslie scene (SVG, code-drawn) and its animation
-- `src/components/magicui/` – Marquee, Orbiting Circles, Meteors, Animated Theme Toggler
-- `src/components/reactbits/` – BlurText, CountUp, SpotlightCard
-- `next.config.ts` – 301 redirects from the old WordPress URLs
+- `src/components/magicui/`, `src/components/reactbits/` – animated UI components
 
-## Placeholders to replace before launch
-- Team photos and the 3 team member names/roles (`src/app/about/page.tsx`, `src/components/sections/placeholder-portrait.tsx`)
-- Privacy policy text (`src/app/privacy/page.tsx`)
-- Copy review by your licensee's compliance team
+## URLs
+Page addresses match the old WordPress site, including the trailing slash, because some are Google Ads landing pages.
+Redirects are in `next.config.ts`. Keep them direct (one hop) and never point unknown URLs at the home page.
+
+## Before launch
+- Set `RESEND_API_KEY` and send a test enquiry
+- Add the "Why choose us?" video: put its YouTube ID in `whyChooseUsVideoId` in `src/lib/site.ts`
+- Copy review by the licensee's compliance team

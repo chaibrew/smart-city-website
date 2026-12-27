@@ -1,5 +1,6 @@
 import { services } from "@/lib/services";
-import { nav, site } from "@/lib/site";
+import { BrandIcon, SocialLinks } from "@/components/brand-icons";
+import { moreNav, nav, site } from "@/lib/site";
 import Link from "next/link";
 import { Logo } from "./logo";
 
@@ -22,16 +23,21 @@ export function Footer() {
               <a className="inline-block py-2 text-ink [overflow-wrap:anywhere] hover:text-brand sm:py-0" href={site.phoneHref}>{site.phone}</a>
             </div>
             <div>
+              <a className="inline-flex items-center gap-2 py-2 text-ink hover:text-brand sm:py-0" href={site.whatsappHref} target="_blank" rel="noopener"><BrandIcon name="whatsapp" className="size-4 text-accent" /> WhatsApp {site.whatsapp}</a>
+            </div>
+            <div>
               <a className="inline-block py-2 text-ink [overflow-wrap:anywhere] hover:text-brand sm:py-0" href={`mailto:${site.email}`}>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</a>
             </div>
           </address>
+          <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-widest text-muted">Follow us</h2>
+          <SocialLinks />
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">Home loans</h2>
             <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
               {services.filter((s) => s.category === "home").map((s) => (
-                <li key={s.slug}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={`/services/${s.slug}`}>{s.title}</Link></li>
+                <li key={s.slug}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={s.path}>{s.title}</Link></li>
               ))}
             </ul>
           </div>
@@ -39,24 +45,18 @@ export function Footer() {
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">More finance</h2>
             <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
               {services.filter((s) => s.category !== "home").map((s) => (
-                <li key={s.slug}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={`/services/${s.slug}`}>{s.title}</Link></li>
+                <li key={s.slug}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={s.path}>{s.title}</Link></li>
               ))}
             </ul>
           </div>
-          <div>
+          <div className="max-sm:col-span-2">
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">Company</h2>
-            <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
-              {nav.map((n) => (
+            <ul className="mt-3 space-y-0.5 max-sm:columns-2 max-sm:gap-8 sm:mt-4 sm:space-y-2.5">
+              {[...nav, ...moreNav].map((n) => (
                 <li key={n.href}><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href={n.href}>{n.label}</Link></li>
               ))}
-              <li><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href="/disclaimer">Disclaimer</Link></li>
-              <li><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href="/privacy">Privacy</Link></li>
-            </ul>
-            <h2 className="mt-8 text-sm font-semibold uppercase tracking-widest text-muted">Follow</h2>
-            <ul className="mt-3 space-y-0.5 sm:mt-4 sm:space-y-2.5">
-              {Object.entries(site.socials).map(([k, v]) => (
-                <li key={k}><a className="inline-block py-2 capitalize text-ink-soft hover:text-ink sm:py-0" href={v} target="_blank" rel="noopener">{k === "linkedin" ? "LinkedIn" : k}</a></li>
-              ))}
+              <li><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href="/disclaimer/">Disclaimer</Link></li>
+              <li><Link className="inline-block py-2 text-ink-soft hover:text-ink sm:py-0" href="/privacy-policy/">Privacy policy</Link></li>
             </ul>
           </div>
         </div>

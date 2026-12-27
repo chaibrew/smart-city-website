@@ -65,7 +65,7 @@ export function BorrowingCalculator() {
           <p className="text-sm text-muted">You may be able to borrow around</p>
           <p className="mt-1 font-display text-6xl text-ink">{aud(result.max)}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-            Rough guide only. Lenders assess at your rate plus a 3% buffer and use their own expense measures, so results vary by up to 20% between lenders. We can tell you which lender gives you the most room.
+            Rough guide only. Lenders check you could still afford the loan if your rate were 3 percentage points higher. They also estimate living costs differently, so results vary by up to 20% between lenders. We can tell you which lenders may suit you.
           </p>
         </div>
       </div>

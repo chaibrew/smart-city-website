@@ -3,21 +3,19 @@ import { RepaymentCalculator } from "@/components/calculators/repayment";
 import { CtaSection } from "@/components/sections/cta";
 import { PageHeader } from "@/components/sections/page-header";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { breadcrumbJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Home Loan Calculators | Repayments & Borrowing Power",
   description: "Estimate your home loan repayments and how much you could borrow. Free calculators from a local Canberra mortgage broker.",
-  alternates: { canonical: "/calculators" },
+  alternates: { canonical: "/calculators/" },
 };
 
 export default function CalculatorsPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Calculators", path: "/calculators" }])) }} />
-      <PageHeader flora="jacaranda" eyebrow="Calculators" title={<>Run the numbers, <em>then run them by us.</em></>} />
+      <PageHeader crumbs={[{ name: "Calculators", path: "/calculators/" }]} flora="jacaranda" eyebrow="Calculators" title={<>Run the numbers, <em>then run them by us.</em></>} />
       <div className="mx-auto max-w-7xl space-y-16 sm:space-y-24 px-5 pb-16 sm:px-8">
         <section>
           <SectionHeading title="Repayment calculator" intro="See your repayments for any loan amount, rate and term." />
