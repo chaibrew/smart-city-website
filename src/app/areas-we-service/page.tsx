@@ -2,13 +2,13 @@ import { AreasMap } from "@/components/areas/areas-map";
 import { CtaSection } from "@/components/sections/cta";
 import { PageHeader } from "@/components/sections/page-header";
 import { areaGroups } from "@/lib/locations";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Areas We Service | Canberra, NSW & Australia-wide",
+export const metadata = pageMetadata({
+  title: "Areas We Service | Canberra & NSW",
   description: "SmartCity Loan Advisory is based in Wright, ACT and helps buyers and homeowners across Canberra, Queanbeyan, nearby NSW and the rest of Australia.",
-  alternates: { canonical: "/areas-we-service/" },
-};
+  path: "/areas-we-service/",
+});
 
 export default function AreasPage() {
   return (

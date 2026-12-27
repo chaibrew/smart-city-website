@@ -32,7 +32,7 @@ export const locations: Location[] = [
   {
     slug: "mortgage-brokers-denman-prospect", name: "Denman Prospect", state: "ACT", district: "molonglo",
     local: "Denman Prospect is a newer suburb in the Molonglo Valley, alongside Wright, Coombs and Whitlam. If you are buying land, building or purchasing off the plan, we compare lenders and explain how construction and settlement timing can affect your loan.",
-    metaTitle: "Mortgage Broker Denman Prospect ACT",
+    metaTitle: "Mortgage Broker Denman Prospect",
     metaDescription: "Buying land, building or refinancing in Denman Prospect? SmartCity Loan Advisory compares lenders and explains how build timing affects your loan.",
   },
   {

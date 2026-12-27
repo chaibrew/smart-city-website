@@ -1,15 +1,15 @@
 import { BrandIcon } from "@/components/brand-icons";
 import { PageHeader } from "@/components/sections/page-header";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { ArrowUpRight, Phone } from "lucide-react";
-import type { Metadata } from "next";
 import Script from "next/script";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Apply Now | Home Loan Application",
   description: "Start your home loan application with our guided questionnaire. SmartCity Loan Advisory reviews your answers and contacts you about your options.",
-  alternates: { canonical: "/apply-now/" },
-};
+  path: "/apply-now/",
+});
 
 // Guided Home Loan Application Questionnaire, hosted by Cognito Forms. The form is edited in the Cognito account.
 const embed = "https://www.cognitoforms.com/f/gFglBonIsEG0sqmVBMiIcQ/12";

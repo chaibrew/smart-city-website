@@ -1,12 +1,12 @@
 import { Legal } from "@/components/sections/legal";
 import { PageHeader } from "@/components/sections/page-header";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description: "How SmartCity Loan Advisory collects, uses, stores and shares your personal information, and how to access it, correct it or raise a concern.",
-  alternates: { canonical: "/privacy-policy/" },
-};
+  path: "/privacy-policy/",
+});
 
 // Text copied from the WordPress site's privacy policy (December 2026).
 export default function PrivacyPage() {

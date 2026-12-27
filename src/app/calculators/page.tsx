@@ -3,14 +3,14 @@ import { RepaymentCalculator } from "@/components/calculators/repayment";
 import { CtaSection } from "@/components/sections/cta";
 import { PageHeader } from "@/components/sections/page-header";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Home Loan Calculators | Repayments & Borrowing Power",
+export const metadata = pageMetadata({
+  title: "Home Loan & Borrowing Calculators",
   description: "Estimate your home loan repayments and how much you could borrow. Free calculators from a local Canberra mortgage broker.",
-  alternates: { canonical: "/calculators/" },
-};
+  path: "/calculators/",
+});
 
 export default function CalculatorsPage() {
   return (

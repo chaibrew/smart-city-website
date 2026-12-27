@@ -3,6 +3,7 @@ import { CtaSection } from "@/components/sections/cta";
 import { FaqList } from "@/components/sections/faq-list";
 import { PageHeader } from "@/components/sections/page-header";
 import { formatDate, getArticle, slugify } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { faqJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
@@ -11,12 +12,13 @@ import Link from "next/link";
 
 export function articleMetadata(slug: string): Metadata {
   const { meta } = getArticle(slug);
-  return {
-    title: { absolute: meta.metaTitle },
+  return pageMetadata({
+    title: meta.metaTitle,
     description: meta.metaDescription,
-    alternates: { canonical: `/${slug}/` },
-    openGraph: { type: "article", title: meta.metaTitle, description: meta.metaDescription, url: `/${slug}/`, publishedTime: meta.date, images: [meta.hero] },
-  };
+    path: `/${slug}/`,
+    absoluteTitle: true,
+    article: { image: meta.hero, publishedTime: meta.date },
+  });
 }
 
 export function ArticlePage({ slug }: { slug: string }) {

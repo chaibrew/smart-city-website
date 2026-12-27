@@ -2,16 +2,16 @@ import { CtaSection } from "@/components/sections/cta";
 import { PageHeader } from "@/components/sections/page-header";
 import { SpotlightCard } from "@/components/reactbits/spotlight-card";
 import { ServiceIcon } from "@/components/service-icon";
+import { pageMetadata } from "@/lib/metadata";
 import { getService } from "@/lib/services";
 import { ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Home Loan & Finance Services Canberra",
-  description: "Home loans, first home buyers, refinancing, investment, self-employed, low deposit, bridging, business, commercial and asset finance from a local Canberra broker.",
-  alternates: { canonical: "/services/" },
-};
+export const metadata = pageMetadata({
+  title: "Loan & Finance Services Canberra",
+  description: "Home loans, first home buyers, refinancing, investment, self-employed, low deposit, bridging, business, commercial and asset finance from a Canberra broker.",
+  path: "/services/",
+});
 
 // Grouped by what people want to do. Every service must be in one group.
 const groups = [
