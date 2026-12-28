@@ -6,6 +6,7 @@ import { PillLinks } from "@/components/sections/pill-links";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { getServiceContent } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { faqJsonLd } from "@/lib/schema";
 import { getServiceByPath, type Service } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -21,12 +22,12 @@ const flora = { home: "wattle", business: "gum", protect: "hibiscus" } as const;
 
 export function serviceMetadata(s: Service): Metadata {
   const { meta } = getServiceContent(s.slug);
-  return {
+  return pageMetadata({
     title: meta.metaTitle,
     description: meta.metaDescription,
-    alternates: { canonical: s.path },
-    openGraph: { title: `${meta.metaTitle} | ${site.name}`, description: meta.metaDescription, url: s.path },
-  };
+    path: s.path,
+    absoluteTitle: meta.metaTitle.endsWith("| SmartCity"), // already names the business
+  });
 }
 
 export function ServicePage({ service: s }: { service: Service }) {

@@ -1,15 +1,15 @@
 import { CtaSection } from "@/components/sections/cta";
 import { PageHeader } from "@/components/sections/page-header";
 import { formatDate, getArticles } from "@/lib/content";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Finance & Home Loan Blog",
   description: "Plain-English guides to home loans, lenders mortgage insurance, low doc lending and vehicle finance from SmartCity Loan Advisory in Canberra.",
-  alternates: { canonical: "/blogs/" },
-};
+  path: "/blogs/",
+});
 
 export default function BlogPage() {
   return (

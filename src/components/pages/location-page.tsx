@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/sections/section-heading";
 import { ServiceIcon } from "@/components/service-icon";
 import { Button } from "@/components/ui/button";
 import { locations, type Location } from "@/lib/locations";
+import { pageMetadata } from "@/lib/metadata";
 import { faqJsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { ArrowRight, Check, Phone } from "lucide-react";
@@ -19,13 +20,7 @@ import Link from "next/link";
 // One form (in the header, #enquire), then what is specific to the place, then how we help.
 
 export function locationMetadata(l: Location): Metadata {
-  const path = `/${l.slug}/`;
-  return {
-    title: l.metaTitle,
-    description: l.metaDescription,
-    alternates: { canonical: path },
-    openGraph: { title: `${l.metaTitle} | ${site.name}`, description: l.metaDescription, url: path },
-  };
+  return pageMetadata({ title: l.metaTitle, description: l.metaDescription, path: `/${l.slug}/` });
 }
 
 const benefits = [

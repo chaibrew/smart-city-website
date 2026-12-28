@@ -4,15 +4,15 @@ import { PageHeader } from "@/components/sections/page-header";
 import { Reveal } from "@/components/sections/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { prasanthFacts } from "@/components/sections/story";
+import { pageMetadata } from "@/lib/metadata";
 import { Check } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "About Us | Mortgage Broker in Canberra",
+export const metadata = pageMetadata({
+  title: "About | Canberra Mortgage Broker",
   description: "SmartCity Loan Advisory is a mortgage broker in Wright, Canberra, led by Prasanth Bhaskar. Helping home buyers, investors and businesses since 2016.",
-  alternates: { canonical: "/about-us/" },
-};
+  path: "/about-us/",
+});
 
 const promises = [
   { t: "You'll know how we're paid", b: "We tell you what the lender pays us, and how we compared your options." },

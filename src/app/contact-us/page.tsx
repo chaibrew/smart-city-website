@@ -3,15 +3,15 @@ import { EnquiryForm } from "@/components/sections/enquiry-form";
 import { NextSteps } from "@/components/sections/next-steps";
 import { PageHeader } from "@/components/sections/page-header";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { Mail, MapPin, Phone } from "lucide-react";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact a Canberra Mortgage Broker",
   description: "Contact SmartCity Loan Advisory at Shop 11, 4 Gornall Street, Wright ACT. Call 1300 046 926, WhatsApp 0469 046 926 or send us your question online.",
-  alternates: { canonical: "/contact-us/" },
-};
+  path: "/contact-us/",
+});
 
 export default function ContactPage() {
   const items = [

@@ -3,15 +3,15 @@ import { FaqList } from "@/components/sections/faq-list";
 import { PageHeader } from "@/components/sections/page-header";
 import { PillLinks } from "@/components/sections/pill-links";
 import { faqs } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/metadata";
 import { faqJsonLd } from "@/lib/schema";
 import { services } from "@/lib/services";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Mortgage Broker FAQ",
   description: "Answers to common questions about using a mortgage broker in Canberra: costs, approval times, documents, deposits and more.",
-  alternates: { canonical: "/faq/" },
-};
+  path: "/faq/",
+});
 
 export default function FaqPage() {
   return (

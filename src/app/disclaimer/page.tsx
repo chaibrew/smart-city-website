@@ -1,13 +1,13 @@
 import { Legal } from "@/components/sections/legal";
 import { PageHeader } from "@/components/sections/page-header";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Disclaimer",
   description: "Read the SmartCity Loan Advisory disclaimer, covering general information, calculator estimates, loan approval and life insurance general advice.",
-  alternates: { canonical: "/disclaimer/" },
-};
+  path: "/disclaimer/",
+});
 
 // Text copied from the WordPress site's disclaimer (December 2026).
 export default function DisclaimerPage() {
