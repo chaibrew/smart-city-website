@@ -1,6 +1,7 @@
 import { Marquee } from "@/components/magicui/marquee";
 import { reviews, type Review } from "@/lib/reviews";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { Star } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 
@@ -17,7 +18,8 @@ function GoogleG() {
 
 function ReviewCard({ r }: { r: Review }) {
   return (
-    <figure className="flex w-[340px] shrink-0 flex-col rounded-3xl border border-line bg-bg-elevated p-6 sm:w-[400px]">
+    // Longer reviews get a wider card, so every review shows in full from tablet size up
+    <figure className={cn("flex w-[300px] shrink-0 flex-col rounded-3xl border border-line bg-bg-elevated p-6", r.text.length > 350 ? "sm:w-[580px]" : "sm:w-[400px]")}>
       <div className="flex items-center justify-between">
         <span className="flex text-accent" role="img" aria-label="5 out of 5 stars">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -26,7 +28,7 @@ function ReviewCard({ r }: { r: Review }) {
         </span>
         <GoogleG />
       </div>
-      <blockquote className="mt-4 line-clamp-6 flex-1 text-[15px] leading-relaxed text-ink-soft">“{r.text}”</blockquote>
+      <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft max-sm:line-clamp-6">“{r.text}”</blockquote>
       <figcaption className="mt-5 flex items-center gap-3">
         <span className="grid size-9 place-items-center rounded-full bg-ink/5 font-medium text-ink">{r.name[0]}</span>
         <span>
@@ -41,7 +43,7 @@ function ReviewCard({ r }: { r: Review }) {
 export function Reviews() {
   const half = Math.ceil(reviews.length / 2);
   return (
-    <section className="relative">
+    <section>
       <div className="mx-auto mb-12 flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
         <SectionHeading eyebrow="Reviews" title={<>Canberra says it <em>better than we can.</em></>} />
         <a href={site.mapsUrl} target="_blank" rel="noopener" className="flex items-center gap-3 rounded-full border border-line px-5 py-3 text-ink hover:bg-ink/5">
@@ -52,18 +54,18 @@ export function Reviews() {
               <Star key={i} className="size-4 fill-current" />
             ))}
           </span>
-          <span className="text-sm text-muted">{site.googleRating.count} reviews</span>
+          <span className="text-sm text-muted">Read all {site.googleRating.count} reviews</span>
         </a>
       </div>
       <div className="relative">
-        <Marquee pauseOnHover className="[--duration:70s] [--gap:1rem]">
+        <Marquee repeat={3} pauseOnHover className="[--duration:90s] [--gap:1rem]">
           {reviews.slice(0, half).map((r) => <ReviewCard key={r.name} r={r} />)}
         </Marquee>
-        <Marquee pauseOnHover reverse className="mt-2 [--duration:80s] [--gap:1rem]">
+        <Marquee repeat={3} pauseOnHover reverse className="mt-2 [--duration:95s] [--gap:1rem]">
           {reviews.slice(half).map((r) => <ReviewCard key={r.name} r={r} />)}
         </Marquee>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-bg" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-bg" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-bg sm:w-1/6" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-bg sm:w-1/6" />
       </div>
     </section>
   );

@@ -2,7 +2,7 @@
 
 import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 import { Button } from "@/components/ui/button";
-import { nav, site } from "@/lib/site";
+import { moreNav, nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -38,7 +38,7 @@ export function Header() {
               key={n.href}
               href={n.href}
               className={cn(
-                "rounded-full px-4 py-2 text-[15px] text-ink-soft transition-colors hover:text-ink",
+                "rounded-full px-3 py-2 text-[15px] xl:px-4 text-ink-soft transition-colors hover:text-ink",
                 (n.href === "/" ? pathname === "/" : pathname.startsWith(n.href)) && "text-ink",
               )}
             >
@@ -51,8 +51,11 @@ export function Header() {
             <Phone className="size-4" /> {site.phone}
           </a>
           <AnimatedThemeToggler />
+          <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex">
+            <Link href="/apply-now/">Apply now</Link>
+          </Button>
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/contact#enquire">Enquire</Link>
+            <Link href="/contact-us/#enquire">Book a free chat</Link>
           </Button>
           <button
             type="button"
@@ -74,13 +77,20 @@ export function Header() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="mx-auto mt-2 max-w-7xl rounded-3xl border border-line bg-bg/95 p-3 backdrop-blur-xl lg:hidden"
+            className="mx-auto mt-2 max-h-[calc(100svh-6rem)] max-w-7xl overflow-y-auto rounded-3xl border border-line bg-bg/95 p-3 backdrop-blur-xl lg:hidden"
           >
             {nav.map((n) => (
               <Link key={n.href} href={n.href} className="block rounded-2xl px-4 py-3 text-lg text-ink hover:bg-ink/5">
                 {n.label}
               </Link>
             ))}
+            <div className="mt-1 grid border-t border-line pt-1">
+              {moreNav.map((n) => (
+                <Link key={n.href} href={n.href} className="block rounded-2xl px-4 py-2.5 text-ink-soft hover:bg-ink/5">
+                  {n.label}
+                </Link>
+              ))}
+            </div>
             <div className="mt-2 grid grid-cols-2 gap-2 p-1">
               <Button asChild variant="outline">
                 <a href={site.phoneHref}>
@@ -88,7 +98,7 @@ export function Header() {
                 </a>
               </Button>
               <Button asChild>
-                <Link href="/contact#enquire">Enquire</Link>
+                <Link href="/contact-us/#enquire">Book a free chat</Link>
               </Button>
             </div>
           </motion.nav>
