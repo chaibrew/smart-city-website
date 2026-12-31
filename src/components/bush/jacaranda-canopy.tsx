@@ -183,6 +183,33 @@ function band(l: Limb, off = 0, frac = 1, from = 0, to = 1) {
   return `M${left.map(f).join(" L")} Q${f(tip)} ${right.reverse().map(f).join(" L")} Z`;
 }
 
+/** Which edge of a limb faces the light (up, and a little to the left): 1 or -1 along its normal. */
+function litSide(l: Limb) {
+  const [nx, ny] = normal(l.p, 0.5);
+  return -0.45 * nx - ny > 0 ? 1 : -1;
+}
+
+/**
+ * A strip of light or shade along one edge of a limb (`side`), `depth` of the half-width deep. It thins away to
+ * nothing at both ends, so it fades out before a fork instead of stopping in a square block.
+ */
+function strip(l: Limb, side: number, depth: number, from: number, to: number) {
+  const n = 36;
+  const outer: P[] = [], inner: P[] = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, t = from + (to - from) * u;
+    const [x, y] = centre(l, t);
+    const [nx, ny] = normal(l.p, t);
+    const hw = halfWidth(l, t, 0) * side;
+    const e = Math.min(1, u / 0.3, (1 - u) / 0.3);
+    const a = 0.92 * hw, b = (0.92 - depth * e * e * (3 - 2 * e)) * hw;
+    outer.push([x + nx * a, y + ny * a]);
+    inner.push([x + nx * b, y + ny * b]);
+  }
+  const f = (q: P) => `${r1(q[0])},${r1(q[1])}`;
+  return `M${outer.map(f).join(" L")} L${inner.reverse().map(f).join(" L")} Z`;
+}
+
 /** Bark fissures: broken lines running along the limb at a few offsets. */
 function fissures(l: Limb) {
   const rand = seeded(l.seed + 7);
@@ -210,11 +237,12 @@ function fissures(l: Limb) {
 
 const LIMBS: Limb[] = [
   // The main limb: a thick bough coming in from a tree that stands just off the right edge of the page
-  { p: [[722, 404], [680, 390], [636, 370], [602, 342]], w0: 44.2, w1: 35.1, d: 0, seed: 1 },
+  { p: [[722, 404], [680, 390], [636, 370], [602, 342]], w0: 44.2, w1: 27, d: 0, seed: 1 },
   // Soon after it enters, it forks: an upper bough rising to the flat top of the canopy …
-  { p: [[612, 352], [566, 320], [524, 290], [486, 244]], w0: 29.9, w1: 23.4, d: 1, seed: 13 },
+  { p: [[616, 353], [572, 320], [524, 290], [486, 244]], w0: 30, w1: 23.4, d: 1, seed: 13 },
   // … and a lower branch reaching out to the left under it, carrying its own, lower clumps of blossom
-  { p: [[606, 362], [562, 378], [512, 384], [466, 372]], w0: 22.1, w1: 14.3, d: 1, seed: 14 },
+  // (its base starts well inside the main limb, so it peels away from the underside with no corner showing)
+  { p: [[652, 377], [612, 382], [532, 392], [466, 372]], w0: 24, w1: 14.3, d: 1, seed: 14 },
   // (sagging first, then kinking back up towards the light)
   { p: [[470, 374], [440, 354], [400, 334], [362, 320]], w0: 14.3, w1: 7.8, d: 2, seed: 18 },
   // The upper bough forks unevenly: one long limb reaching far out to the left, almost level …
@@ -257,17 +285,18 @@ function Branches() {
       <g fill="none" stroke={BARK_INK} strokeWidth="2.4" strokeLinejoin="round">
         {LIMBS.map((l, i) => <path key={i} d={band(l)} />)}
       </g>
-      {/* The fork limbs go under the trunk, so the trunk covers their bases and they grow out of it */}
-      <g fill={BARK}>
-        {FILL_ORDER.map((i) => <path key={i} d={band(LIMBS[i])} />)}
-      </g>
-      {/* Shadow down the right side, light catching the left */}
-      <g fill="#211a17" opacity="0.6">
-        {LIMBS.map((l, i) => <path key={i} d={band(l, 0.55, 0.42, l.d ? 0.14 : 0.02, i < 2 ? 0.9 : 0.96)} />)}
-      </g>
-      <g fill="#6a5e57" opacity="0.45">
-        {LIMBS.map((l, i) => <path key={i} d={band(l, -0.6, 0.22, l.d ? 0.16 : 0.04, i < 2 ? 0.88 : 0.9)} />)}
-      </g>
+      {/* The fork limbs go under the trunk, so the trunk covers their bases and they grow out of it. Each limb is lit
+          from above, like the blossom: light along its upper edge, shade underneath */}
+      {FILL_ORDER.map((i) => {
+        const l = LIMBS[i], lit = litSide(l);
+        return (
+          <g key={i}>
+            <path d={band(l)} fill={BARK} />
+            <path d={strip(l, -lit, 0.85, 0, 1)} fill="#211a17" opacity="0.6" />
+            <path d={strip(l, lit, 0.45, 0.02, 0.98)} fill="#6a5e57" opacity="0.45" />
+          </g>
+        );
+      })}
       <path d={LIMBS.map(fissures).join(" ")} stroke={BARK_INK} strokeWidth="0.6" fill="none" strokeLinecap="round" opacity="0.35" />
       {KNOTS.map(([x, y, rx, ry, rot], i) => (
         <g key={i} transform={`translate(${x} ${y}) rotate(${rot})`}>
@@ -429,7 +458,7 @@ function hangers(rand: () => number) {
   const hang = (x: number, y: number, size: number) => {
     // Low down, under the canopy, the flowers are in shade
     const tone = y > 300 || rand() < 0.4 ? "s" : "m";
-    sprays.push({ id: `jc${tone}${Math.floor(rand() * 4)}`, t: `translate(${r1(x)} ${r1(y)}) rotate(${Math.round((rand() - 0.5) * 30)}) scale(${r1((0.9 + rand() * 0.25) * size)})`, y, far: false });
+    sprays.push({ id: `jc${tone}${Math.floor(rand() * 4)}`, t: `translate(${r1(x)} ${r1(y)}) rotate(${Math.round((rand() - 0.5) * 30)}) scale(${r1((0.9 + rand() * 0.25) * size)})`, y, far: false, behind: overLimb(x, y) || overLimb(x, y + 14) });
   };
   /** A twig of `segs` straight runs from o, heading `ang`, turning at each elbow; returns its joints. */
   const grow = (o: P, ang: number, segs: number, w: number, fork: boolean) => {
@@ -438,7 +467,7 @@ function hangers(rand: () => number) {
     for (let k = 0; k < segs; k++) {
       const len = 11 + rand() * 7;
       const q: P = [p[0] + Math.cos(a) * len, p[1] + Math.sin(a) * len];
-      twigs.push({ d: `M${f(p)} L${f(q)}`, w: r1(Math.max(0.8, w * (1 - k / (segs + 1)))), far: false });
+      twigs.push({ d: `M${f(p)} L${f(q)}`, w: r1(Math.max(0.8, w * (1.25 - (1.25 * k) / (segs + 0.5)))), far: false });
       joints.push(q);
       p = q;
       // Turn at the elbow the other way each time, sagging a little as the twig thins
@@ -587,12 +616,12 @@ function canopy() {
     }
   });
   const h = hangers(rand);
-  twigs.push(...h.twigs);
   front.push(...h.sprays);
   // Light falls from above: draw from the top down so lower sprays overlap.
   front.sort((a, b) => a.y - b.y);
   ends.sort((a, b) => a.y - b.y);
-  return { back, twigs, over, ends, far: front.filter((u) => u.far), behind: front.filter((u) => !u.far && u.behind), near: front.filter((u) => !u.far && !u.behind) };
+  // These grow from the middle of a limb, so they are drawn behind it and come out from its edge
+  return { back, twigs, hanging: h.twigs, over, ends, far: front.filter((u) => u.far), behind: front.filter((u) => !u.far && u.behind), near: front.filter((u) => !u.far && !u.behind) };
 }
 
 /** Thin twigs through the clumps: all the ink first, then the bark, so they join without seams. */
@@ -616,7 +645,7 @@ const ART = { x: -20, y: -30, w: 760, h: 525 };
  * inline it made the calculators page five times the size of the others. `barkInk` is the outline of the wood.
  */
 export function JacarandaArt({ barkInk }: { barkInk: string }) {
-  const { back, twigs, over, ends, far, behind, near } = canopy();
+  const { back, twigs, hanging, over, ends, far, behind, near } = canopy();
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${ART.x} ${ART.y} ${ART.w} ${ART.h}`} width={ART.w} height={ART.h} data-bark-ink={barkInk}>
       <Defs />
@@ -626,6 +655,7 @@ export function JacarandaArt({ barkInk }: { barkInk: string }) {
         <Twigs list={twigs.filter((t) => t.far)} />
         {far.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}
       </g>
+      <Twigs list={hanging} />
       <g>{behind.map((u, i) => <use key={i} href={`#${u.id}`} transform={u.t} />)}</g>
       <Branches />
       <Twigs list={twigs.filter((t) => !t.far)} />
